@@ -13,9 +13,9 @@
 @font-face{font-family:Pretendard;font-weight:800;src:url("../assets/fonts/Pretendard-ExtraBold.otf")}
 @page{size:210mm 297mm;margin:0}
 :root{
-  --violet:#6B503D;--violet-d:#4A3728;--lav:#8C6E54;--lav-l:#CDB596;
-  --ink:#1C1A18;--tint:#F5F1EA;--line:#E4DDD1;--deep:#1E1B18;--deep2:#1E1B18;
-  --body:rgba(28,26,24,.74);--mute:rgba(28,26,24,.52);
+  --violet:#1A1A1A;--violet-d:#000000;--lav:#6B6B6B;--lav-l:#FFFFFF;
+  --ink:#1A1A1A;--tint:#F4F4F4;--line:#E0E0E0;--deep:#1A1A1A;--deep2:#1A1A1A;
+  --body:rgba(26,26,26,.74);--mute:rgba(26,26,26,.52);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -34,9 +34,9 @@ h2 em{font-style:normal;color:var(--violet)}
 .dark .foot b{color:#fff}
 
 /* 1 cover */
-.cover{background:linear-gradient(170deg,var(--deep) 0%,#1E1B18 58%,var(--deep2) 100%);color:#fff}
+.cover{background:linear-gradient(170deg,var(--deep) 0%,#1A1A1A 58%,var(--deep2) 100%);color:#fff}
 .cover .city{position:absolute;left:0;right:0;bottom:0;height:138mm;background:url(img/cover-city.jpg) center/cover}
-.cover .city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1E1B18 0%,rgba(30,27,24,.55) 26%,rgba(30,27,24,.08) 62%,rgba(30,27,24,.7) 100%)}
+.cover .city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1A1A1A 0%,rgba(26,26,26,.55) 26%,rgba(26,26,26,.08) 62%,rgba(26,26,26,.7) 100%)}
 .cover .in{position:relative;padding:22mm 20mm;height:100%;display:flex;flex-direction:column}
 .cover img.logo{width:62mm;display:block}
 .cover .kicker{margin-top:44mm;font-size:8.6pt;font-weight:700;letter-spacing:.26em;color:var(--lav-l)}
@@ -52,10 +52,10 @@ h2 em{font-style:normal;color:var(--violet)}
 .eq .t strong{font-size:19pt;font-weight:800;letter-spacing:.02em}
 .eq .t span{font-size:8pt;letter-spacing:.2em;color:var(--lav-l);font-weight:600}
 .eq .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6.5mm}
-.eq .c{border:.25mm solid rgba(205,181,150,.34);border-radius:1mm;padding:5mm 5mm 5.5mm;background:rgba(255,255,255,.045)}
+.eq .c{border:.25mm solid rgba(255,255,255,.34);border-radius:1mm;padding:5mm 5mm 5.5mm;background:rgba(255,255,255,.045)}
 .eq .c small{font-size:7.6pt;letter-spacing:.14em;color:var(--lav-l);font-weight:700}
 .eq .c ul{list-style:none;display:flex;gap:2mm;margin-top:3.2mm}
-.eq .c li{flex:1;text-align:center;font-size:11.5pt;font-weight:700;padding:2.6mm 0;border-radius:1mm;background:rgba(205,181,150,.16)}
+.eq .c li{flex:1;text-align:center;font-size:11.5pt;font-weight:700;padding:2.6mm 0;border-radius:1mm;background:rgba(255,255,255,.16)}
 .eq p{margin-top:6mm;font-size:9.6pt;color:rgba(255,255,255,.8);line-height:1.7}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:11mm}
 .card{border:.25mm solid var(--line);border-radius:1mm;padding:6mm 5.5mm 6.5mm;background:#fff}
@@ -63,7 +63,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .card h3{font-size:12pt;font-weight:800;letter-spacing:-.03em;line-height:1.38;margin-top:2.2mm}
 .card p{font-size:8.9pt;line-height:1.68;color:var(--body);margin-top:2.6mm}
 .band{position:absolute;left:0;right:0;bottom:0;height:62mm;background:center/cover;color:#fff}
-.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,27,24,.92) 0%,rgba(30,27,24,.78) 55%,rgba(30,27,24,.5) 100%)}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.92) 0%,rgba(26,26,26,.78) 55%,rgba(26,26,26,.5) 100%)}
 .band .q{position:absolute;left:18mm;right:18mm;top:11.5mm}
 .band .q small{font-size:7.6pt;letter-spacing:.2em;color:var(--lav-l);font-weight:700}
 .band .q p{font-size:14.5pt;font-weight:700;line-height:1.55;letter-spacing:-.03em;margin-top:3mm}
@@ -138,11 +138,11 @@ h2 em{font-style:normal;color:var(--violet)}
 .promise h3{font-size:16pt;font-weight:800;letter-spacing:-.035em}
 .promise p{font-size:9.4pt;line-height:1.72;color:rgba(255,255,255,.8);margin-top:2.6mm}
 .promise ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:6mm}
-.promise li{border:.25mm solid rgba(205,181,150,.36);border-radius:1mm;padding:3.6mm 2mm;text-align:center;font-size:9.4pt;font-weight:700;background:rgba(255,255,255,.05)}
+.promise li{border:.25mm solid rgba(255,255,255,.36);border-radius:1mm;padding:3.6mm 2mm;text-align:center;font-size:9.4pt;font-weight:700;background:rgba(255,255,255,.05)}
 .promise li small{display:block;font-size:7.6pt;font-weight:500;color:var(--lav-l);margin-top:.8mm}
 
 /* 6 back */
-.back{background:linear-gradient(175deg,var(--deep) 0%,#1E1B18 60%,var(--deep2) 100%);color:#fff}
+.back{background:linear-gradient(175deg,var(--deep) 0%,#1A1A1A 60%,var(--deep2) 100%);color:#fff}
 .back .in{padding:22mm 20mm 0}
 .back .eyebrow{color:var(--lav-l)}
 .back h2{font-size:25pt}
@@ -163,7 +163,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .faq small{font-size:7.4pt;letter-spacing:.16em;color:var(--lav-l);font-weight:700}
 .faq b{display:block;font-size:10.6pt;font-weight:700;letter-spacing:-.03em;line-height:1.42;margin-top:1.4mm}
 .faq p{font-size:8.5pt;line-height:1.68;color:rgba(255,255,255,.72);margin-top:2.4mm}
-.spon{margin-top:12mm;padding-top:5mm;padding-bottom:5mm;border:.25mm solid rgba(205,181,150,.34);border-radius:1mm;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04)}
+.spon{margin-top:12mm;padding-top:5mm;padding-bottom:5mm;border:.25mm solid rgba(255,255,255,.34);border-radius:1mm;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04)}
 .spon small{font-size:7.4pt;letter-spacing:.18em;color:var(--lav-l);font-weight:700}
 .spon b{display:block;font-size:13pt;font-weight:800;margin-top:1.2mm}
 .spon ul{list-style:none;display:flex;gap:8mm}
@@ -171,7 +171,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .spon li strong{display:block;font-size:12.5pt;color:#fff;font-weight:800;letter-spacing:-.01em}
 .back .end{position:absolute;left:20mm;right:20mm;bottom:10mm}
 .back .end img{width:38mm;display:block}
-.slot{background:#FFE08A;color:#1C1A18;font-weight:700;padding:0 1.5mm;border-radius:1mm}
+.slot{background:#FFE08A;color:#1A1A1A;font-weight:700;padding:0 1.5mm;border-radius:1mm}
 .back .end p{margin-top:3.5mm;font-size:7.2pt;line-height:1.7;color:rgba(255,255,255,.5);border-top:.25mm solid rgba(255,255,255,.16);padding-top:4mm}
 </style>
 </head>
