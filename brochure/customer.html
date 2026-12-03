@@ -99,7 +99,24 @@ h2 em{font-style:normal;color:var(--violet)}
 .case ul{list-style:none}
 .case li{font-size:8.7pt;line-height:1.5;font-weight:600;color:var(--ink);padding-left:4mm;position:relative;margin-bottom:2.6mm;text-wrap:balance}
 .case li::before{content:"";position:absolute;left:0;top:1.7mm;width:1.9mm;height:1.9mm;border-radius:50%;background:var(--violet)}
-.note{margin-top:7mm;font-size:8pt;color:var(--mute)}
+.note{margin-top:5mm;font-size:8pt;color:var(--mute)}
+
+/* 4 cases: 가로 배치 */
+.case{display:block;margin-top:6.5mm}
+.case .l{display:flex;align-items:baseline;gap:5mm;padding:3.6mm 7mm 3.8mm}
+.case .l small{flex:none}
+.case .l h3{margin-top:0;font-size:12.6pt;flex:1}
+.case .l p{margin-top:0;flex:none;font-size:8.2pt}
+.case .r{display:block;padding:1mm 7mm 1.4mm}
+
+.case .r>div{display:grid;grid-template-columns:23mm 1fr;align-items:baseline;padding:4mm 0;border-top:.25mm solid var(--line)}
+.case .r>div:first-child{border-top:0}
+.case h4{border:0;padding:0;margin:0;font-size:8.2pt;grid-column:1;grid-row:1 / span 3}
+.case .r p,.case .r ul{grid-column:2}
+.case .r p{font-size:9.2pt;line-height:1.7;text-wrap:wrap}
+.case .r p+p{margin-top:.4mm}
+.case ul{display:flex;justify-content:space-between;gap:3mm}
+.case li{margin-bottom:0;font-size:8.3pt;text-wrap:wrap;white-space:nowrap;padding-left:3.4mm}
 
 /* 5 process */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8mm;border:.25mm solid var(--line);border-radius:1mm;overflow:hidden}
@@ -241,17 +258,17 @@ h2 em{font-style:normal;color:var(--violet)}
     <div class="eyebrow">Scenarios</div>
     <h2>이런 상황이라면 <em>이렇게 검토</em>합니다</h2>
 
-    <div class="case" style="margin-top:11mm">
-      <div class="l"><small>예시 01 | 법인 대표</small><h3>이익은 쌓였는데<br>세금 낼 현금이<br>없는 회사</h3><p>업력이 긴 비상장 법인</p></div>
+    <div class="case" style="margin-top:9mm">
+      <div class="l"><small>예시 01 | 법인 대표</small><h3>이익은 쌓였는데 세금 낼 현금이 없는 회사</h3><p>업력이 긴 비상장 법인</p></div>
       <div class="r">
         <div><h4>이런 상황</h4><p>이익이 배당 없이 사내에 쌓이면 비상장주식 평가액이 함께 올라갑니다</p><p>대표님 유고 시 상속세가 회사 현금을 넘어설 수 있고 정관에 퇴직금 규정이 없는 경우도 많습니다</p></div>
         <div><h4>함께 보는 것</h4><p>주식가치를 다시 평가하고 배당과 보수 설계로 잉여금 흐름을 살핍니다</p><p>정관과 임원 퇴직금 규정이 세무상 인정받는 형태인지 확인합니다</p></div>
-        <div><h4>정리하려는 방향</h4><ul><li>상속세 재원을 회사 밖에 마련하는 방법</li><li>주식 평가액 상승을 관리하는 이익 흐름</li><li>대표 유고 시 급여와 거래대금 지급 계획</li></ul></div>
+        <div><h4>정리하려는 방향</h4><ul><li>상속세 재원을 회사 밖에 마련하는 방법</li><li>주식 평가액 상승을 관리하는 이익 흐름</li><li>유고 시 급여와 대금 지급 계획</li></ul></div>
       </div>
     </div>
 
     <div class="case">
-      <div class="l"><small>예시 02 | 병의원 원장</small><h3>원장이 자리를 비우면<br>멈추는 의원</h3><p>원장 1인이 운영하는 의원</p></div>
+      <div class="l"><small>예시 02 | 병의원 원장</small><h3>원장이 자리를 비우면 멈추는 의원</h3><p>원장 1인이 운영하는 의원</p></div>
       <div class="r">
         <div><h4>이런 상황</h4><p>소득은 높은데 세율이 최고 구간에 걸려 있고 개인 명의 계약 여러 건이 겹쳐 있는 경우입니다</p><p>원장님이 몇 달 자리를 비우면 급여와 임차료가 부담이 됩니다</p></div>
         <div><h4>함께 보는 것</h4><p>법인 전환의 실익을 따져 보고 취업규칙과 급여체계를 점검합니다</p><p>겹친 계약은 하나씩 확인해 필요한 것을 가립니다</p></div>
@@ -260,7 +277,7 @@ h2 em{font-style:normal;color:var(--violet)}
     </div>
 
     <div class="case">
-      <div class="l"><small>예시 03 | 개인 자산가</small><h3>건물은 있는데<br>나눌 수도 팔 수도<br>없는 자산</h3><p>부동산 임대 중심 자산가</p></div>
+      <div class="l"><small>예시 03 | 개인 자산가</small><h3>건물은 있는데 나눌 수도 팔 수도 없는 자산</h3><p>부동산 임대 중심 자산가</p></div>
       <div class="r">
         <div><h4>이런 상황</h4><p>자산 대부분이 건물이면 상속이 열렸을 때 나누기도 팔기도 어렵습니다</p><p>자녀 간 지분 문제가 예상되는데 세금 낼 현금이 준비되지 않은 경우입니다</p></div>
         <div><h4>함께 보는 것</h4><p>예상 상속세를 먼저 계산합니다</p><p>유언과 유류분을 정리하고 사전 증여를 시기별로 나누는 방안을 검토합니다</p></div>
