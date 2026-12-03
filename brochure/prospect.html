@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>TRINITY ONE 안내 브로셔 (신규 상담용)</title>
+<style>
+@font-face{font-family:Pretendard;font-weight:300;src:url("../assets/fonts/Pretendard-Light.otf")}
+@font-face{font-family:Pretendard;font-weight:400;src:url("../assets/fonts/Pretendard-Regular.otf")}
+@font-face{font-family:Pretendard;font-weight:500;src:url("../assets/fonts/Pretendard-Medium.otf")}
+@font-face{font-family:Pretendard;font-weight:600;src:url("../assets/fonts/Pretendard-SemiBold.otf")}
+@font-face{font-family:Pretendard;font-weight:700;src:url("../assets/fonts/Pretendard-Bold.otf")}
+@font-face{font-family:Pretendard;font-weight:800;src:url("../assets/fonts/Pretendard-ExtraBold.otf")}
+@page{size:210mm 297mm;margin:0}
+:root{
+  --violet:#1A1A1A;--violet-d:#000000;--lav:#4D4D4D;--lav-l:#FFFFFF;
+  --ink:#1A1A1A;--tint:#F4F4F4;--line:#E0E0E0;--deep:#1A1A1A;--deep2:#1A1A1A;
+  --body:rgba(26,26,26,.84);--mute:rgba(26,26,26,.7);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Pretendard,sans-serif;color:var(--ink);word-break:keep-all;background:#8a879a;font-size:9.6pt;line-height:1.62;letter-spacing:-.01em}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page;margin:0 auto}
+@media screen{.page{margin:8mm auto;box-shadow:0 4px 24px rgba(0,0,0,.3)}}
+.pad{padding:19mm 18mm 0}
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:.2em;color:var(--lav);text-transform:uppercase}
+h2{font-size:23pt;line-height:1.3;font-weight:800;letter-spacing:-.035em;margin-top:3.5mm}
+h2 em{font-style:normal;color:var(--violet)}
+.card p,.scope span,.case p,.steps p,.get span,.faq p{text-wrap:pretty}
+.lead{font-size:10.4pt;line-height:1.72;color:var(--body);margin-top:5mm}
+.foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;align-items:center;font-size:7.2pt;letter-spacing:.08em;color:var(--mute);border-top:.25mm solid var(--line);padding-top:3.2mm}
+.foot b{font-weight:700;color:var(--ink);letter-spacing:.16em}
+.dark .foot{color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.16)}
+.dark .foot b{color:#fff}
+
+/* 1 cover */
+.cover{background:linear-gradient(170deg,var(--deep) 0%,#1A1A1A 58%,var(--deep2) 100%);color:#fff}
+.cover .city{position:absolute;left:0;right:0;bottom:0;height:138mm;background:url(img/cover-city.jpg) center/cover}
+.cover .city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1A1A1A 0%,rgba(26,26,26,.55) 26%,rgba(26,26,26,.25) 62%,rgba(26,26,26,.9) 100%)}
+.cover .in{position:relative;padding:22mm 20mm;height:100%;display:flex;flex-direction:column}
+.cover img.logo{width:62mm;display:block}
+.cover .kicker{margin-top:44mm;font-size:8.6pt;font-weight:700;letter-spacing:.26em;color:var(--lav-l)}
+.cover h1{font-size:31.5pt;line-height:1.27;font-weight:800;letter-spacing:-.04em;margin-top:6mm}
+.cover h1 span{color:var(--lav-l)}
+.cover .sub{font-size:11.6pt;line-height:1.75;color:rgba(255,255,255,.92);margin-top:8mm;font-weight:400}
+.cover .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:8pt;letter-spacing:.14em;color:rgba(255,255,255,.88)}
+.cover .bottom b{display:block;font-size:10pt;color:#fff;letter-spacing:.2em;margin-bottom:1.6mm}
+
+/* 2 about */
+.eq{margin-top:12mm;border-radius:1mm;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;padding:9mm 9mm 9.5mm}
+.eq .t{display:flex;align-items:baseline;justify-content:space-between}
+.eq .t strong{font-size:19pt;font-weight:800;letter-spacing:.02em}
+.eq .t span{font-size:8pt;letter-spacing:.2em;color:var(--lav-l);font-weight:600}
+.eq .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:6.5mm}
+.eq .c{border:.25mm solid rgba(255,255,255,.34);border-radius:1mm;padding:5mm 5mm 5.5mm;background:rgba(255,255,255,.045)}
+.eq .c small{font-size:7.6pt;letter-spacing:.14em;color:var(--lav-l);font-weight:700}
+.eq .c ul{list-style:none;display:flex;gap:2mm;margin-top:3.2mm}
+.eq .c li{flex:1;text-align:center;font-size:11.5pt;font-weight:700;padding:2.6mm 0;border-radius:1mm;background:rgba(255,255,255,.16)}
+.eq p{margin-top:6mm;font-size:9.6pt;color:rgba(255,255,255,.9);line-height:1.7}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:11mm}
+.card{border:.25mm solid var(--line);border-radius:1mm;padding:6mm 5.5mm 6.5mm;background:#fff}
+.card .k{font-size:7.2pt;letter-spacing:.18em;font-weight:700;color:var(--lav)}
+.card h3{font-size:12pt;font-weight:800;letter-spacing:-.03em;line-height:1.38;margin-top:2.2mm}
+.card p{font-size:8.9pt;line-height:1.68;color:var(--body);margin-top:2.6mm}
+.band{position:absolute;left:0;right:0;bottom:0;height:62mm;background:center/cover;color:#fff}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,26,26,.92) 0%,rgba(26,26,26,.78) 55%,rgba(26,26,26,.5) 100%)}
+.band .q{position:absolute;left:18mm;right:18mm;top:11.5mm}
+.band .q small{font-size:7.6pt;letter-spacing:.2em;color:var(--lav-l);font-weight:700}
+.band .q p{font-size:14.5pt;font-weight:700;line-height:1.55;letter-spacing:-.03em;margin-top:3mm}
+.band .foot{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.9)}
+.band .foot b{color:#fff}
+
+/* 3 why + scope */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm;margin-top:11mm}
+.why .card{display:flex;gap:4.2mm;padding:6.5mm 5.5mm 7mm}
+.why .n{font-size:17pt;font-weight:800;color:var(--violet);line-height:1;letter-spacing:-.02em;flex:none;width:9mm}
+.why h3{margin-top:0;font-size:10.4pt}
+.sect{margin-top:12mm}
+.p3 .sect{margin-top:19mm}
+.sect h2{font-size:18pt}
+.scope{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6.5mm}
+.scope div{background:var(--tint);border-radius:1mm;padding:6mm 5mm 6.4mm}
+.scope b{display:block;font-size:10.8pt;font-weight:800;letter-spacing:-.03em;color:var(--violet-d)}
+.scope span{display:block;font-size:8.5pt;line-height:1.62;color:var(--body);margin-top:1.6mm}
+.who{display:flex;gap:3mm;margin-top:8mm;align-items:center;font-size:8.8pt;color:var(--body)}
+.who b{font-size:7.6pt;letter-spacing:.16em;color:var(--lav);margin-right:1.5mm}
+.who i{font-style:normal;font-weight:600;color:var(--ink);border:.25mm solid var(--line);border-radius:1mm;padding:1.3mm 4mm}
+
+/* 4 cases */
+.case{margin-top:9mm;border:.25mm solid var(--line);border-radius:1mm;overflow:hidden;display:grid;grid-template-columns:47mm 1fr}
+.case .l{background:linear-gradient(160deg,var(--deep),var(--deep2));color:#fff;padding:8mm 5.5mm}
+.case .l small{white-space:nowrap;font-size:7.4pt;letter-spacing:.1em;font-weight:700;color:var(--lav-l)}
+.case .l h3{font-size:12.2pt;line-height:1.42;font-weight:800;letter-spacing:-.035em;margin-top:3mm}
+.case .l p{font-size:8.2pt;line-height:1.6;color:rgba(255,255,255,.85);margin-top:4mm}
+.case .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;padding:9mm 6mm 9mm}
+.case h4{font-size:7.6pt;letter-spacing:.06em;font-weight:800;color:var(--violet);padding-bottom:1.8mm;border-bottom:.25mm solid var(--line);margin-bottom:2.4mm}
+.case .r p{font-size:8.7pt;line-height:1.7;color:var(--body);text-wrap:balance}
+.case .r p+p{margin-top:2mm}
+.case ul{list-style:none}
+.case li{font-size:8.7pt;line-height:1.5;font-weight:600;color:var(--ink);padding-left:4mm;position:relative;margin-bottom:2.6mm;text-wrap:balance}
+.case li::before{content:"";position:absolute;left:0;top:1.7mm;width:1.9mm;height:1.9mm;border-radius:50%;background:var(--violet)}
+.note{margin-top:5mm;font-size:8pt;color:var(--mute)}
+
+/* 4 cases: 가로 배치 */
+.case{display:block;margin-top:6.5mm}
+.case .l{display:flex;align-items:baseline;gap:5mm;padding:3.6mm 7mm 3.8mm}
+.case .l small{flex:none}
+.case .l h3{margin-top:0;font-size:12.6pt;flex:1}
+.case .l p{margin-top:0;flex:none;font-size:8.2pt}
+.case .r{display:block;padding:1mm 7mm 1.4mm}
+
+.case .r>div{display:grid;grid-template-columns:23mm 1fr;align-items:baseline;padding:4mm 0;border-top:.25mm solid var(--line)}
+.case .r>div:first-child{border-top:0}
+.case h4{border:0;padding:0;margin:0;font-size:8.2pt;grid-column:1;grid-row:1 / span 3}
+.case .r p,.case .r ul{grid-column:2}
+.case .r p{font-size:9.2pt;line-height:1.7;text-wrap:wrap}
+.case .r p+p{margin-top:.4mm}
+.case ul{display:flex;justify-content:space-between;gap:3mm}
+.case li{margin-bottom:0;font-size:8.3pt;text-wrap:wrap;white-space:nowrap;padding-left:3.4mm}
+
+/* 5 process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8mm;border:.25mm solid var(--line);border-radius:1mm;overflow:hidden}
+.steps div{padding:6mm 6mm 6.5mm;border-right:.25mm solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps small{display:block;font-size:7.4pt;font-weight:800;letter-spacing:.16em;color:var(--lav);border-bottom:.3mm solid var(--violet);padding-bottom:2mm}
+.steps h3{font-size:12.6pt;font-weight:800;letter-spacing:-.03em;margin-top:3.4mm}
+.steps p{font-size:8.9pt;line-height:1.68;color:var(--body);margin-top:2mm}
+.steps.s5{grid-template-columns:repeat(5,1fr)}
+.steps.s5 div{padding:7mm 4mm 8mm}
+.steps.s5 h3{font-size:10.8pt}
+.steps.s5 p{font-size:8.2pt}
+.get{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:6.5mm}
+.get div{background:var(--tint);border-radius:1mm;padding:6.5mm 4.6mm 7.5mm}
+.get i{font-style:normal;font-size:14pt;font-weight:800;color:var(--violet);line-height:1}
+.get b{display:block;font-size:10.2pt;font-weight:800;letter-spacing:-.035em;margin-top:2.6mm;line-height:1.36}
+.get span{display:block;font-size:8.2pt;line-height:1.6;color:var(--body);margin-top:1.8mm}
+.promise{margin-top:8mm;border-radius:1mm;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;padding:8.5mm 9mm 9mm}
+.promise h3{font-size:16pt;font-weight:800;letter-spacing:-.035em}
+.promise p{font-size:9.4pt;line-height:1.72;color:rgba(255,255,255,.9);margin-top:2.6mm}
+.promise ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:6mm}
+.promise li{border:.25mm solid rgba(255,255,255,.36);border-radius:1mm;padding:3.6mm 2mm;text-align:center;font-size:9.4pt;font-weight:700;background:rgba(255,255,255,.05)}
+.promise li small{display:block;font-size:7.6pt;font-weight:500;color:var(--lav-l);margin-top:.8mm}
+
+/* 6 back */
+.back{background:linear-gradient(175deg,var(--deep) 0%,#1A1A1A 60%,var(--deep2) 100%);color:#fff}
+.back .in{padding:22mm 20mm 0}
+.back .eyebrow{color:var(--lav-l)}
+.back h2{font-size:25pt}
+.back h2 em{color:var(--lav-l)}
+.back .lead{color:rgba(255,255,255,.9)}
+.qrs{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:12mm}
+.qr{background:#fff;color:var(--ink);border-radius:1mm;padding:6mm;display:flex;gap:5.5mm;align-items:center}
+.qr img{width:30mm;height:30mm;display:block;flex:none}
+.qr small{font-size:7.2pt;letter-spacing:.16em;font-weight:700;color:var(--lav)}
+.qr b{display:block;font-size:12pt;font-weight:800;letter-spacing:-.035em;line-height:1.36;margin-top:1.6mm}
+.qr span{display:block;font-size:8.2pt;color:var(--body);line-height:1.56;margin-top:1.8mm}
+.info{margin-top:11mm;display:grid;grid-template-columns:1fr 1fr;gap:0 10mm}
+.info div{display:flex;gap:5mm;padding:3.6mm 0;border-top:.25mm solid rgba(255,255,255,.16);font-size:9.6pt}
+.info dt{flex:none;width:16mm;font-size:7.6pt;letter-spacing:.14em;color:var(--lav-l);font-weight:700;padding-top:.5mm}
+.info dd{font-weight:500}
+.faq{margin-top:11mm;display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.faq div{border-top:.5mm solid var(--lav-l);padding-top:4mm}
+.faq small{font-size:7.4pt;letter-spacing:.16em;color:var(--lav-l);font-weight:700}
+.faq b{display:block;font-size:10.6pt;font-weight:700;letter-spacing:-.03em;line-height:1.42;margin-top:1.4mm}
+.faq p{font-size:8.5pt;line-height:1.68;color:rgba(255,255,255,.88);margin-top:2.4mm}
+.spon{margin-top:12mm;padding-top:5mm;padding-bottom:5mm;border:.25mm solid rgba(255,255,255,.34);border-radius:1mm;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04)}
+.spon small{font-size:7.4pt;letter-spacing:.18em;color:var(--lav-l);font-weight:700}
+.spon b{display:block;font-size:13pt;font-weight:800;margin-top:1.2mm}
+.spon ul{list-style:none;display:flex;gap:8mm}
+.spon li{font-size:7.8pt;color:rgba(255,255,255,.85);text-align:right}
+.spon li strong{display:block;font-size:12.5pt;color:#fff;font-weight:800;letter-spacing:-.01em}
+.back .end{position:absolute;left:20mm;right:20mm;bottom:10mm}
+.back .end img{width:38mm;display:block}
+.slot{background:#FFE08A;color:#1A1A1A;font-weight:700;padding:0 1.5mm;border-radius:1mm}
+.back .end p{margin-top:3.5mm;font-size:7.6pt;line-height:1.7;color:rgba(255,255,255,.9);border-top:.25mm solid rgba(255,255,255,.16);padding-top:4mm}
+</style>
+</head>
+<body>
+
+<!-- 1 표지 -->
+<section class="page cover">
+  <div class="city"></div>
+  <div class="in">
+    <img class="logo" src="../assets/logo-horizontal-light.png" alt="TRINITY ONE">
+    <div class="kicker">COMPANY BROCHURE</div>
+    <h1>상품보다 먼저<br>회사의 숫자와 서류를 <span>읽는 팀입니다</span></h1>
+    <p class="sub">세무, 회계, 노무, 법률 전문가가 한 팀으로 움직이는 컨설팅 그룹</p>
+    <div class="bottom">
+      <div><b>TRINITY ONE</b>The Only Strategy for the 0.1%</div>
+      <div>trinityone.co.kr</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 소개 -->
+<section class="page">
+  <div class="pad">
+    <div class="eyebrow">About TRINITY ONE</div>
+    <h2>보험을 파는 사람이 아니라 <em>구조를 읽는 팀</em>이 봅니다</h2>
+    <p class="lead">TRINITY ONE은 법인 대표님과 자산가분들의 경영, 승계 과정에서 생기는 문제를<br>세무사, 회계사, 변호사, 노무사 등 전문직이 같은 자료를 함께 보고 풀어가는 컨설팅 그룹입니다<br>보험은 진단의 결론이지 출발점이 아닙니다</p>
+
+    <div class="eq">
+      <div class="t"><strong>3 × 3 × 3 = ONE</strong><span>BRAND PHILOSOPHY</span></div>
+      <div class="cols">
+        <div class="c"><small>세 기둥</small><ul><li>사람</li><li>돈</li><li>지식</li></ul></div>
+        <div class="c"><small>세 전문 영역</small><ul><li>법률</li><li>세무</li><li>금융</li></ul></div>
+        <div class="c"><small>세 가치</small><ul><li>보호</li><li>증식</li><li>영속</li></ul></div>
+      </div>
+      <p>27가지 조합이 충돌 없이 맞물려 단 하나의 답으로 수렴합니다</p>
+    </div>
+
+    <div class="trio">
+      <div class="card"><div class="k">EXPERT TEAM</div><h3>전문가 그룹이<br>함께 진단합니다</h3><p>진단은 한 사람이 하지 않습니다<br>세무, 회계, 노무, 법률 전문가가<br>하나의 결론을 만듭니다</p></div>
+      <div class="card"><div class="k">INDEPENDENT</div><h3>여러 보험사 상품을<br>독립 비교합니다</h3><p>특정 회사에 얽매이지 않습니다<br>남길 계약과 정리할 계약을<br>있는 그대로 비교합니다</p></div>
+      <div class="card"><div class="k">BACKED BY</div><h3>인카금융서비스(주) 소속</h3><p>2022년 코스닥에 상장한 GA입니다<br>불완전판매율 0.00%의<br>관리 체계 위에서 진행됩니다</p></div>
+    </div>
+  </div>
+  <div class="band" style="background-image:url(img/band-services.jpg)">
+    <div class="q"><small>OUR PRINCIPLE</small><p>좋은 설계는 상품에서 나오지 않습니다<br>회사의 숫자와 서류를 먼저 읽고 무엇이 비어 있는지 찾는 데서 시작합니다</p></div>
+    <div class="foot"><span><b>TRINITY ONE</b></span><span>02</span></div>
+  </div>
+</section>
+
+<!-- 3 왜 + 다루는 주제 -->
+<section class="page p3">
+  <div class="pad">
+    <div class="eyebrow">Why Re-check</div>
+    <h2>보험이 잘못된 게 아니라 <em>설계의 순서</em>가 잘못된 것입니다</h2>
+    <p class="lead">대부분의 계약은 회사의 재무제표도, 정관도, 세무 상황도 보지 않은 채 만들어집니다<br>진단 없이 만들어진 설계는 필요할 때 작동하지 않습니다</p>
+
+    <div class="why">
+      <div class="card"><div class="n">01</div><div><h3>회사를 보지 않고 상품부터 정합니다</h3><p>재무제표와 정관을 확인하지 않은 상태에서<br>상품이 먼저 결정됩니다</p></div></div>
+      <div class="card"><div class="n">02</div><div><h3>세무, 노무, 법률이 빠져 있습니다</h3><p>정관에 임원 퇴직금 규정이 없으면<br>세무상 인정받지 못하거나 실행 단계에서 막힙니다</p></div></div>
+      <div class="card"><div class="n">03</div><div><h3>한 회사 상품 안에서만<br>비교됩니다</h3><p>더 나은 조건이 있어도<br>비교 테이블에 오르지 못합니다</p></div></div>
+      <div class="card"><div class="n">04</div><div><h3>가입 이후 한 번도<br>다시 보지 않습니다</h3><p>매출도, 지분도, 가족 구성도 바뀌는데<br>계약만 처음 그대로 남아 있습니다</p></div></div>
+    </div>
+
+    <div class="sect">
+      <div class="eyebrow">What We Review</div>
+      <h2>전문가 팀이 함께 검토하는 주제</h2>
+      <div class="scope">
+        <div><b>가업승계</b><span>지분을 언제, 어떤 방법으로 넘길지와<br>그때 필요한 세금 재원</span></div>
+        <div><b>상속과 증여</b><span>예상 세액 계산, 사전 증여 계획,<br>유언과 유류분 정리</span></div>
+        <div><b>미처분이익잉여금</b><span>사내에 쌓인 이익의 흐름을<br>배당과 보수 설계로 정리</span></div>
+        <div><b>임원 보수와 퇴직금</b><span>정관과 지급 규정을<br>세무상 인정받는 형태로 정비</span></div>
+        <div><b>비상장주식 가치평가</b><span>지금의 주식 평가액과<br>앞으로의 변동 요인 확인</span></div>
+        <div><b>기존 보험 계약 진단</b><span>겹친 계약과 비어 있는 구간을<br>현재 상황 기준으로 재점검</span></div>
+      </div>
+      <div class="who"><b>FOR</b><i>법인 대표</i><i>병의원 원장</i><i>개인 자산가</i></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>03</span></div>
+</section>
+
+<!-- 4 예시 상황 -->
+<section class="page">
+  <div class="pad">
+    <div class="eyebrow">Scenarios</div>
+    <h2>이런 상황이라면 <em>이렇게 검토</em>합니다</h2>
+
+    <div class="case" style="margin-top:9mm">
+      <div class="l"><small>예시 01 | 법인 대표</small><h3>이익은 쌓였는데 세금 낼 현금이 없는 회사</h3><p>업력이 긴 비상장 법인</p></div>
+      <div class="r">
+        <div><h4>이런 상황</h4><p>이익이 배당 없이 사내에 쌓이면 비상장주식 평가액이 함께 올라갑니다</p><p>대표님 유고 시 상속세가 회사 현금을 넘어설 수 있고 정관에 퇴직금 규정이 없는 경우도 많습니다</p></div>
+        <div><h4>함께 보는 것</h4><p>주식가치를 다시 평가하고 배당과 보수 설계로 잉여금 흐름을 살핍니다</p><p>정관과 임원 퇴직금 규정이 세무상 인정받는 형태인지 확인합니다</p></div>
+        <div><h4>정리하려는 방향</h4><ul><li>상속세 재원을 회사 밖에 마련하는 방법</li><li>주식 평가액 상승을 관리하는 이익 흐름</li><li>유고 시 급여와 대금 지급 계획</li></ul></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="l"><small>예시 02 | 병의원 원장</small><h3>원장이 자리를 비우면 멈추는 의원</h3><p>원장 1인이 운영하는 의원</p></div>
+      <div class="r">
+        <div><h4>이런 상황</h4><p>소득은 높은데 세율이 최고 구간에 걸려 있고 개인 명의 계약 여러 건이 겹쳐 있는 경우입니다</p><p>원장님이 몇 달 자리를 비우면 급여와 임차료가 부담이 됩니다</p></div>
+        <div><h4>함께 보는 것</h4><p>법인 전환의 실익을 따져 보고 취업규칙과 급여체계를 점검합니다</p><p>겹친 계약은 하나씩 확인해 필요한 것을 가립니다</p></div>
+        <div><h4>정리하려는 방향</h4><ul><li>중복 계약 정리와 고정비 점검</li><li>원장 부재 기간의 운영 자금 계획</li><li>소득이 한 곳에 몰리지 않는 구조</li></ul></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="l"><small>예시 03 | 개인 자산가</small><h3>건물은 있는데 나눌 수도 팔 수도 없는 자산</h3><p>부동산 임대 중심 자산가</p></div>
+      <div class="r">
+        <div><h4>이런 상황</h4><p>자산 대부분이 건물이면 상속이 열렸을 때 나누기도 팔기도 어렵습니다</p><p>자녀 간 지분 문제가 예상되는데 세금 낼 현금이 준비되지 않은 경우입니다</p></div>
+        <div><h4>함께 보는 것</h4><p>예상 상속세를 먼저 계산합니다</p><p>유언과 유류분을 정리하고 사전 증여를 시기별로 나누는 방안을 검토합니다</p></div>
+        <div><h4>정리하려는 방향</h4><ul><li>건물을 급히 팔지 않고 세금을 내는 재원</li><li>분쟁 소지를 미리 정리한 승계 계획</li><li>증여 시점별 세 부담 예측</li></ul></div>
+      </div>
+    </div>
+    <p class="note">이해를 돕기 위해 구성한 예시 상황이며 실제 검토 내용과 결과는 개별 상황에 따라 달라집니다</p>
+  </div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>04</span></div>
+</section>
+
+<!-- 5 절차 -->
+<section class="page">
+  <div class="pad">
+    <div class="eyebrow">Process</div>
+    <h2>진단이 먼저입니다<br><em>제안은 그다음</em>입니다</h2>
+
+    <div class="steps s5">
+      <div><small>STEP 1</small><h3>상담 신청</h3><p>카카오톡이나 전화로<br>고민을 알려주십시오</p></div>
+      <div><small>STEP 2</small><h3>자료 확인</h3><p>재무제표, 정관,<br>가입 내역을<br>함께 확인합니다</p></div>
+      <div><small>STEP 3</small><h3>전문가 팀 검토</h3><p>분야별 전문가가<br>같은 자료를<br>함께 봅니다</p></div>
+      <div><small>STEP 4</small><h3>결과 설명</h3><p>보완할 곳과<br>그대로 둘 곳을<br>구분해 설명드립니다</p></div>
+      <div><small>STEP 5</small><h3>실행과 점검</h3><p>결정하신 내용을<br>실행하고 이후 변화를<br>다시 살핍니다</p></div>
+    </div>
+
+    <div class="sect" style="margin-top:15mm">
+      <div class="eyebrow">What We Check</div>
+      <h2>검토에서 확인하는 네 가지</h2>
+      <div class="get">
+        <div><i>01</i><b>기존 계약 현황</b><span>어떤 계약이 몇 건 있고<br>무엇이 겹치는지 봅니다</span></div>
+        <div><i>02</i><b>비어 있는 구간</b><span>회사와 가족의 상황에 비해<br>빠진 곳을 찾습니다</span></div>
+        <div><i>03</i><b>세무, 노무, 법률 리스크</b><span>정관, 지분, 규정에서<br>먼저 정리할 항목을 봅니다</span></div>
+        <div><i>04</i><b>우선순위</b><span>지금 할 것과 나중에 할 것을<br>순서로 구분합니다</span></div>
+      </div>
+    </div>
+
+    <div class="promise" style="margin-top:15mm;padding:11mm 9mm 11.5mm">
+      <h3>가입 권유보다 판단할 근거를 먼저 드립니다</h3>
+      <p>지금 계약이 잘 설계돼 있다면 그대로 두시는 것이 맞다고 말씀드립니다<br>결정은 검토 결과를 보신 뒤 대표님이 하시면 됩니다</p>
+      <ul>
+        <li>진단 먼저<small>상품은 그다음입니다</small></li>
+        <li>한 팀 검토<small>분야별 전문가 참여</small></li>
+        <li>독립 비교<small>여러 보험사 상품</small></li>
+        <li>근거와 함께<small>결과를 직접 설명</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>05</span></div>
+</section>
+
+<!-- 6 뒷표지 -->
+<section class="page back">
+  <div class="in">
+    <div class="eyebrow">Contact</div>
+    <h2>지금 든 보험이 맞는지 <em>먼저 확인부터</em> 해보세요</h2>
+    <p class="lead">카카오톡으로 편하게 문의하시면 됩니다<br>어떤 서류가 필요한지부터 순서대로 안내해 드립니다</p>
+
+    <div class="qrs">
+      <div class="qr"><img src="img/qr-kakao.png" alt="카카오톡 상담 QR"><div><small>KAKAOTALK</small><b>카카오톡으로<br>상담 신청</b><span>카메라로 QR을 비추면<br>상담 채팅으로 연결됩니다</span></div></div>
+      <div class="qr"><img src="img/qr-site.png" alt="홈페이지 QR"><div><small>WEBSITE</small><b>홈페이지에서<br>더 보기</b><span>trinityone.co.kr/customer</span></div></div>
+    </div>
+
+    <dl class="info">
+      <div><dt>TEL</dt><dd>02-2138-0797</dd></div>
+      <div><dt>EMAIL</dt><dd>hq1.trinity@gmail.com</dd></div>
+      <div><dt>ADDRESS</dt><dd>서울특별시 강남구 테헤란로77길 11-15 12F</dd></div>
+      <div><dt>WEB</dt><dd>trinityone.co.kr</dd></div>
+    </dl>
+
+    <div class="faq">
+      <div><small>Q1</small><b>어떤 자료를 준비해야 하나요?</b><p>기존 증권과 최근 재무제표, 정관<br>세 가지면 시작할 수 있습니다<br>없으셔도 발급 방법부터 안내해 드립니다</p></div>
+      <div><small>Q2</small><b>개인도 상담할 수 있나요?</b><p>가능합니다<br>병의원 원장님, 개인 자산가분들도<br>상담하실 수 있습니다</p></div>
+      <div><small>Q3</small><b>지금 담당 설계사가 따로 있습니다</b><p>그대로 두셔도 됩니다<br>다른 시각에서 한 번 더<br>확인해 보시라는 제안입니다</p></div>
+    </div>
+
+    <div class="spon">
+      <div><small>BACKED BY</small><b>인카금융서비스(주)</b></div>
+      <ul>
+        <li><strong>2022</strong>코스닥 상장 GA</li>
+        <li><strong>22,637명+</strong>소속 설계사</li>
+        <li><strong>0.00%</strong>불완전판매율</li>
+      </ul>
+    </div>
+  </div>
+  <div class="end">
+    <img src="../assets/logo-horizontal-light.png" alt="TRINITY ONE">
+    <p>TRINITY ONE은 인카금융서비스(주) 소속 조직입니다 | 본 자료는 보험대리점의 업무 안내 자료입니다<br>보험계약 체결 전에 상품설명서와 약관을 반드시 읽어보시기 바랍니다<br>기존 보험계약을 해지하고 새로운 보험계약을 체결하면 보험인수가 거절되거나 보험료가 인상되거나 보장내용이 달라질 수 있습니다<br><span class="slot">심의필 번호 기재 자리</span> | © 2026 TRINITY ONE</p>
+  </div>
+</section>
+
+</body>
+</html>

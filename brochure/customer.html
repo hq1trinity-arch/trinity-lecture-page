@@ -13,9 +13,9 @@
 @font-face{font-family:Pretendard;font-weight:800;src:url("../assets/fonts/Pretendard-ExtraBold.otf")}
 @page{size:210mm 297mm;margin:0}
 :root{
-  --violet:#1A1A1A;--violet-d:#000000;--lav:#6B6B6B;--lav-l:#FFFFFF;
+  --violet:#1A1A1A;--violet-d:#000000;--lav:#4D4D4D;--lav-l:#FFFFFF;
   --ink:#1A1A1A;--tint:#F4F4F4;--line:#E0E0E0;--deep:#1A1A1A;--deep2:#1A1A1A;
-  --body:rgba(26,26,26,.74);--mute:rgba(26,26,26,.52);
+  --body:rgba(26,26,26,.84);--mute:rgba(26,26,26,.7);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -30,20 +30,20 @@ h2 em{font-style:normal;color:var(--violet)}
 .lead{font-size:10.4pt;line-height:1.72;color:var(--body);margin-top:5mm}
 .foot{position:absolute;left:18mm;right:18mm;bottom:10mm;display:flex;justify-content:space-between;align-items:center;font-size:7.2pt;letter-spacing:.08em;color:var(--mute);border-top:.25mm solid var(--line);padding-top:3.2mm}
 .foot b{font-weight:700;color:var(--ink);letter-spacing:.16em}
-.dark .foot{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.16)}
+.dark .foot{color:rgba(255,255,255,.9);border-color:rgba(255,255,255,.16)}
 .dark .foot b{color:#fff}
 
 /* 1 cover */
 .cover{background:linear-gradient(170deg,var(--deep) 0%,#1A1A1A 58%,var(--deep2) 100%);color:#fff}
 .cover .city{position:absolute;left:0;right:0;bottom:0;height:138mm;background:url(img/cover-city.jpg) center/cover}
-.cover .city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1A1A1A 0%,rgba(26,26,26,.55) 26%,rgba(26,26,26,.08) 62%,rgba(26,26,26,.7) 100%)}
+.cover .city::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1A1A1A 0%,rgba(26,26,26,.55) 26%,rgba(26,26,26,.25) 62%,rgba(26,26,26,.9) 100%)}
 .cover .in{position:relative;padding:22mm 20mm;height:100%;display:flex;flex-direction:column}
 .cover img.logo{width:62mm;display:block}
 .cover .kicker{margin-top:44mm;font-size:8.6pt;font-weight:700;letter-spacing:.26em;color:var(--lav-l)}
 .cover h1{font-size:31.5pt;line-height:1.27;font-weight:800;letter-spacing:-.04em;margin-top:6mm}
 .cover h1 span{color:var(--lav-l)}
-.cover .sub{font-size:11.6pt;line-height:1.75;color:rgba(255,255,255,.82);margin-top:8mm;font-weight:400}
-.cover .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:8pt;letter-spacing:.14em;color:rgba(255,255,255,.72)}
+.cover .sub{font-size:11.6pt;line-height:1.75;color:rgba(255,255,255,.92);margin-top:8mm;font-weight:400}
+.cover .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;font-size:8pt;letter-spacing:.14em;color:rgba(255,255,255,.88)}
 .cover .bottom b{display:block;font-size:10pt;color:#fff;letter-spacing:.2em;margin-bottom:1.6mm}
 
 /* 2 about */
@@ -56,7 +56,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .eq .c small{font-size:7.6pt;letter-spacing:.14em;color:var(--lav-l);font-weight:700}
 .eq .c ul{list-style:none;display:flex;gap:2mm;margin-top:3.2mm}
 .eq .c li{flex:1;text-align:center;font-size:11.5pt;font-weight:700;padding:2.6mm 0;border-radius:1mm;background:rgba(255,255,255,.16)}
-.eq p{margin-top:6mm;font-size:9.6pt;color:rgba(255,255,255,.8);line-height:1.7}
+.eq p{margin-top:6mm;font-size:9.6pt;color:rgba(255,255,255,.9);line-height:1.7}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-top:11mm}
 .card{border:.25mm solid var(--line);border-radius:1mm;padding:6mm 5.5mm 6.5mm;background:#fff}
 .card .k{font-size:7.2pt;letter-spacing:.18em;font-weight:700;color:var(--lav)}
@@ -67,7 +67,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .band .q{position:absolute;left:18mm;right:18mm;top:11.5mm}
 .band .q small{font-size:7.6pt;letter-spacing:.2em;color:var(--lav-l);font-weight:700}
 .band .q p{font-size:14.5pt;font-weight:700;line-height:1.55;letter-spacing:-.03em;margin-top:3mm}
-.band .foot{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.55)}
+.band .foot{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.9)}
 .band .foot b{color:#fff}
 
 /* 3 why + scope */
@@ -91,7 +91,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .case .l{background:linear-gradient(160deg,var(--deep),var(--deep2));color:#fff;padding:8mm 5.5mm}
 .case .l small{white-space:nowrap;font-size:7.4pt;letter-spacing:.1em;font-weight:700;color:var(--lav-l)}
 .case .l h3{font-size:12.2pt;line-height:1.42;font-weight:800;letter-spacing:-.035em;margin-top:3mm}
-.case .l p{font-size:8.2pt;line-height:1.6;color:rgba(255,255,255,.68);margin-top:4mm}
+.case .l p{font-size:8.2pt;line-height:1.6;color:rgba(255,255,255,.85);margin-top:4mm}
 .case .r{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm;padding:9mm 6mm 9mm}
 .case h4{font-size:7.6pt;letter-spacing:.06em;font-weight:800;color:var(--violet);padding-bottom:1.8mm;border-bottom:.25mm solid var(--line);margin-bottom:2.4mm}
 .case .r p{font-size:8.7pt;line-height:1.7;color:var(--body);text-wrap:balance}
@@ -136,10 +136,28 @@ h2 em{font-style:normal;color:var(--violet)}
 .get span{display:block;font-size:8.2pt;line-height:1.6;color:var(--body);margin-top:1.8mm}
 .promise{margin-top:8mm;border-radius:1mm;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#fff;padding:8.5mm 9mm 9mm}
 .promise h3{font-size:16pt;font-weight:800;letter-spacing:-.035em}
-.promise p{font-size:9.4pt;line-height:1.72;color:rgba(255,255,255,.8);margin-top:2.6mm}
+.promise p{font-size:9.4pt;line-height:1.72;color:rgba(255,255,255,.9);margin-top:2.6mm}
 .promise ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:3.5mm;margin-top:6mm}
 .promise li{border:.25mm solid rgba(255,255,255,.36);border-radius:1mm;padding:3.6mm 2mm;text-align:center;font-size:9.4pt;font-weight:700;background:rgba(255,255,255,.05)}
 .promise li small{display:block;font-size:7.6pt;font-weight:500;color:var(--lav-l);margin-top:.8mm}
+
+/* roles + when + facts + docs */
+.roles{margin-top:9mm;border-top:.5mm solid var(--ink)}
+.roles div{display:grid;grid-template-columns:36mm 1fr;align-items:baseline;padding:5.2mm 0;border-bottom:.25mm solid var(--line)}
+.roles b{font-size:12pt;font-weight:800;letter-spacing:-.03em}
+.roles span{font-size:9.8pt;color:var(--body)}
+.when{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:7mm}
+.when div{background:var(--tint);border-radius:1mm;padding:5.5mm 4.6mm 6mm;font-size:9.4pt;font-weight:700;letter-spacing:-.03em;line-height:1.5}
+.when i{display:block;font-style:normal;font-size:8pt;font-weight:800;color:var(--mute);margin-bottom:2mm}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm;margin-top:9mm}
+.facts div{border:.25mm solid var(--line);border-top:.6mm solid var(--ink);padding:6mm 5mm 6.5mm}
+.facts small{display:block;font-size:8.6pt;font-weight:700;color:var(--mute)}
+.facts strong{display:block;font-size:19pt;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin-top:2.4mm}
+.facts p{font-size:8.8pt;line-height:1.66;color:var(--body);margin-top:3mm}
+.facts em{display:block;font-style:normal;font-size:7.4pt;color:var(--mute);margin-top:2.6mm}
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;margin-top:6.5mm;list-style:none}
+.docs li{font-size:9.8pt;font-weight:600;padding:3.6mm 0 3.6mm 7mm;border-bottom:.25mm solid var(--line);position:relative}
+.docs li::before{content:"";position:absolute;left:0;top:4.4mm;width:3.2mm;height:3.2mm;border:.35mm solid var(--ink)}
 
 /* 6 back */
 .back{background:linear-gradient(175deg,var(--deep) 0%,#1A1A1A 60%,var(--deep2) 100%);color:#fff}
@@ -147,7 +165,7 @@ h2 em{font-style:normal;color:var(--violet)}
 .back .eyebrow{color:var(--lav-l)}
 .back h2{font-size:25pt}
 .back h2 em{color:var(--lav-l)}
-.back .lead{color:rgba(255,255,255,.8)}
+.back .lead{color:rgba(255,255,255,.9)}
 .qrs{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:12mm}
 .qr{background:#fff;color:var(--ink);border-radius:1mm;padding:6mm;display:flex;gap:5.5mm;align-items:center}
 .qr img{width:30mm;height:30mm;display:block;flex:none}
@@ -162,17 +180,17 @@ h2 em{font-style:normal;color:var(--violet)}
 .faq div{border-top:.5mm solid var(--lav-l);padding-top:4mm}
 .faq small{font-size:7.4pt;letter-spacing:.16em;color:var(--lav-l);font-weight:700}
 .faq b{display:block;font-size:10.6pt;font-weight:700;letter-spacing:-.03em;line-height:1.42;margin-top:1.4mm}
-.faq p{font-size:8.5pt;line-height:1.68;color:rgba(255,255,255,.72);margin-top:2.4mm}
+.faq p{font-size:8.5pt;line-height:1.68;color:rgba(255,255,255,.88);margin-top:2.4mm}
 .spon{margin-top:12mm;padding-top:5mm;padding-bottom:5mm;border:.25mm solid rgba(255,255,255,.34);border-radius:1mm;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.04)}
 .spon small{font-size:7.4pt;letter-spacing:.18em;color:var(--lav-l);font-weight:700}
 .spon b{display:block;font-size:13pt;font-weight:800;margin-top:1.2mm}
 .spon ul{list-style:none;display:flex;gap:8mm}
-.spon li{font-size:7.8pt;color:rgba(255,255,255,.66);text-align:right}
+.spon li{font-size:7.8pt;color:rgba(255,255,255,.85);text-align:right}
 .spon li strong{display:block;font-size:12.5pt;color:#fff;font-weight:800;letter-spacing:-.01em}
 .back .end{position:absolute;left:20mm;right:20mm;bottom:10mm}
 .back .end img{width:38mm;display:block}
 .slot{background:#FFE08A;color:#1A1A1A;font-weight:700;padding:0 1.5mm;border-radius:1mm}
-.back .end p{margin-top:3.5mm;font-size:7.2pt;line-height:1.7;color:rgba(255,255,255,.5);border-top:.25mm solid rgba(255,255,255,.16);padding-top:4mm}
+.back .end p{margin-top:3.5mm;font-size:7.6pt;line-height:1.7;color:rgba(255,255,255,.9);border-top:.25mm solid rgba(255,255,255,.16);padding-top:4mm}
 </style>
 </head>
 <body>
@@ -252,6 +270,37 @@ h2 em{font-style:normal;color:var(--violet)}
   <div class="foot"><span><b>TRINITY ONE</b></span><span>03</span></div>
 </section>
 
+<!-- 역할과 점검 시점 -->
+<section class="page">
+  <div class="pad">
+    <div class="eyebrow">One Team</div>
+    <h2>같은 자료를 <em>다섯 개의 눈</em>으로 봅니다</h2>
+    <p class="lead">한 사람이 모든 분야를 볼 수는 없습니다<br>분야별 전문가가 각자 맡은 부분을 확인하고 하나의 결론으로 모읍니다</p>
+    <div class="roles">
+      <div><b>세무사</b><span>상속세와 증여세 예상 세액, 배당과 보수 설계, 세무상 인정 여부</span></div>
+      <div><b>회계사</b><span>비상장주식 가치평가, 재무제표 분석, 잉여금 흐름</span></div>
+      <div><b>변호사</b><span>정관과 규정 정비, 유언과 유류분, 주주 간 분쟁 예방</span></div>
+      <div><b>노무사</b><span>취업규칙, 급여체계, 임원과 직원의 퇴직급여 제도</span></div>
+      <div><b>보험 컨설턴트</b><span>보장 현황 점검, 여러 보험사 조건 비교, 계약 유지 관리</span></div>
+    </div>
+    <div class="sect" style="margin-top:17mm">
+      <div class="eyebrow">When To Review</div>
+      <h2>이럴 때 다시 점검합니다</h2>
+      <div class="when">
+        <div><i>01</i>대표 보수나<br>직급이 바뀔 때</div>
+        <div><i>02</i>증자나 지분 이동이<br>있을 때</div>
+        <div><i>03</i>매출과 이익이<br>크게 늘 때</div>
+        <div><i>04</i>임원이 취임하거나<br>퇴임할 때</div>
+        <div><i>05</i>결혼, 출생 등<br>가족 구성이 바뀔 때</div>
+        <div><i>06</i>부동산을<br>사거나 팔 때</div>
+        <div><i>07</i>정관을<br>바꿀 때</div>
+        <div><i>08</i>승계를 준비하기<br>시작할 때</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>04</span></div>
+</section>
+
 <!-- 4 예시 상황 -->
 <section class="page">
   <div class="pad">
@@ -286,7 +335,38 @@ h2 em{font-style:normal;color:var(--violet)}
     </div>
     <p class="note">이해를 돕기 위해 구성한 예시 상황이며 실제 검토 내용과 결과는 개별 상황에 따라 달라집니다</p>
   </div>
-  <div class="foot"><span><b>TRINITY ONE</b></span><span>04</span></div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>05</span></div>
+</section>
+
+<!-- 알아두면 좋은 기준 -->
+<section class="page">
+  <div class="pad">
+    <div class="eyebrow">Key Standards</div>
+    <h2>대표님이 <em>알아두면 좋은 기준</em></h2>
+    <p class="lead">검토할 때 가장 자주 확인하는 법령 기준입니다</p>
+    <div class="facts">
+      <div><small>상속세와 증여세 세율</small><strong>10~50%</strong><p>과세표준에 따라<br>5단계 누진세율이 적용됩니다</p><em>상속세 및 증여세법 제26조</em></div>
+      <div><small>증여재산공제</small><strong>10년 합산</strong><p>배우자 6억원,<br>성년 자녀 5천만원까지 공제됩니다</p><em>상속세 및 증여세법 제53조</em></div>
+      <div><small>사전 증여 합산</small><strong>상속 전 10년</strong><p>이 기간에 상속인에게 증여한 재산은<br>상속재산에 더해 계산합니다</p><em>상속세 및 증여세법 제13조</em></div>
+      <div><small>비상장주식 평가</small><strong>3 : 2</strong><p>순손익가치와 순자산가치를 가중평균하고<br>순자산가치의 80%가 하한입니다</p><em>상속세 및 증여세법 시행령 제54조</em></div>
+      <div><small>임원 퇴직금 한도</small><strong>정관이 기준</strong><p>규정이 없으면 1년 총급여의 10%에<br>근속연수를 곱한 금액까지만 비용으로 인정됩니다</p><em>법인세법 시행령 제44조</em></div>
+      <div><small>가업상속공제</small><strong>최대 600억원</strong><p>경영 기간에 따라 한도가 달라지며<br>개편안이 국회에서 심의 중입니다</p><em>상속세 및 증여세법 제18조의2</em></div>
+    </div>
+    <p class="note">2026년 12월 현행 법령 기준이며 법 개정과 개별 상황에 따라 달라질 수 있습니다 | 구체적인 판단은 전문가 확인이 필요합니다</p>
+    <div class="sect" style="margin-top:13mm">
+      <div class="eyebrow">Documents</div>
+      <h2>미리 준비하면 좋은 서류</h2>
+      <ul class="docs">
+        <li>최근 3개년 재무제표</li>
+        <li>정관과 법인등기부등본</li>
+        <li>주주명부</li>
+        <li>임원 보수와 퇴직금 지급 규정</li>
+        <li>보험 증권 또는 가입 내역</li>
+        <li>부동산 등 주요 자산 목록</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>06</span></div>
 </section>
 
 <!-- 5 절차 -->
@@ -325,7 +405,7 @@ h2 em{font-style:normal;color:var(--violet)}
       </ul>
     </div>
   </div>
-  <div class="foot"><span><b>TRINITY ONE</b></span><span>05</span></div>
+  <div class="foot"><span><b>TRINITY ONE</b></span><span>07</span></div>
 </section>
 
 <!-- 6 뒷표지 -->
