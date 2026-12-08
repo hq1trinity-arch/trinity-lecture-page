@@ -12,7 +12,10 @@ from PIL import Image
 
 def main():
     src, img = sys.argv[1], sys.argv[2]; dst = sys.argv[3] if len(sys.argv) > 3 else src
-    im = Image.open(img).convert("RGB"); im.thumbnail((512, 512))
+    im = Image.open(img).convert("RGB")
+    # PDF 렌더 이미지는 가장자리에 1픽셀짜리 흰 줄이 생길 수 있어 살짝 잘라낸다 (미리보기에 흰 띠로 보임)
+    w, h = im.size; cut = max(2, round(w * 0.004))
+    im = im.crop((cut, cut, w - cut, h - cut)).resize((512, 288), Image.LANCZOS)
     buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
     zi = zipfile.ZipFile(src); tmp = dst + ".tmp"; zo = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
     names = zi.namelist(); has = "docProps/thumbnail.jpeg" in names
