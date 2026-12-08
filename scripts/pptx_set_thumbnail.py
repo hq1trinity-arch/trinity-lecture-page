@@ -16,16 +16,9 @@ def main():
     # PDF 렌더 이미지는 가장자리에 1픽셀짜리 흰 줄이 생길 수 있어 살짝 잘라낸다 (미리보기에 흰 띠로 보임)
     w, h = im.size; cut = max(2, round(w * 0.004))
     im = im.crop((cut, cut, w - cut, h - cut))
-    w, h = im.size; tw = 512; th = round(tw * h / w); im = im.resize((tw, th), Image.LANCZOS)
-    # 윈도우 탐색기는 미리보기를 4:3 칸에 넣고 남는 위아래를 흰색으로 채운다.
-    # 가로로 긴 장표는 위아래를 첫 줄, 끝 줄 색으로 이어 붙여 4:3으로 만들어 흰 띠가 보이지 않게 한다.
-    fh = round(tw * 3 / 4)
-    if th < fh:
-        canvas = Image.new("RGB", (tw, fh)); top = (fh - th) // 2
-        canvas.paste(im.crop((0, 0, tw, 1)).resize((tw, top)), (0, 0))
-        canvas.paste(im, (0, top))
-        canvas.paste(im.crop((0, th - 1, tw, th)).resize((tw, fh - top - th)), (0, top + th))
-        im = canvas
+    # PowerPoint가 직접 저장하는 미리보기와 같은 크기(가로 256, 장표 비율 그대로)로 만든다.
+    # 더 크게 넣으면 윈도우 탐색기가 줄여 그리면서 위쪽과 왼쪽에 흰 줄이 한 줄 생긴다.
+    w, h = im.size; im = im.resize((256, round(256 * h / w)), Image.LANCZOS)
     buf = io.BytesIO(); im.save(buf, "JPEG", quality=88)
     zi = zipfile.ZipFile(src); tmp = dst + ".tmp"; zo = zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED)
     names = zi.namelist(); has = "docProps/thumbnail.jpeg" in names
