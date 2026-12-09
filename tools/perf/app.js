@@ -9,7 +9,14 @@ const won=n=>num(n)+"원";
 const short=n=>n>=1e8?(n/1e8).toFixed(1).replace(/\.0$/,"")+"억":num(n/1e4)+"만";
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const digits=v=>Number(String(v==null?"":v).replace(/[^\d]/g,""));
-const INS=["메트라이프생명","한화생명","신한생명","KB생명","KDB생명"];
+const INS=["메트라이프생명","한화생명","신한라이프","KB라이프","KDB생명"];
+const INS_LIST={"생명보험":["교보라이프플래닛생명","교보생명","농협생명","동양생명","라이나생명","메트라이프생명","미래에셋생명","삼성생명","신한라이프","처브라이프생명","푸본현대생명","하나생명","한화생명","흥국생명","ABL생명","AIA생명","BNP파리바카디프생명","DB생명","IBK연금보험","iM라이프","KB라이프","KDB생명"],
+"손해보험":["농협손해보험","라이나손해보험","롯데손해보험","메리츠화재","삼성화재","서울보증보험","신한EZ손해보험","예별손해보험","카카오페이손해보험","하나손해보험","한화손해보험","현대해상","흥국화재","AIG손해보험","AXA손해보험","DB손해보험","KB손해보험"]};
+const INS_ALIAS={"신한생명":"신한라이프","신한라이프생명":"신한라이프","KB생명":"KB라이프","KB라이프생명":"KB라이프","푸르덴셜생명":"KB라이프","NH농협생명":"농협생명","NH농협손해보험":"농협손해보험","농협손보":"농협손해보험","메트라이프":"메트라이프생명","라이나":"라이나생명","처브라이프":"처브라이프생명","iM라이프생명":"iM라이프","DGB생명":"iM라이프","삼성화재해상":"삼성화재","메리츠화재해상":"메리츠화재","현대해상화재":"현대해상","DB손보":"DB손해보험","KB손보":"KB손해보험","한화손보":"한화손해보험","롯데손보":"롯데손해보험","흥국화재해상":"흥국화재","MG손해보험":"예별손해보험","하나손보":"하나손해보험"};
+function insNorm(v){const k=String(v||"").replace(/\s+/g,"").replace(/\(주\)|주식회사/g,"");if(!k)return"";const all=INS_LIST["생명보험"].concat(INS_LIST["손해보험"]),lo=k.toLowerCase();const hit=all.find(x=>x.toLowerCase()===lo);if(hit)return hit;const ak=Object.keys(INS_ALIAS).find(x=>x.toLowerCase()===lo);return ak?INS_ALIAS[ak]:null}
+function insType(v){return INS_LIST["생명보험"].includes(v)?"생명보험":INS_LIST["손해보험"].includes(v)?"손해보험":""}
+function fillInsurer(type,val){const el=$("#c-insurer"),list=INS_LIST[type]||[];let h='<option value="">'+(type?type+"사 선택":"먼저 구분을 고르세요")+"</option>"+list.map(x=>'<option>'+esc(x)+"</option>").join("");if(val&&!list.includes(val))h+='<option value="'+esc(val)+'">'+esc(val)+" (기존 입력값)</option>";el.innerHTML=h;el.disabled=!type&&!val;el.value=val||""}
+function setInsurer(v){const n=insNorm(v),val=n||v||"",t=insType(val);$("#c-instype").value=t;fillInsurer(t,val)}
 const COLS=["members","contracts","lapses","goals"];
 const DEMO=!!window.PERF_DEMO,API_URL=window.PERF_API_URL||""; // 예시 화면은 저장하지 않는다, 실제 화면은 구글 시트(Apps Script)에 저장한다
 
@@ -233,22 +240,21 @@ function openEntry(mode,rec,pre){
   $("#c-title").textContent=L?(rec?"실효 수정":"실효 등록"):(rec?"계약 수정":"계약 추가");
   $("#c-date-lb").textContent=L?"실효일":"계약날짜";
   $("#c-status-f").hidden=L;$("#c-state-f").hidden=!L;$("#c-memo-f").hidden=!L;$("#c-more").hidden=!!rec||L;
-  const names=new Set(INS);S.members.forEach(m=>(m.codes||[]).forEach(c=>{if(c&&c.co)names.add(c.co)}));
-  $("#ins-list").innerHTML=Array.from(names).map(x=>'<option value="'+esc(x)+'">').join("");
   const first=sortedMembers().filter(m=>!hasLeft(m))[0]||sortedMembers()[0];
   fillMemberSelect($("#c-member"),src.memberId||first.id,false,null,true);
   const d=today();
   $("#c-date").value=rec?rec.date:(L||d.slice(0,7)===S.month||S.view!=="monthly"?d:S.month+"-01");
   $("#c-contractor").value=src.contractor||"";$("#c-insured").value=src.insured||"";$("#c-policy").value=src.policyNo||"";
-  $("#c-amount").value=src.amount?Number(src.amount).toLocaleString("ko-KR"):"";$("#c-insurer").value=src.insurer||"";$("#c-product").value=src.product||"";
+  $("#c-amount").value=src.amount?Number(src.amount).toLocaleString("ko-KR"):"";setInsurer(src.insurer||"");$("#c-product").value=src.product||"";
   $("#c-status").value=rec&&!L?(isY(rec)?"Y":"N"):"Y";$("#c-state").value=rec&&L?rec.state||"실효":"실효";$("#c-memo").value=rec&&L?rec.memo||"":"";
   $("#c-msg").textContent="";
   $("#dlg-c").showModal();
 }
+$("#c-instype").addEventListener("change",e=>fillInsurer(e.target.value,""));
 $("#form-c").addEventListener("submit",async e=>{
   e.preventDefault();if(busy||!S.db)return;
   const more=e.submitter&&e.submitter.value==="more",L=S.mode==="l";
-  const data={date:$("#c-date").value,memberId:$("#c-member").value,contractor:$("#c-contractor").value.trim(),insured:$("#c-insured").value.trim(),policyNo:$("#c-policy").value.trim(),amount:digits($("#c-amount").value),insurer:$("#c-insurer").value.trim(),product:$("#c-product").value.trim(),savedAt:new Date().toISOString()};
+  const data={date:$("#c-date").value,memberId:$("#c-member").value,contractor:$("#c-contractor").value.trim(),insured:$("#c-insured").value.trim(),policyNo:$("#c-policy").value.trim(),amount:digits($("#c-amount").value),insurer:$("#c-insurer").value,product:$("#c-product").value.trim(),savedAt:new Date().toISOString()};
   if(L){data.state=$("#c-state").value;data.memo=$("#c-memo").value.trim()}else data.status=$("#c-status").value;
   if(!data.date||!data.memberId||!data.contractor||!data.amount){$("#c-msg").textContent=(L?"실효일":"계약날짜")+", 설계사명, 계약자명, 금액은 꼭 입력해 주세요";return}
   busy=true;
@@ -344,7 +350,8 @@ function parsePaste(text){
     if(/계약|날짜/.test(r[0]))return; // 제목 줄
     const nine=r.length>=9,date=normDate(r[0]),who=findMember(r[1]),m=who.m,amount=digits(r[5]),st=(nine?r[8]:r[7])||"",errs=[];
     if(!date)errs.push("계약날짜");if(!m)errs.push(who.dup?"설계사명(동명이인, 이름 대신 사번으로)":"설계사명");if(!r[2])errs.push("계약자명");if(!amount)errs.push("금액");
-    out.push({line:i+1,errs:errs,data:{date:date,memberId:m?m.id:"",contractor:r[2]||"",insured:r[3]||"",policyNo:r[4]||"",amount:amount,insurer:nine?r[6]:"",product:(nine?r[7]:r[6])||"",status:/^(y|o|승인|예)$/i.test(st)?"Y":"N"}});
+    let insv="";if(nine&&r[6]){insv=insNorm(r[6]);if(insv===null){errs.push("보험사(목록에 없는 이름)");insv=""}}
+    out.push({line:i+1,errs:errs,data:{date:date,memberId:m?m.id:"",contractor:r[2]||"",insured:r[3]||"",policyNo:r[4]||"",amount:amount,insurer:insv,product:(nine?r[7]:r[6])||"",status:/^(y|o|승인|예)$/i.test(st)?"Y":"N"}});
   });
   return out;
 }
