@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>업적 관리 구글 시트 연결 방법</title>
+<link rel="icon" type="image/png" href="/assets/trinity-one-logo.png">
+<link rel="stylesheet" href="./app.css?v=1">
+<style>
+.guide{max-width:760px}
+.guide h1{font-size:24px;font-weight:800;margin:0}
+.guide .lead{margin:6px 0 0;color:var(--ink2)}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:800;display:flex;align-items:center;justify-content:center}
+.step h2{margin:4px 0 8px;font-size:17px}
+.step ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.step p{margin:8px 0 0;font-size:14px;color:var(--ink2)}
+.step b{font-weight:700}
+.codebox{width:100%;height:160px;border:1px solid var(--line-strong);border-radius:10px;padding:10px;background:var(--tint);color:var(--ink);font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;white-space:pre;margin-top:10px}
+.warnbox{border:1px solid var(--line);background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap guide">
+  <header>
+    <h1>구글 시트 연결 방법</h1>
+    <p class="lead">한 번만 하면 됩니다 | 10분쯤 걸립니다<br>입력은 계속 업적 관리 화면에서 하고, 구글 시트는 자료를 보관하는 곳으로만 씁니다</p>
+  </header>
+
+  <section class="card step">
+    <span class="no">1</span>
+    <div>
+      <h2>구글 시트 새로 만들기</h2>
+      <ol>
+        <li>회사 구글 계정으로 로그인한 뒤 주소창에 <b>sheets.new</b> 를 입력합니다</li>
+        <li>왼쪽 위 제목을 <b>업적 관리 자료</b> 로 바꿉니다</li>
+      </ol>
+      <p>이 시트는 다른 사람과 공유하지 않습니다<br>공유하지 않아도 업적 관리 화면에서는 비밀번호로 볼 수 있습니다</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <span class="no">2</span>
+    <div style="min-width:0;flex:1">
+      <h2>연결 코드 붙여넣기</h2>
+      <ol>
+        <li>시트 위쪽 메뉴에서 <b>확장 프로그램 &gt; Apps Script</b> 를 누릅니다</li>
+        <li>새 창에 보이는 기존 글자(function myFunction ...)를 모두 지웁니다</li>
+        <li>아래 <b>코드 복사</b> 버튼을 누르고, 빈 칸에 붙여넣습니다 (Ctrl + V)</li>
+        <li>위쪽 디스크 모양 <b>저장</b> 버튼을 누릅니다 (Ctrl + S)</li>
+      </ol>
+      <button class="btn pri" type="button" id="copy" style="margin-top:10px">코드 복사</button>
+      <span id="copied" style="margin-left:8px;font-size:14px;color:var(--ok)"></span>
+      <textarea class="codebox" id="code" readonly aria-label="연결 코드">불러오는 중입니다</textarea>
+    </div>
+  </section>
+
+  <section class="card step">
+    <span class="no">3</span>
+    <div>
+      <h2>처음 한 번 실행하고 허용하기</h2>
+      <ol>
+        <li>위쪽 가운데 함수 선택 칸에서 <b>setup</b> 을 고르고 <b>실행</b> 을 누릅니다</li>
+        <li><b>권한 검토</b> 창이 뜨면 본인 계정을 고릅니다</li>
+        <li>"Google에서 확인하지 않은 앱" 화면이 나오면 왼쪽 아래 <b>고급</b> 을 누르고 <b>(안전하지 않음)으로 이동</b> 을 누릅니다</li>
+        <li><b>허용</b> 을 누릅니다</li>
+      </ol>
+      <p>경고 화면은 직접 만든 프로그램이면 항상 나옵니다<br>이 코드는 방금 만든 시트 하나만 읽고 씁니다</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <span class="no">4</span>
+    <div>
+      <h2>비밀번호 정하기</h2>
+      <ol>
+        <li>구글 시트 창으로 돌아가면 아래쪽에 <b>설정</b> 탭이 생겨 있습니다</li>
+        <li><b>B1</b> 칸에 입력용 비밀번호를 적습니다 (실무자용, 추가와 수정 가능)</li>
+        <li><b>B2</b> 칸에 열람용 비밀번호를 적습니다 (지점장급용, 보기만 가능)</li>
+      </ol>
+      <div class="warnbox">두 비밀번호는 서로 다르게, 8자 이상으로 정해 주세요<br>바꾸고 싶을 때는 이 칸만 고치면 바로 적용됩니다</div>
+    </div>
+  </section>
+
+  <section class="card step">
+    <span class="no">5</span>
+    <div>
+      <h2>연결 주소 만들기</h2>
+      <ol>
+        <li>Apps Script 창 오른쪽 위 <b>배포 &gt; 새 배포</b> 를 누릅니다</li>
+        <li>유형 선택 옆 톱니바퀴를 눌러 <b>웹 앱</b> 을 고릅니다</li>
+        <li>다음 사용자 인증 정보로 실행: <b>나</b></li>
+        <li>액세스 권한이 있는 사용자: <b>모든 사용자</b></li>
+        <li><b>배포</b> 를 누르면 나오는 <b>웹 앱 URL</b> 을 복사합니다 (https://script.google.com/macros/s/ 로 시작)</li>
+      </ol>
+      <p>"모든 사용자"로 해도 비밀번호가 맞아야만 자료가 보입니다</p>
+    </div>
+  </section>
+
+  <section class="card step">
+    <span class="no">6</span>
+    <div>
+      <h2>주소를 Claude에게 전달하기</h2>
+      <ol>
+        <li>복사한 웹 앱 URL을 Claude 대화창에 붙여넣습니다</li>
+        <li>Claude가 업적 관리 화면에 연결하고 나면 <a class="link" href="./">업적 관리 화면</a>에서 비밀번호로 들어갈 수 있습니다</li>
+      </ol>
+      <p>비밀번호는 대화창에 적지 않아도 됩니다</p>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  var box=document.getElementById("code");
+  fetch("./Code.gs?v=1").then(function(r){return r.text()}).then(function(t){box.value=t}).catch(function(){box.value="코드를 불러오지 못했습니다, 새로고침해 주세요"});
+  document.getElementById("copy").addEventListener("click",function(){
+    var done=function(){document.getElementById("copied").textContent="복사했습니다"};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(box.value).then(done,function(){box.select();document.execCommand("copy");done()});
+    else{box.select();document.execCommand("copy");done()}
+  });
+})();
+</script>
+</body>
+</html>

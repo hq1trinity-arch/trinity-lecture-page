@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TRINITY ONE 업적 관리</title>
+<link rel="icon" type="image/png" href="/assets/trinity-one-logo.png">
+<link rel="stylesheet" href="./app.css?v=1">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><small>TRINITY ONE</small><h1>업적 관리</h1></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-act="view" data-v="monthly">월별 업적</button>
+      <button role="tab" data-act="view" data-v="org">조직도</button>
+      <button role="tab" data-act="view" data-v="lapse">실효 관리</button>
+    </div>
+    <div class="hbtns" id="hbtns" hidden><button class="btn sm" type="button" data-act="reload">새로 불러오기</button><button class="btn sm" type="button" data-act="logout">로그아웃</button></div>
+  </header>
+  <div id="notes"></div>
+  <main id="app"></main>
+</div>
+
+<dialog id="dlg-c">
+  <form id="form-c">
+    <h3 id="c-title">계약 추가</h3>
+    <div class="grid">
+      <div class="f"><label for="c-date" id="c-date-lb">계약날짜</label><input id="c-date" type="date" required></div>
+      <div class="f"><label for="c-member">설계사명</label><select id="c-member" required></select></div>
+      <div class="f"><label for="c-contractor">계약자명</label><input id="c-contractor" type="text" autocomplete="off" required></div>
+      <div class="f"><label for="c-insured">피보험자</label><input id="c-insured" type="text" autocomplete="off"></div>
+      <div class="f"><label for="c-policy">증번</label><input id="c-policy" type="text" autocomplete="off"></div>
+      <div class="f"><label for="c-amount">금액 (월납 보험료, 원)</label><input id="c-amount" type="text" inputmode="numeric" autocomplete="off" required></div>
+      <div class="f"><label for="c-insurer">보험사</label><input id="c-insurer" type="text" autocomplete="off" list="ins-list"><datalist id="ins-list"></datalist></div>
+      <div class="f"><label for="c-product">상품명</label><input id="c-product" type="text" autocomplete="off"></div>
+      <div class="f" id="c-status-f"><label for="c-status">승인여부</label><select id="c-status"><option>Y</option><option>N</option></select></div>
+      <div class="f" id="c-state-f"><label for="c-state">상태</label><select id="c-state"><option>실효</option><option>부활</option></select></div>
+      <div class="f full" id="c-memo-f"><label for="c-memo">메모</label><input id="c-memo" type="text" autocomplete="off"></div>
+    </div>
+    <p class="msg" id="c-msg"></p>
+    <div class="dfoot">
+      <button type="button" class="btn" data-act="close" data-d="dlg-c">닫기</button>
+      <button type="submit" class="btn" id="c-more" value="more">저장하고 계속 추가</button>
+      <button type="submit" class="btn pri" value="save">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-m">
+  <form id="form-m">
+    <h3 id="m-title">구성원 추가</h3>
+    <div class="grid">
+      <div class="f"><label for="m-name">이름</label><input id="m-name" type="text" autocomplete="off" required></div>
+      <div class="f"><label for="m-role">직책</label><input id="m-role" type="text" autocomplete="off" placeholder="대표, 지점장, FA"></div>
+      <div class="f"><label for="m-job">직업</label><input id="m-job" type="text" autocomplete="off" placeholder="세무사, 회계사"></div>
+      <div class="f"><label for="m-inca">인카 사번</label><input id="m-inca" type="text" autocomplete="off"></div>
+      <div class="f"><label for="m-join">위촉날짜</label><input id="m-join" type="date"></div>
+      <div class="f"><label for="m-left">해촉날짜 (해촉한 경우만)</label><input id="m-left" type="date"></div>
+      <div class="f"><label for="m-parent">상위자 (조직도 위치)</label><select id="m-parent"></select></div>
+      <div class="f"><label for="m-branch">지점명 (지점장만 입력)</label><input id="m-branch" type="text" autocomplete="off" placeholder="강남지점"></div>
+      <div class="f full"><span class="flabel">원수사 코드 (원수사명 / 코드)</span><div id="m-codes" style="display:flex;flex-direction:column;gap:6px"></div><button type="button" class="btn sm" data-act="code-add" style="align-self:flex-start;margin-top:4px">+ 원수사 추가</button></div>
+      <label class="check f full" for="m-count"><input id="m-count" type="checkbox" style="width:auto"> 1인 생산량 인원에 포함 (대표는 해제)</label>
+    </div>
+    <p class="msg" id="m-msg"></p>
+    <div class="dfoot">
+      <button type="button" class="btn danger" id="m-del" data-act="del-m">삭제</button>
+      <button type="button" class="btn" data-act="close" data-d="dlg-m">닫기</button>
+      <button type="submit" class="btn pri">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-g">
+  <form id="form-g">
+    <h3 id="g-title">월 목표 설정</h3>
+    <div class="f"><label for="g-amount">목표 금액 (월납 보험료 합계, 원)</label><input id="g-amount" type="text" inputmode="numeric" autocomplete="off"></div>
+    <p class="msg" id="g-msg"></p>
+    <div class="dfoot"><button type="button" class="btn" data-act="close" data-d="dlg-g">닫기</button><button type="submit" class="btn pri">저장</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-p" style="width:min(760px,calc(100vw - 24px))">
+  <form id="form-p">
+    <h3>엑셀 붙여넣기</h3>
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">엑셀에서 여러 줄을 복사해 아래에 붙여넣으세요<br>열 순서: 계약날짜, 설계사명, 계약자명, 피보험자, 증번, 금액, 보험사, 상품명, 승인여부(Y/N)<br>설계사명은 조직도에 등록된 이름과 같아야 합니다</p>
+    <div class="f"><label for="p-text">붙여넣을 내용</label><textarea id="p-text" rows="7" spellcheck="false"></textarea></div>
+    <div id="p-prev" style="font-size:13.5px"></div>
+    <p class="msg" id="p-msg"></p>
+    <div class="dfoot"><button type="button" class="btn" data-act="close" data-d="dlg-p">닫기</button><button type="submit" class="btn pri" id="p-save">저장</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+<script>
+// 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 연결 안내 화면이 나온다
+window.PERF_API_URL="";
+</script>
+<script src="./app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const num=n=>Math.round(n||0).toLocaleString("ko-KR");
+const won=n=>num(n)+"원";
+const short=n=>n>=1e8?(n/1e8).toFixed(1).replace(/\.0$/,"")+"억":num(n/1e4)+"만";
+const digits=v=>Number(String(v==null?"":v).replace(/[^\d]/g,""));
+const INS=["메트라이프생명","한화생명","신한생명","KB생명","KDB생명"];
+const COLS=["members","contracts","lapses","goals"];
+const DEMO=!!window.PERF_DEMO,API_URL=window.PERF_API_URL||""; // 예시 화면은 저장하지 않는다, 실제 화면은 구글 시트(Apps Script)에 저장한다
+
+const S={members:[],contracts:[],lapses:[],goals:[],got:{},db:null,dl:null,conn:"loading",canWrite:true,
+  view:"monthly",month:today().slice(0,7),filter:"전체",sel:null,selYear:"전체",lapseYear:"전체",showLeft:false,confirm:null,
+  mode:"c",editId:null,editM:null,treeX:null,paste:[],closed:null};
+const VIEWS=["monthly","org","lapse"];
+try{const v=localStorage.getItem("perf.view");if(VIEWS.indexOf(v)>=0)S.view=v}catch(e){}
+if(VIEWS.indexOf(location.hash.slice(1))>=0)S.view=location.hash.slice(1);
+
+/* ---------- 계산 ---------- */
+const byId=id=>S.members.find(m=>m.id===id);
+const nameOf=id=>{const m=byId(id);return m?m.name:"(삭제된 구성원)"};
+const isY=c=>c.status==="Y"||c.status==="승인";
+const approved=list=>list.filter(isY);
+const sum=list=>list.reduce((a,c)=>a+(Number(c.amount)||0),0);
+const inMonth=(m,month)=>(!m.joinDate||m.joinDate<=month+"-31")&&(!m.leftDate||m.leftDate>=month+"-01");
+const hasLeft=m=>!!m.leftDate&&m.leftDate<=today();
+const isHead=m=>/지점장/.test(m.role||"");
+function branchOf(m){for(let x=m,g=0;x&&g<50;g++){if(isHead(x))return x.id;x=x.parentId?byId(x.parentId):null}return ""}
+function branchName(id){const h=id&&byId(id);return h?(h.branch||h.name+" 지점"):"본부 직속"}
+const counted=month=>S.members.filter(m=>m.countIn!==false&&inMonth(m,month)); // 대표를 뺀 위촉 인원
+function sortedMembers(){return S.members.slice().sort((a,b)=>(a.order||0)-(b.order||0)||String(a.joinDate||"").localeCompare(String(b.joinDate||""))||a.name.localeCompare(b.name,"ko"))}
+function yearBars(list,year){const v=Array(12).fill(0);approved(list).forEach(c=>{if(c.date&&c.date.slice(0,4)===String(year))v[Number(c.date.slice(5,7))-1]+=Number(c.amount)||0});return v}
+const lapsedSet=()=>new Set(S.lapses.filter(l=>l.policyNo&&l.state!=="부활").map(l=>l.policyNo));
+const per=(a,b)=>b?won(a/b):"0원";
+const w=()=>S.canWrite&&!!S.db&&S.conn==="ok";
+
+/* ---------- 화면 조각 ---------- */
+function bars(vals,selIdx,act){
+  const max=Math.max.apply(null,vals.concat([1]));
+  return '<div class="bars">'+vals.map((v,i)=>{
+    const tag=act?"button":"div";
+    return "<"+tag+' class="bar'+(i===selIdx?" on":"")+'"'+(act?' type="button" data-act="'+act+'" data-m="'+(i+1)+'"':"")+' title="'+(i+1)+"월 "+won(v)+'"><span class="bv">'+(v?short(v):"")+'</span><span class="bt"><span class="bf" style="height:'+Math.round(v/max*100)+'%"></span></span><span class="bl">'+(i+1)+"월</span></"+tag+">";
+  }).join("")+"</div>";
+}
+function entryBar(t,d,btns){return w()?'<div class="entry"><div><b>'+t+"</b><span>"+d+'</span></div><div class="chips">'+btns+"</div></div>":""}
+function memberLink(id){return '<button class="link" type="button" data-act="open-member" data-id="'+esc(id)+'">'+esc(nameOf(id))+"</button>"}
+function delBtn(kind,id){return S.confirm===kind+":"+id?'<button class="btn sm danger solid" type="button" data-act="del-yes" data-k="'+kind+'" data-id="'+esc(id)+'">정말 삭제</button>':'<button class="btn sm danger" type="button" data-act="del" data-k="'+kind+'" data-id="'+esc(id)+'">삭제</button>'}
+function contractTable(list,empty){
+  const ed=w(),ls=lapsedSet();
+  let h='<div class="tw"><table><thead><tr><th>계약날짜</th><th>설계사명</th><th>계약자명</th><th>피보험자</th><th>증번</th><th class="n">금액</th><th>보험사</th><th>상품명</th><th>승인여부</th>'+(ed?"<th></th>":"")+"</tr></thead><tbody>";
+  if(!list.length)h+='<tr><td class="empty" colspan="'+(ed?10:9)+'">'+esc(empty)+"</td></tr>";
+  list.forEach(c=>{
+    const lp=c.policyNo&&ls.has(c.policyNo);
+    h+="<tr><td>"+esc(c.date)+"</td><td>"+memberLink(c.memberId)+"</td><td>"+esc(c.contractor)+"</td><td>"+esc(c.insured)+"</td><td>"+esc(c.policyNo)+(lp?' <span class="pill no">실효</span>':"")+'</td><td class="n">'+won(c.amount)+"</td><td>"+esc(c.insurer)+"</td><td>"+esc(c.product)+'</td><td><span class="pill '+(isY(c)?"ok":"wait")+'">'+(isY(c)?"Y":"N")+"</span></td>";
+    if(ed)h+='<td><div class="acts"><button class="btn sm" type="button" data-act="edit-c" data-id="'+esc(c.id)+'">수정</button>'+delBtn("contracts",c.id)+(lp?"":'<button class="btn sm" type="button" data-act="to-lapse" data-id="'+esc(c.id)+'">실효 등록</button>')+"</div></td>";
+    h+="</tr>";
+  });
+  h+="</tbody>";
+  if(list.length){const ap=approved(list);h+='<tfoot><tr><td colspan="5">합계 '+list.length+"건 (승인 Y "+ap.length+'건)</td><td class="n">'+won(sum(ap))+'</td><td colspan="'+(ed?4:3)+'">승인 Y 기준 | 전체 입력 '+won(sum(list))+"</td></tr></tfoot>"}
+  return h+"</table></div>";
+}
+function lapseTable(list,empty){
+  const ed=w();
+  let h='<div class="tw"><table><thead><tr><th>실효일</th><th>설계사명</th><th>계약자명</th><th>피보험자</th><th>증번</th><th class="n">금액</th><th>보험사</th><th>상품명</th><th>상태</th><th>메모</th>'+(ed?"<th></th>":"")+"</tr></thead><tbody>";
+  if(!list.length)h+='<tr><td class="empty" colspan="'+(ed?11:10)+'">'+esc(empty)+"</td></tr>";
+  list.forEach(c=>{
+    h+="<tr><td>"+esc(c.date)+"</td><td>"+memberLink(c.memberId)+"</td><td>"+esc(c.contractor)+"</td><td>"+esc(c.insured)+"</td><td>"+esc(c.policyNo)+'</td><td class="n">'+won(c.amount)+"</td><td>"+esc(c.insurer)+"</td><td>"+esc(c.product)+'</td><td><span class="pill '+(c.state==="부활"?"ok":"no")+'">'+esc(c.state||"실효")+"</span></td><td>"+esc(c.memo)+"</td>";
+    if(ed)h+='<td><div class="acts"><button class="btn sm" type="button" data-act="edit-l" data-id="'+esc(c.id)+'">수정</button>'+delBtn("lapses",c.id)+"</div></td>";
+    h+="</tr>";
+  });
+  h+="</tbody>";
+  if(list.length){const live=list.filter(l=>l.state!=="부활");h+='<tfoot><tr><td colspan="5">실효 '+live.length+"건, 부활 "+(list.length-live.length)+'건</td><td class="n">'+won(sum(live))+'</td><td colspan="'+(ed?5:4)+'">부활 건 제외 금액</td></tr></tfoot>'}
+  return h+"</table></div>";
+}
+function rankCard(title,rows,total,link){
+  const mx=Math.max.apply(null,rows.map(r=>r.amt).concat([1]));
+  let h='<section class="card"><div class="hd"><h2>'+title+'</h2><p>승인 Y 기준</p></div><div class="tw"><table class="narrow"><thead><tr><th>'+(link?"설계사명":"보험사")+'</th><th class="n">건수</th><th class="n">금액</th><th>비중</th></tr></thead><tbody>';
+  if(!rows.length)h+='<tr><td class="empty" colspan="4">집계할 내용이 없습니다</td></tr>';
+  rows.forEach(r=>{h+="<tr><td>"+(link?memberLink(r.key):esc(r.key))+'</td><td class="n">'+r.cnt+'</td><td class="n">'+won(r.amt)+'</td><td><div class="share"><i style="width:'+Math.round(r.amt/mx*80)+'px"></i><span>'+(total?Math.round(r.amt/total*100):0)+"%</span></div></td></tr>"});
+  return h+"</tbody></table></div></section>";
+}
+
+function viewMonthly(){
+  const y=Number(S.month.slice(0,4)),mo=Number(S.month.slice(5,7));
+  const all=S.contracts.filter(c=>c.date&&c.date.slice(0,7)===S.month).sort((a,b)=>a.date.localeCompare(b.date));
+  const ap=approved(all),no=all.filter(c=>!isY(c));
+  const total=sum(ap),people=counted(S.month),ids=new Set(people.map(m=>m.id));
+  const activeIds=new Set(ap.map(c=>c.memberId).filter(id=>ids.has(id))),hc=people.length,ac=activeIds.size;
+  const shown=S.filter==="전체"?all:all.filter(c=>(S.filter==="Y")===isY(c));
+  const goal=(S.goals.find(g=>g.id===S.month)||{}).amount||0;
+  let h='<div class="bar-row"><div class="monthnav"><button class="btn icon" type="button" data-act="mprev" aria-label="이전 달">‹</button><strong>'+y+"년 "+mo+'월</strong><button class="btn icon" type="button" data-act="mnext" aria-label="다음 달">›</button><button class="btn sm" type="button" data-act="mnow">이번 달</button></div><div class="chips">'+(true?'<button class="btn" type="button" data-act="csv" data-k="month">엑셀 내려받기</button>':"")+"</div></div>"+entryBar("여기서 입력합니다","계약을 넣으면 합계와 조직도에 바로 반영됩니다",'<button class="btn pri lg" type="button" data-act="add-c">+ 계약 한 건 입력</button><button class="btn lg" type="button" data-act="paste">엑셀에서 여러 건 붙여넣기</button>');
+  h+='<section class="tiles" style="margin-top:14px">'
+    +'<div class="tile hero"><span class="lb">총 금액 (승인 Y)</span><span class="num">'+num(total)+'<small>원</small></span>'
+      +(goal?'<span class="prog"><i style="width:'+Math.min(100,Math.round(total/goal*100))+'%"></i></span><span class="sub">목표 '+won(goal)+" | 달성률 "+Math.round(total/goal*100)+"%</span>":'<span class="sub">승인 '+ap.length+"건</span>")
+      +(w()?'<button class="goalbtn" type="button" data-act="goal">'+(goal?"목표 수정":"월 목표 설정")+"</button>":"")+"</div>"
+    +'<div class="tile"><span class="lb">1인 생산량 (위촉 전체 인원)</span><span class="num">'+(hc?num(total/hc):"0")+'<small>원</small></span><span class="sub">위촉 '+hc+"명 기준, 대표 제외</span></div>"
+    +'<div class="tile"><span class="lb">1인 생산량 (가동 인원)</span><span class="num">'+(ac?num(total/ac):"0")+'<small>원</small></span><span class="sub">가동 '+ac+"명 | 가동률 "+(hc?Math.round(ac/hc*100):0)+"%</span></div>"
+    +'<div class="tile"><span class="lb">미승인 (N)</span><span class="num">'+num(sum(no))+'<small>원</small></span><span class="sub">'+no.length+"건, 합계에서 제외</span></div></section>";
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><h2>'+y+'년 월별 승인 금액</h2><p>막대를 누르면 그 달로 이동합니다</p></div>'+bars(yearBars(S.contracts,y),mo-1,"mjump")+"</section>";
+  // 지점별 현황
+  const heads=sortedMembers().filter(isHead),bids=heads.map(x=>x.id);
+  if(people.some(m=>!branchOf(m))||ap.some(c=>{const m=byId(c.memberId);return !m||!branchOf(m)}))bids.push("");
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><h2>지점별 '+mo+'월 현황</h2><p>인원은 지점장 포함, 대표 제외 | 가동은 승인 계약 1건 이상</p></div><div class="tw"><table class="mid"><thead><tr><th>지점</th><th class="n">전체 인원</th><th class="n">가동 인원</th><th class="n">가동률</th><th class="n">승인 건수</th><th class="n">승인 금액</th><th class="n">1인 생산량 (전체)</th><th class="n">1인 생산량 (가동)</th></tr></thead><tbody>';
+  if(!bids.length)h+='<tr><td class="empty" colspan="8">직책이 지점장인 구성원을 등록하면 지점이 만들어집니다</td></tr>';
+  bids.forEach(b=>{
+    const ppl=people.filter(m=>branchOf(m)===b),pid=new Set(ppl.map(m=>m.id));
+    const cs=ap.filter(c=>{const m=byId(c.memberId);return (m?branchOf(m):"")===b}),amt=sum(cs),act=new Set(cs.map(c=>c.memberId).filter(id=>pid.has(id))).size;
+    h+="<tr><td><b>"+esc(branchName(b))+'</b></td><td class="n">'+ppl.length+'명</td><td class="n">'+act+'명</td><td class="n">'+(ppl.length?Math.round(act/ppl.length*100):0)+'%</td><td class="n">'+cs.length+'건</td><td class="n">'+won(amt)+'</td><td class="n">'+per(amt,ppl.length)+'</td><td class="n">'+per(amt,act)+"</td></tr>";
+  });
+  if(bids.length)h+='</tbody><tfoot><tr><td>전체</td><td class="n">'+hc+'명</td><td class="n">'+ac+'명</td><td class="n">'+(hc?Math.round(ac/hc*100):0)+'%</td><td class="n">'+ap.length+'건</td><td class="n">'+won(total)+'</td><td class="n">'+per(total,hc)+'</td><td class="n">'+per(total,ac)+"</td></tr></tfoot>";else h+="</tbody>";
+  h+="</table></div></section>";
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><h2>'+mo+'월 계약 내역</h2><div class="chips">'+["전체","Y","N"].map(f=>'<button class="chip" type="button" data-act="filter" data-f="'+f+'" aria-pressed="'+(S.filter===f)+'">'+(f==="전체"?f:"승인 "+f)+"</button>").join("")+"</div></div>"+contractTable(shown,"이 달에 등록된 계약이 없습니다")+"</section>";
+  const mrows=sortedMembers().filter(m=>inMonth(m,S.month)).map(m=>{const mine=ap.filter(c=>c.memberId===m.id);return{key:m.id,cnt:mine.length,amt:sum(mine)}}).filter(r=>r.amt>0||(byId(r.key).countIn!==false)).sort((a,b)=>b.amt-a.amt);
+  const im={};ap.forEach(c=>{const k=c.insurer||"미입력";(im[k]=im[k]||{key:k,cnt:0,amt:0}).cnt++;im[k].amt+=Number(c.amount)||0});
+  h+='<div class="two" style="margin-top:14px">'+rankCard("설계사별 "+mo+"월 업적",mrows,total,true)+rankCard("보험사별 "+mo+"월 업적",Object.values(im).sort((a,b)=>b.amt-a.amt),total,false)+"</div>";
+  return h;
+}
+
+function cardHtml(m){
+  const mo=Number(S.month.slice(5,7)),amt=sum(S.contracts.filter(c=>c.memberId===m.id&&c.date&&c.date.slice(0,7)===S.month&&isY(c)));
+  return '<button class="node'+(hasLeft(m)?" dim":"")+'" type="button" data-act="sel" data-id="'+esc(m.id)+'" data-q="'+esc((m.name+" "+(m.incaNo||"")+" "+(m.job||"")).toLowerCase())+'" aria-pressed="'+(S.sel===m.id)+'"><span class="nm">'+esc(m.name)+(m.role?'<span class="role">'+esc(m.role)+"</span>":"")+'</span><span class="ln">'+esc(m.job||"직업 미입력")+'</span><span class="ln">사번 '+esc(m.incaNo||"미입력")+'</span><span class="ln">위촉 '+esc(m.joinDate||"미입력")+"</span>"+(hasLeft(m)?'<span class="ln">해촉 '+esc(m.leftDate)+"</span>":"")+'<span class="amt">'+mo+"월 "+won(amt)+"</span></button>";
+}
+function detailHtml(m){
+
+    const mine=S.contracts.filter(c=>c.memberId===m.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const myL=S.lapses.filter(c=>c.memberId===m.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    const years=Array.from(new Set(mine.map(c=>String(c.date).slice(0,4)).concat([today().slice(0,4)]))).sort().reverse();
+    if(S.selYear!=="전체"&&years.indexOf(S.selYear)<0)S.selYear="전체";
+    const list=S.selYear==="전체"?mine:mine.filter(c=>c.date.slice(0,4)===S.selYear);
+    const ap=approved(list),boss=m.parentId&&byId(m.parentId),b=branchOf(m);
+    let h='<section class="card" id="detail" style="margin:4px 0 14px;border-color:var(--accent)"><div class="hd"><h2>'+esc(m.name)+(m.role?" "+esc(m.role):"")+(hasLeft(m)?' <span class="pill no">해촉</span>':"")+'</h2><div class="chips">'+(true?'<button class="btn sm" type="button" data-act="csv" data-k="member">엑셀 내려받기</button>':"")+(w()?'<button class="btn sm" type="button" data-act="edit-m" data-id="'+esc(m.id)+'">정보 수정</button><button class="btn sm pri" type="button" data-act="add-c" data-id="'+esc(m.id)+'">+ 계약 추가</button>':"")+"</div></div>";
+    h+='<div class="who"><span>직업 <b>'+esc(m.job||"미입력")+"</b></span><span>인카 사번 <b>"+esc(m.incaNo||"미입력")+"</b></span><span>위촉날짜 <b>"+esc(m.joinDate||"미입력")+"</b></span>"+(m.leftDate?"<span>해촉날짜 <b>"+esc(m.leftDate)+"</b></span>":"")+"<span>소속 <b>"+esc(branchName(b))+"</b></span>"+(boss?"<span>상위자 <b>"+esc(boss.name)+"</b></span>":"")+"</div>";
+    const codes=(Array.isArray(m.codes)?m.codes:[]).filter(c=>c&&(c.co||c.code));
+    h+='<div class="sec"><h2>원수사 코드</h2>'+(codes.length?'<div class="codes" style="margin:0">'+codes.map(c=>'<div class="code"><span>'+esc(c.co||"원수사 미입력")+"</span><b>"+esc(c.code||"미등록")+"</b></div>").join("")+"</div>":'<p style="margin:0;color:var(--ink3);font-size:14px">등록된 코드가 없습니다</p>')+"</div>";
+    h+='<div class="sec"><div class="hd" style="margin:0"><h2>계약 내역</h2><div class="chips">'+["전체"].concat(years).map(y=>'<button class="chip" type="button" data-act="year" data-y="'+y+'" aria-pressed="'+(S.selYear===y)+'">'+(y==="전체"?y:y+"년")+"</button>").join("")+"</div></div>";
+    h+='<div class="minis"><span>승인 금액<b>'+won(sum(ap))+"</b></span><span>승인 건수<b>"+ap.length+"건</b></span>"+(S.selYear!=="전체"?"<span>월평균<b>"+won(sum(ap)/12)+"</b></span>":"")+"</div>";
+    if(S.selYear!=="전체")h+=bars(yearBars(mine,S.selYear),-1,null);
+    h+=contractTable(list,"이 기간에 등록된 계약이 없습니다")+"</div>";
+    if(myL.length)h+='<div class="sec"><h2>실효 내역</h2>'+lapseTable(myL,"")+"</div>";
+    h+="</section>";
+  return h;
+}
+function viewOrg(){
+  const leftN=S.members.filter(hasLeft).length,mo=Number(S.month.slice(5,7));
+  const ms=sortedMembers().filter(m=>S.showLeft||!hasLeft(m)||m.id===S.sel);
+  const heads=sortedMembers().filter(isHead),groups=[{id:"",list:ms.filter(m=>!branchOf(m))}].concat(heads.map(hd=>({id:hd.id,list:ms.filter(m=>branchOf(m)===hd.id).sort((a,b)=>(b.id===hd.id)-(a.id===hd.id))})));
+  if(S.closed===null&&S.conn==="ok")S.closed=new Set(S.members.length>30?heads.map(x=>x.id):[]);
+  const closed=S.closed||new Set(); // 인원이 많으면 지점을 접어서 시작
+  const sel=S.sel&&byId(S.sel),selB=sel?branchOf(sel):null;
+  let h=entryBar("여기서 입력합니다","구성원을 등록해야 계약을 그 사람 이름으로 넣을 수 있습니다",'<button class="btn pri lg" type="button" data-act="add-m">+ 구성원 입력</button>');
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><div><h2>조직도</h2><p>이름을 누르면 원수사 코드와 계약 내역이 바로 아래에 열립니다 | 재직 '+(S.members.length-leftN)+'명</p></div><div class="chips"><input id="org-q" class="search" type="search" placeholder="이름, 사번 검색" aria-label="이름, 사번 검색" autocomplete="off">'+(heads.length?'<button class="chip" type="button" data-act="fold-all">'+(closed.size?"모두 펴기":"모두 접기")+"</button>":"")+(leftN?'<button class="chip" type="button" data-act="toggle-left" aria-pressed="'+S.showLeft+'">해촉자 '+leftN+"명 보기</button>":"")+"</div></div>";
+  if(!ms.length)h+='<p style="color:var(--ink3);text-align:center;padding:28px 0;margin:0">등록된 구성원이 없습니다</p>';
+  groups.forEach(g=>{
+    if(!g.list.length&&!g.id)return;
+    const open=!g.id||!closed.has(g.id)||selB===g.id;
+    if(g.id){
+      const ppl=counted(S.month).filter(m=>branchOf(m)===g.id),pid=new Set(ppl.map(m=>m.id));
+      const cs=S.contracts.filter(c=>{const x=byId(c.memberId);return x&&branchOf(x)===g.id&&c.date&&c.date.slice(0,7)===S.month&&isY(c)});
+      const act=new Set(cs.map(c=>c.memberId).filter(id=>pid.has(id))).size;
+      h+='<div class="grp" data-grp><button class="grph" type="button" data-act="fold" data-id="'+esc(g.id)+'" aria-expanded="'+open+'"><span class="car">'+(open?"▾":"▸")+"</span><b>"+esc(branchName(g.id))+"</b><span>지점장 "+esc(nameOf(g.id))+"</span><span>전체 "+ppl.length+"명</span><span>가동 "+act+"명</span><span class=\"gsum\">"+mo+"월 "+won(sum(cs))+"</span></button>";
+    }else h+='<div class="grp" data-grp><div class="grph plain"><b>본부</b><span>지점에 속하지 않은 구성원</span></div>';
+    h+='<div class="cards" data-body'+(open?"":" hidden")+">"+g.list.map(cardHtml).join("")+"</div></div>";
+    if(sel&&(selB||"")===g.id)h+=detailHtml(sel);
+  });
+  return h+"</section>";
+}
+function applySearch(){
+  const i=$("#org-q");if(!i)return;
+  const q=i.value.trim().toLowerCase();
+  document.querySelectorAll("[data-grp]").forEach(g=>{
+    let any=false;
+    g.querySelectorAll(".node").forEach(n=>{const hit=!q||n.dataset.q.indexOf(q)>=0;n.hidden=!hit;if(hit)any=true});
+    const body=g.querySelector("[data-body]"),hd=g.querySelector(".grph");
+    if(q){body.hidden=!any;g.hidden=!any}else{g.hidden=false;body.hidden=hd.getAttribute("aria-expanded")==="false"}
+  });
+}
+document.addEventListener("input",e=>{if(e.target.id==="org-q")applySearch()});
+function viewLapse(){
+  const all=S.lapses.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const years=Array.from(new Set(all.map(c=>String(c.date).slice(0,4)))).sort().reverse();
+  if(S.lapseYear!=="전체"&&years.indexOf(S.lapseYear)<0)S.lapseYear="전체";
+  const list=S.lapseYear==="전체"?all:all.filter(c=>String(c.date).slice(0,4)===S.lapseYear),live=list.filter(l=>l.state!=="부활");
+  let h='<div class="bar-row"><div class="chips">'+["전체"].concat(years).map(y=>'<button class="chip" type="button" data-act="lyear" data-y="'+y+'" aria-pressed="'+(S.lapseYear===y)+'">'+(y==="전체"?y:y+"년")+"</button>").join("")+'</div><div class="chips">'+(true?'<button class="btn" type="button" data-act="csv" data-k="lapse">엑셀 내려받기</button>':"")+"</div></div>"+entryBar("여기서 입력합니다","실효 건은 월별 업적과 따로 관리됩니다",'<button class="btn pri lg" type="button" data-act="add-l">+ 실효 건 입력</button>');
+  h+='<section class="tiles three" style="margin-top:14px"><div class="tile"><span class="lb">실효 건수</span><span class="num">'+live.length+'<small>건</small></span><span class="sub">부활 건 제외</span></div><div class="tile"><span class="lb">실효 금액 (월납 보험료)</span><span class="num">'+num(sum(live))+'<small>원</small></span><span class="sub">월별 업적 합계에는 반영하지 않습니다</span></div><div class="tile"><span class="lb">부활</span><span class="num">'+(list.length-live.length)+'<small>건</small></span><span class="sub">상태를 부활로 바꾼 건</span></div></section>';
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><h2>실효 내역</h2><p>월별 업적과 따로 관리합니다 | 계약 내역의 실효 등록 버튼으로도 넣을 수 있습니다</p></div>'+lapseTable(list,"등록된 실효 건이 없습니다")+"</section>";
+  return h;
+}
+
+function viewGate(){
+  if(S.conn==="nourl")return '<section class="card login"><h2>아직 저장소가 연결되지 않았습니다</h2><p>구글 시트 연결을 마치면 이 화면에서 바로 쓸 수 있습니다</p><p><a class="link" href="./setup.html">구글 시트 연결 방법 보기</a></p><p><a class="link" href="./demo/">예시 화면 먼저 보기</a></p></section>';
+  return '<section class="card login"><h2>비밀번호를 입력해 주세요</h2><p>입력용 비밀번호로 들어오면 추가와 수정이 되고, 열람용 비밀번호로 들어오면 보기만 됩니다</p><form id="form-pw" style="display:flex;flex-direction:column;gap:10px"><input id="pw" type="password" autocomplete="current-password" aria-label="비밀번호"><p class="msg" id="pw-msg">'+esc(S.gateMsg||"")+'</p><button class="btn pri lg" type="submit">들어가기</button></form></section>';
+}
+function render(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===S.view)));
+  let n="";
+  if(S.conn==="none")n+='<div class="note err"><span>자료를 불러오지 못했습니다 | 인터넷 연결을 확인하고 다시 시도해 주세요</span><button class="btn sm" type="button" data-act="reload">다시 시도</button></div>';
+  else if(S.conn==="loading")n+='<div class="note">자료를 불러오는 중입니다</div>';
+  if(S.conn==="ok"&&S.db&&!S.canWrite)n+='<div class="note">보기 전용으로 들어왔습니다 | 입력은 담당 실무자가 합니다</div>';
+  if(DEMO)n+='<div class="note warn"><span>예시 화면입니다 | 이름은 OOO, 증번과 코드는 모두 가상이고 여기서 고친 내용은 저장되지 않습니다</span></div>';
+  $("#hbtns").hidden=DEMO||S.conn!=="ok";
+  $("#notes").innerHTML=n?'<div style="display:flex;flex-direction:column;gap:8px">'+n+"</div>":"";
+  const q0=$("#org-q"),qv=q0?q0.value:"";
+  if(S.conn==="login"||S.conn==="nourl"||S.conn==="loading"||S.conn==="none"){$("#app").innerHTML=S.conn==="login"||S.conn==="nourl"?viewGate():"";const pi=$("#pw");if(pi)pi.focus();return}
+  $("#app").innerHTML=S.view==="org"?viewOrg():S.view==="lapse"?viewLapse():viewMonthly();
+  const q1=$("#org-q");if(q1&&qv){q1.value=qv;applySearch()}
+}
+
+/* ---------- 저장 ---------- */
+let toastT=null,busy=false;
+function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600)}
+function failText(e){const c=e&&e.code;if(c==="view_only"){S.canWrite=false;render();return"열람용 비밀번호로는 입력할 수 없습니다"}if(c==="auth"||c==="locked"){return"비밀번호가 바뀌었습니다, 로그아웃 후 다시 들어와 주세요"}return"저장하지 못했습니다, 잠시 후 다시 시도해 주세요"}
+const col=n=>S.db.collection(n);
+const moneyInput=e=>{const v=e.target.value.replace(/[^\d]/g,"");e.target.value=v?Number(v).toLocaleString("ko-KR"):""};
+$("#c-amount").addEventListener("input",moneyInput);$("#g-amount").addEventListener("input",moneyInput);
+
+function fillMemberSelect(sel,cur,withNone,exclude,hideLeft){
+  sel.innerHTML=(withNone?'<option value="">없음 (최상위)</option>':"")+sortedMembers().filter(m=>m.id!==exclude&&(!hideLeft||!hasLeft(m)||m.id===cur)).map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+(m.role?" ("+esc(m.role)+")":"")+"</option>").join("");
+  sel.value=cur||"";
+}
+// 계약과 실효가 같은 입력 창을 쓴다 (mode: c 계약, l 실효)
+function openEntry(mode,rec,pre){
+  if(!S.members.length){toast("조직도에 구성원을 먼저 등록해 주세요");return}
+  S.mode=mode;S.editId=rec?rec.id:null;pre=pre||{};
+  const L=mode==="l",src=rec||pre;
+  $("#c-title").textContent=L?(rec?"실효 수정":"실효 등록"):(rec?"계약 수정":"계약 추가");
+  $("#c-date-lb").textContent=L?"실효일":"계약날짜";
+  $("#c-status-f").hidden=L;$("#c-state-f").hidden=!L;$("#c-memo-f").hidden=!L;$("#c-more").hidden=!!rec||L;
+  const names=new Set(INS);S.members.forEach(m=>(m.codes||[]).forEach(c=>{if(c&&c.co)names.add(c.co)}));
+  $("#ins-list").innerHTML=Array.from(names).map(x=>'<option value="'+esc(x)+'">').join("");
+  const first=sortedMembers().filter(m=>!hasLeft(m))[0]||sortedMembers()[0];
+  fillMemberSelect($("#c-member"),src.memberId||first.id,false,null,true);
+  const d=today();
+  $("#c-date").value=rec?rec.date:(L||d.slice(0,7)===S.month||S.view!=="monthly"?d:S.month+"-01");
+  $("#c-contractor").value=src.contractor||"";$("#c-insured").value=src.insured||"";$("#c-policy").value=src.policyNo||"";
+  $("#c-amount").value=src.amount?Number(src.amount).toLocaleString("ko-KR"):"";$("#c-insurer").value=src.insurer||"";$("#c-product").value=src.product||"";
+  $("#c-status").value=rec&&!L?(isY(rec)?"Y":"N"):"Y";$("#c-state").value=rec&&L?rec.state||"실효":"실효";$("#c-memo").value=rec&&L?rec.memo||"":"";
+  $("#c-msg").textContent="";
+  $("#dlg-c").showModal();
+}
+$("#form-c").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!S.db)return;
+  const more=e.submitter&&e.submitter.value==="more",L=S.mode==="l";
+  const data={date:$("#c-date").value,memberId:$("#c-member").value,contractor:$("#c-contractor").value.trim(),insured:$("#c-insured").value.trim(),policyNo:$("#c-policy").value.trim(),amount:digits($("#c-amount").value),insurer:$("#c-insurer").value.trim(),product:$("#c-product").value.trim(),savedAt:new Date().toISOString()};
+  if(L){data.state=$("#c-state").value;data.memo=$("#c-memo").value.trim()}else data.status=$("#c-status").value;
+  if(!data.date||!data.memberId||!data.contractor||!data.amount){$("#c-msg").textContent=(L?"실효일":"계약날짜")+", 설계사명, 계약자명, 금액은 꼭 입력해 주세요";return}
+  busy=true;
+  try{
+    const c=col(L?"lapses":"contracts"),ref=S.editId?c.doc(S.editId):c.doc();
+    await ref.set(data);
+    if(!L&&S.view==="monthly")S.month=data.date.slice(0,7);
+    if(more){["#c-contractor","#c-insured","#c-policy","#c-amount","#c-product"].forEach(s=>{$(s).value=""});$("#c-msg").textContent="";$("#c-contractor").focus();toast("저장했습니다, 다음 계약을 입력하세요")}
+    else{$("#dlg-c").close();toast("저장했습니다")}
+    render();
+  }catch(err){$("#c-msg").textContent=failText(err)}
+  busy=false;
+});
+
+function codeRow(co,code){return '<div class="coderow"><input type="text" class="m-co" autocomplete="off" aria-label="원수사명" placeholder="원수사명" value="'+esc(co)+'"><input type="text" class="m-cd" autocomplete="off" aria-label="코드" placeholder="코드" value="'+esc(code)+'"></div>'}
+function openMember(m){
+  S.editM=m?m.id:null;
+  $("#m-title").textContent=m?"구성원 수정":"구성원 추가";
+  $("#m-name").value=m?m.name||"":"";$("#m-role").value=m?m.role||"":"FA";$("#m-job").value=m?m.job||"":"";$("#m-inca").value=m?m.incaNo||"":"";$("#m-join").value=m?m.joinDate||"":today();$("#m-left").value=m?m.leftDate||"":"";$("#m-branch").value=m?m.branch||"":"";
+  fillMemberSelect($("#m-parent"),m?m.parentId:(S.sel||""),true,m?m.id:null,false);
+  $("#m-count").checked=m?m.countIn!==false:true;
+  const codes=m&&Array.isArray(m.codes)&&m.codes.length?m.codes:INS.map(x=>({co:x,code:""}));
+  $("#m-codes").innerHTML=codes.map(c=>codeRow(c.co,c.code)).join("");
+  $("#m-del").hidden=!m;$("#m-del").textContent="삭제";$("#m-msg").textContent="";
+  $("#dlg-m").showModal();
+}
+$("#m-role").addEventListener("input",e=>{$("#m-count").checked=!/대표/.test(e.target.value)});
+$("#form-m").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!S.db)return;
+  const old=S.editM&&byId(S.editM);
+  const cos=document.querySelectorAll("#m-codes .m-co"),cds=document.querySelectorAll("#m-codes .m-cd"),codes=[];
+  cos.forEach((el,i)=>{const co=el.value.trim(),code=cds[i].value.trim();if(co||code)codes.push({co:co,code:code})});
+  const data={name:$("#m-name").value.trim(),role:$("#m-role").value.trim(),job:$("#m-job").value.trim(),incaNo:$("#m-inca").value.trim(),joinDate:$("#m-join").value,leftDate:$("#m-left").value,parentId:$("#m-parent").value||"",branch:$("#m-branch").value.trim(),codes:codes,countIn:$("#m-count").checked,order:old?old.order||0:S.members.length+1};
+  if(!data.name){$("#m-msg").textContent="이름을 입력해 주세요";return}
+  for(let p=data.parentId,g=0;p&&g<50;g++){if(p===S.editM){$("#m-msg").textContent="자기 하위자는 상위자로 지정할 수 없습니다";return}const pm=byId(p);p=pm?pm.parentId:""}
+  busy=true;
+  try{const ref=S.editM?col("members").doc(S.editM):col("members").doc();await ref.set(data);S.sel=ref.id;$("#dlg-m").close();toast("저장했습니다");render()}
+  catch(err){$("#m-msg").textContent=failText(err)}
+  busy=false;
+});
+$("#form-g").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!S.db)return;
+  const amount=digits($("#g-amount").value);busy=true;
+  try{if(amount)await col("goals").doc(S.month).set({amount:amount});else await col("goals").doc(S.month).delete();$("#dlg-g").close();toast(amount?"목표를 저장했습니다":"목표를 지웠습니다");render()}
+  catch(err){$("#g-msg").textContent=failText(err)}
+  busy=false;
+});
+
+/* ---------- 엑셀 붙여넣기 ---------- */
+function normDate(v){
+  v=String(v||"").trim();let m=/^(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\.?$/.exec(v);
+  if(m)return m[1]+"-"+pad(m[2])+"-"+pad(m[3]);
+  m=/^(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\.?$/.exec(v);if(m)return S.month.slice(0,4)+"-"+pad(m[1])+"-"+pad(m[2]);
+  m=/^(\d{4})(\d{2})(\d{2})$/.exec(v);return m?m[1]+"-"+m[2]+"-"+m[3]:"";
+}
+function parsePaste(text){
+  const out=[];
+  text.split(/\r?\n/).forEach((line,i)=>{
+    const r=line.split("\t").map(x=>x.trim());if(!r.some(Boolean))return;
+    if(/계약|날짜/.test(r[0]))return; // 제목 줄
+    const nine=r.length>=9,date=normDate(r[0]),m=S.members.find(x=>x.name===r[1]),amount=digits(r[5]),st=(nine?r[8]:r[7])||"",errs=[];
+    if(!date)errs.push("계약날짜");if(!m)errs.push("설계사명");if(!r[2])errs.push("계약자명");if(!amount)errs.push("금액");
+    out.push({line:i+1,errs:errs,data:{date:date,memberId:m?m.id:"",contractor:r[2]||"",insured:r[3]||"",policyNo:r[4]||"",amount:amount,insurer:nine?r[6]:"",product:(nine?r[7]:r[6])||"",status:/^(y|o|승인|예)$/i.test(st)?"Y":"N"}});
+  });
+  return out;
+}
+function pastePreview(){
+  S.paste=parsePaste($("#p-text").value);
+  const ok=S.paste.filter(r=>!r.errs.length),bad=S.paste.filter(r=>r.errs.length);
+  let h="";
+  if(S.paste.length)h+="<b>저장할 수 있는 줄 "+ok.length+"건</b> | 합계 "+won(sum(ok.map(r=>r.data)));
+  if(bad.length)h+='<div style="color:var(--no);margin-top:6px">확인이 필요한 줄 '+bad.length+"건 (저장에서 빠집니다)<br>"+bad.slice(0,8).map(r=>r.line+"번째 줄: "+esc(r.errs.join(", "))+" 확인").join("<br>")+(bad.length>8?"<br>외 "+(bad.length-8)+"건":"")+"</div>";
+  $("#p-prev").innerHTML=h;$("#p-save").textContent=ok.length?ok.length+"건 저장":"저장";
+}
+$("#p-text").addEventListener("input",pastePreview);
+$("#form-p").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!S.db)return;
+  const ok=S.paste.filter(r=>!r.errs.length);if(!ok.length){$("#p-msg").textContent="저장할 수 있는 줄이 없습니다";return}
+  busy=true;let done=0;
+  try{$("#p-save").textContent="저장 중";await S.db.bulk("contracts",ok.map(r=>Object.assign({savedAt:new Date().toISOString()},r.data)));done=ok.length;
+    S.month=ok[0].data.date.slice(0,7);$("#dlg-p").close();toast(done+"건을 저장했습니다")}
+  catch(err){$("#p-msg").textContent=failText(err)+" ("+done+"건까지 저장됨)"}
+  busy=false;render();
+});
+
+/* ---------- 엑셀 내려받기 (CSV) ---------- */
+async function exportCsv(kind){
+  let rows,head,name;
+  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+  if(kind==="lapse"){
+    head=["실효일","설계사명","계약자명","피보험자","증번","금액","보험사","상품명","상태","메모"];
+    rows=S.lapses.filter(c=>S.lapseYear==="전체"||String(c.date).slice(0,4)===S.lapseYear).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(c=>[c.date,nameOf(c.memberId),c.contractor,c.insured,c.policyNo,c.amount,c.insurer,c.product,c.state||"실효",c.memo]);
+    name="실효내역_"+(S.lapseYear==="전체"?"전체":S.lapseYear)+".csv";
+  }else{
+    head=["계약날짜","설계사명","계약자명","피보험자","증번","금액","보험사","상품명","승인여부"];
+    let list;
+    if(kind==="member"){list=S.contracts.filter(c=>c.memberId===S.sel&&(S.selYear==="전체"||c.date.slice(0,4)===S.selYear));name="계약내역_"+nameOf(S.sel)+"_"+S.selYear+".csv"}
+    else{list=S.contracts.filter(c=>c.date&&c.date.slice(0,7)===S.month);name="월별업적_"+S.month+".csv"}
+    rows=list.sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(c=>[c.date,nameOf(c.memberId),c.contractor,c.insured,c.policyNo,c.amount,c.insurer,c.product,isY(c)?"Y":"N"]);
+  }
+  if(!rows.length){toast("내려받을 내용이 없습니다");return}
+  const url=URL.createObjectURL(new Blob(["\ufeff"+[head].concat(rows).map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const el=document.createElement("a");el.href=url;el.download=name.replace(/\s+/g,"");document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+function shiftMonth(d){let y=Number(S.month.slice(0,4)),m=Number(S.month.slice(5,7))+d;if(m<1){m=12;y--}if(m>12){m=1;y++}S.month=y+"-"+pad(m)}
+function setView(v){S.view=v;try{localStorage.setItem("perf.view",v)}catch(e){}if(location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}}}
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(a!=="del-yes"&&a!=="del-m")S.confirm=null;
+  if(a==="view")setView(b.dataset.v);
+  else if(a==="mprev")shiftMonth(-1);
+  else if(a==="mnext")shiftMonth(1);
+  else if(a==="mnow")S.month=today().slice(0,7);
+  else if(a==="mjump")S.month=S.month.slice(0,4)+"-"+pad(b.dataset.m);
+  else if(a==="filter")S.filter=b.dataset.f;
+  else if(a==="year")S.selYear=b.dataset.y;
+  else if(a==="lyear")S.lapseYear=b.dataset.y;
+  else if(a==="toggle-left")S.showLeft=!S.showLeft;
+  else if(a==="fold"){if(!S.closed)S.closed=new Set();if(S.closed.has(id))S.closed.delete(id);else{S.closed.add(id);if(S.sel&&byId(S.sel)&&branchOf(byId(S.sel))===id)S.sel=null}}
+  else if(a==="fold-all"){if(!S.closed)S.closed=new Set();if(S.closed.size)S.closed.clear();else{S.members.filter(isHead).forEach(x=>S.closed.add(x.id));S.sel=null}}
+  else if(a==="sel"){S.sel=S.sel===id?null:id;render();const d=$("#detail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});return}
+  else if(a==="open-member"){if(!byId(id))return;S.sel=id;S.selYear="전체";if(S.closed)S.closed.delete(branchOf(byId(id)));setView("org");render();const d=$("#detail");if(d)d.scrollIntoView({block:"start"});return}
+  else if(a==="add-c"){openEntry("c",null,{memberId:id});return}
+  else if(a==="edit-c"){const c=S.contracts.find(x=>x.id===id);if(c)openEntry("c",c);return}
+  else if(a==="add-l"){openEntry("l",null);return}
+  else if(a==="edit-l"){const c=S.lapses.find(x=>x.id===id);if(c)openEntry("l",c);return}
+  else if(a==="to-lapse"){const c=S.contracts.find(x=>x.id===id);if(c)openEntry("l",null,c);return}
+  else if(a==="del")S.confirm=b.dataset.k+":"+id;
+  else if(a==="del-yes"){S.confirm=null;try{await col(b.dataset.k).doc(id).delete();toast("삭제했습니다")}catch(err){toast(failText(err))}}
+  else if(a==="add-m"){openMember(null);return}
+  else if(a==="edit-m"){const m=byId(id);if(m)openMember(m);return}
+  else if(a==="code-add"){$("#m-codes").insertAdjacentHTML("beforeend",codeRow("",""));return}
+  else if(a==="del-m"){
+    const mid=S.editM;if(!mid)return;
+    if(S.members.some(m=>m.parentId===mid)){$("#m-msg").textContent="하위 구성원이 있어 삭제할 수 없습니다, 먼저 상위자를 바꿔 주세요";return}
+    if(S.contracts.some(c=>c.memberId===mid)||S.lapses.some(c=>c.memberId===mid)){$("#m-msg").textContent="등록된 계약이 있어 삭제할 수 없습니다, 해촉날짜를 입력해 주세요";return}
+    if(S.confirm!=="m:"+mid){S.confirm="m:"+mid;b.textContent="정말 삭제";return}
+    S.confirm=null;try{await col("members").doc(mid).delete();S.sel=null;$("#dlg-m").close();toast("삭제했습니다")}catch(err){$("#m-msg").textContent=failText(err)}
+  }
+  else if(a==="goal"){const g=S.goals.find(x=>x.id===S.month);$("#g-title").textContent=Number(S.month.slice(5,7))+"월 목표 설정";$("#g-amount").value=g&&g.amount?Number(g.amount).toLocaleString("ko-KR"):"";$("#g-msg").textContent="";$("#dlg-g").showModal();return}
+  else if(a==="paste"){if(!S.members.length){toast("조직도에 구성원을 먼저 등록해 주세요");return}$("#p-text").value="";$("#p-msg").textContent="";pastePreview();$("#dlg-p").showModal();return}
+  else if(a==="csv"){exportCsv(b.dataset.k);return}
+  else if(a==="close"){document.getElementById(b.dataset.d).close();return}
+  else if(a==="reload"){load();return}
+  else if(a==="logout"){try{sessionStorage.removeItem("perf.pw")}catch(e){}PW="";S.db=null;COLS.forEach(k=>{S[k]=[]});S.gateMsg="";S.conn="login"}
+  render();
+});
+window.addEventListener("hashchange",()=>{const v=location.hash.slice(1);if(VIEWS.indexOf(v)>=0&&v!==S.view){S.view=v;render()}});
+
+/* ---------- 저장소 연결 ---------- */
+let PW="";
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+async function api(body){
+  const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({pw:PW},body))}); // text/plain 이라야 Apps Script 가 사전 요청 없이 받는다
+  const out=await res.json();
+  if(!out||!out.ok)throw {code:(out&&out.error)||"unavailable"};
+  return out;
+}
+// 화면 코드는 collection(이름).doc(id).set / delete 만 쓴다. 예시 화면은 메모리에만, 실제 화면은 시트에도 쓴다
+function makeDb(remote){
+  const put=(name,id,data)=>{const a=S[name].filter(x=>x.id!==id);a.push(Object.assign({},data,{id:id}));S[name]=a};
+  return {
+    collection:name=>({doc:id=>{id=id||newId();return{id:id,
+      set:async data=>{if(remote)await api({action:"set",col:name,id:id,data:data});put(name,id,data)},
+      delete:async()=>{if(remote)await api({action:"delete",col:name,id:id});S[name]=S[name].filter(x=>x.id!==id)}}}}),
+    bulk:async(name,rows)=>{const items=rows.map(d=>({id:newId(),data:d}));if(remote)await api({action:"bulk",col:name,items:items});items.forEach(it=>put(name,it.id,it.data))}
+  };
+}
+let lastLoad=0;
+async function load(){
+  if(DEMO||!API_URL||!PW)return;
+  if(S.conn!=="ok"){S.conn="loading";render()}
+  try{
+    const out=await api({action:"load"});
+    COLS.forEach(k=>{S[k]=Array.isArray(out.data[k])?out.data[k]:[]});
+    S.canWrite=out.role==="edit";S.db=makeDb(true);S.conn="ok";lastLoad=Date.now();
+    try{sessionStorage.setItem("perf.pw",PW)}catch(e){}
+  }catch(err){
+    if(err&&(err.code==="auth"||err.code==="locked")){PW="";try{sessionStorage.removeItem("perf.pw")}catch(e){}S.gateMsg=err.code==="locked"?"잘못된 시도가 많아 잠시 잠겼습니다, 10분 뒤에 다시 해 주세요":"비밀번호가 맞지 않습니다";S.conn="login"}
+    else if(S.conn!=="ok")S.conn="none";else toast("새 자료를 불러오지 못했습니다");
+  }
+  render();
+}
+document.addEventListener("submit",e=>{if(e.target.id!=="form-pw")return;e.preventDefault();PW=$("#pw").value.trim();if(!PW)return;S.gateMsg="";load()});
+// 다른 사람이 넣은 자료가 보이도록, 창으로 돌아왔을 때 1분이 지났으면 다시 불러온다 (입력 창이 열려 있으면 건너뛴다)
+window.addEventListener("focus",()=>{if(S.conn==="ok"&&!DEMO&&Date.now()-lastLoad>60000&&!document.querySelector("dialog[open]"))load()});
+
+if(DEMO){
+  const d=window.PERF_SAMPLE||{};COLS.forEach(k=>{S[k]=Array.isArray(d[k])?d[k].slice():[]});
+  S.db=makeDb(false);S.conn="ok";render();
+}else if(!API_URL){S.conn="nourl";render()}
+else{
+  try{PW=sessionStorage.getItem("perf.pw")||""}catch(e){}
+  if(PW)load();else{S.conn="login";render()}
+}
+})();
