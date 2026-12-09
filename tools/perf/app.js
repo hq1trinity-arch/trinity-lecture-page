@@ -99,7 +99,7 @@ function viewMonthly(){
   const activeIds=new Set(ap.map(c=>c.memberId).filter(id=>ids.has(id))),hc=people.length,ac=activeIds.size;
   const shown=S.filter==="전체"?all:all.filter(c=>(S.filter==="Y")===isY(c));
   const goal=(S.goals.find(g=>g.id===S.month)||{}).amount||0;
-  let h='<div class="bar-row"><div class="monthnav"><button class="btn icon" type="button" data-act="mprev" aria-label="이전 달">‹</button><strong>'+y+"년 "+mo+'월</strong><button class="btn icon" type="button" data-act="mnext" aria-label="다음 달">›</button><button class="btn sm" type="button" data-act="mnow">이번 달</button></div><div class="chips">'+(true?'<button class="btn" type="button" data-act="csv" data-k="month">엑셀 내려받기</button>':"")+"</div></div>"+entryBar("여기서 입력합니다","계약을 넣으면 합계와 조직도에 바로 반영됩니다",'<button class="btn pri lg" type="button" data-act="add-c">+ 계약 한 건 입력</button><button class="btn lg" type="button" data-act="paste">엑셀에서 여러 건 붙여넣기</button>');
+  let h='<div class="bar-row"><div class="monthnav"><button class="btn icon" type="button" data-act="mprev" aria-label="이전 달">‹</button><button class="mpick" type="button" data-act="mpick" aria-haspopup="true" aria-expanded="'+!!S.mpick+'" title="달 고르기">'+y+"년 "+mo+'월 <span aria-hidden="true">▾</span></button>'+(S.mpick?'<div class="mpop" role="dialog" aria-label="달 고르기"><div class="mpop-y"><button class="btn icon" type="button" data-act="mpy" data-d="-1" aria-label="이전 해">‹</button><b>'+S.mpick+'년</b><button class="btn icon" type="button" data-act="mpy" data-d="1" aria-label="다음 해">›</button></div><div class="mpop-g">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const k=S.mpick+"-"+String(n).padStart(2,"0"),has=S.contracts.some(c=>String(c.date).slice(0,7)===k);return'<button type="button" data-act="mset" data-m="'+k+'" aria-pressed="'+(k===S.month)+'"'+(k===today().slice(0,7)?' class="now"':"")+">"+n+"월"+(has?'<i></i>':"")+"</button>"}).join("")+'</div><p>점이 있는 달은 입력된 계약이 있습니다</p></div>':"")+'<button class="btn icon" type="button" data-act="mnext" aria-label="다음 달">›</button><button class="btn sm" type="button" data-act="mnow">이번 달</button></div><div class="chips">'+(true?'<button class="btn" type="button" data-act="csv" data-k="month">엑셀 내려받기</button>':"")+"</div></div>"+entryBar("여기서 입력합니다","계약을 넣으면 합계와 조직도에 바로 반영됩니다",'<button class="btn pri lg" type="button" data-act="add-c">+ 계약 한 건 입력</button><button class="btn lg" type="button" data-act="paste">엑셀에서 여러 건 붙여넣기</button>');
   h+='<section class="tiles" style="margin-top:14px">'
     +'<div class="tile hero"><span class="lb">총 금액 (승인 Y)</span><span class="num">'+num(total)+'<small>원</small></span>'
       +(goal?'<span class="prog"><i style="width:'+Math.min(100,Math.round(total/goal*100))+'%"></i></span><span class="sub">목표 '+won(goal)+" | 달성률 "+Math.round(total/goal*100)+"%</span>":'<span class="sub">승인 '+ap.length+"건</span>")
@@ -400,10 +400,14 @@ function shiftMonth(d){let y=Number(S.month.slice(0,4)),m=Number(S.month.slice(5
 function setView(v){S.view=v;try{localStorage.setItem("perf.view",v)}catch(e){}if(location.hash!=="#"+v){try{history.replaceState(null,"","#"+v)}catch(e){location.hash=v}}}
 
 document.addEventListener("click",async e=>{
-  const b=e.target.closest("[data-act]");if(!b)return;
+  const b=e.target.closest("[data-act]");if(!b){if(S.mpick&&!e.target.closest(".mpop")){S.mpick=0;render()}return}
   const a=b.dataset.act,id=b.dataset.id;
+  if(a!=="mpick"&&a!=="mpy")S.mpick=S.mpick&&a==="mset"?S.mpick:0;
   if(a!=="del-yes"&&a!=="del-m")S.confirm=null;
   if(a==="view")setView(b.dataset.v);
+  else if(a==="mpick"){S.mpick=S.mpick?0:Number(S.month.slice(0,4))}
+  else if(a==="mpy"){S.mpick=Number(S.mpick)+Number(b.dataset.d)}
+  else if(a==="mset"){S.month=b.dataset.m;S.mpick=0}
   else if(a==="mprev")shiftMonth(-1);
   else if(a==="mnext")shiftMonth(1);
   else if(a==="mnow")S.month=today().slice(0,7);

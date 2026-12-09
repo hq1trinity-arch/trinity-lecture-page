@@ -39,7 +39,7 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .note.warn{background:var(--wait-bg);border-color:transparent;color:var(--wait)}
 .note.err{background:var(--no-bg);border-color:transparent;color:var(--no)}
 .bar-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.monthnav{display:flex;align-items:center;gap:6px}
+.monthnav{display:flex;align-items:center;gap:6px;position:relative}
 .monthnav strong{font-size:20px;font-weight:800;min-width:118px;text-align:center;font-variant-numeric:tabular-nums}
 .btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px}
 .btn:hover{border-color:var(--accent)}
@@ -197,3 +197,18 @@ button.grph:hover{border-color:var(--accent)}
 .btile .ba{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 .btile .go{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--accent)}
 @media (max-width:420px){.btiles{grid-template-columns:1fr 1fr}.btile{padding:12px}.btile .bh{font-size:16px}.btile .bh small{display:block;margin:0}}
+
+.mpick{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:6px 12px;font-size:20px;font-weight:800;min-width:138px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer}
+.mpick span{font-size:13px;color:var(--accent);margin-left:2px}
+.mpick:hover,.mpick[aria-expanded="true"]{border-color:var(--accent);background:var(--tint)}
+.mpop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;width:264px;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(30,42,54,.18)}
+.mpop-y{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mpop-y b{font-size:17px;font-weight:800}
+.mpop-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mpop-g button{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 0;font-weight:700;cursor:pointer}
+.mpop-g button:hover{border-color:var(--accent);background:var(--tint)}
+.mpop-g button.now{border-color:var(--accent)}
+.mpop-g button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mpop-g i{position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.mpop-g button[aria-pressed="true"] i{background:var(--on-accent)}
+.mpop p{margin:9px 0 0;font-size:12px;color:var(--ink2)}
