@@ -10,9 +10,9 @@ const short=n=>n>=1e8?(n/1e8).toFixed(1).replace(/\.0$/,"")+"억":num(n/1e4)+"�
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const digits=v=>Number(String(v==null?"":v).replace(/[^\d]/g,""));
 const INS=["메트라이프생명","한화생명","신한라이프","KB라이프","KDB생명"];
-const INS_LIST={"생명보험":["교보라이프플래닛생명","교보생명","농협생명","동양생명","라이나생명","메트라이프생명","미래에셋생명","삼성생명","신한라이프","처브라이프생명","푸본현대생명","하나생명","한화생명","흥국생명","ABL생명","AIA생명","BNP파리바카디프생명","DB생명","IBK연금보험","iM라이프","KB라이프","KDB생명"],
-"손해보험":["농협손해보험","라이나손해보험","롯데손해보험","메리츠화재","삼성화재","서울보증보험","신한EZ손해보험","예별손해보험","카카오페이손해보험","하나손해보험","한화손해보험","현대해상","흥국화재","AIG손해보험","AXA손해보험","DB손해보험","KB손해보험"]};
-const INS_ALIAS={"신한생명":"신한라이프","신한라이프생명":"신한라이프","KB생명":"KB라이프","KB라이프생명":"KB라이프","푸르덴셜생명":"KB라이프","NH농협생명":"농협생명","NH농협손해보험":"농협손해보험","농협손보":"농협손해보험","메트라이프":"메트라이프생명","라이나":"라이나생명","처브라이프":"처브라이프생명","iM라이프생명":"iM라이프","DGB생명":"iM라이프","삼성화재해상":"삼성화재","메리츠화재해상":"메리츠화재","현대해상화재":"현대해상","DB손보":"DB손해보험","KB손보":"KB손해보험","한화손보":"한화손해보험","롯데손보":"롯데손해보험","흥국화재해상":"흥국화재","MG손해보험":"예별손해보험","하나손보":"하나손해보험"};
+const INS_LIST={"생명보험":["교보생명","동양생명","메트라이프생명","미래에셋생명","삼성생명","신한라이프","푸본현대생명","한화생명","DB생명","iM라이프","KB라이프","KDB생명","NH농협생명"],
+"손해보험":["라이나손해보험","롯데손해보험","메리츠화재","삼성화재","하나손해보험","한화손해보험","현대해상","흥국화재","AIG손해보험","AXA손해보험","DB손해보험","KB손해보험","NH농협손해보험"]};
+const INS_ALIAS={"신한생명":"신한라이프","신한라이프생명":"신한라이프","KB생명":"KB라이프","KB라이프생명":"KB라이프","푸르덴셜생명":"KB라이프","농협생명":"NH농협생명","농협손해보험":"NH농협손해보험","농협손보":"NH농협손해보험","NH농협손보":"NH농협손해보험","아이엠라이프":"iM라이프","아이엠라이프생명":"iM라이프","메트라이프":"메트라이프생명","iM라이프생명":"iM라이프","DGB생명":"iM라이프","삼성화재해상":"삼성화재","메리츠화재해상":"메리츠화재","현대해상화재":"현대해상","DB손보":"DB손해보험","KB손보":"KB손해보험","한화손보":"한화손해보험","롯데손보":"롯데손해보험","흥국화재해상":"흥국화재","하나손보":"하나손해보험"};
 function insNorm(v){const k=String(v||"").replace(/\s+/g,"").replace(/\(주\)|주식회사/g,"");if(!k)return"";const all=INS_LIST["생명보험"].concat(INS_LIST["손해보험"]),lo=k.toLowerCase();const hit=all.find(x=>x.toLowerCase()===lo);if(hit)return hit;const ak=Object.keys(INS_ALIAS).find(x=>x.toLowerCase()===lo);return ak?INS_ALIAS[ak]:null}
 function insType(v){return INS_LIST["생명보험"].includes(v)?"생명보험":INS_LIST["손해보험"].includes(v)?"손해보험":""}
 function fillInsurer(type,val){const el=$("#c-insurer"),list=INS_LIST[type]||[];let h='<option value="">'+(type?type+"사 선택":"먼저 구분을 고르세요")+"</option>"+list.map(x=>'<option>'+esc(x)+"</option>").join("");if(val&&!list.includes(val))h+='<option value="'+esc(val)+'">'+esc(val)+" (기존 입력값)</option>";el.innerHTML=h;el.disabled=!type&&!val;el.value=val||""}
