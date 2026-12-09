@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>TRINITY ONE 업적 관리</title>
 <link rel="icon" type="image/png" href="/assets/trinity-one-logo.png">
-<link rel="stylesheet" href="./app.css?v=1">
+<link rel="stylesheet" href="./app.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -61,7 +61,7 @@
       <div class="f"><label for="m-parent">상위자 (조직도 위치)</label><select id="m-parent"></select></div>
       <div class="f"><label for="m-branch">지점명 (지점장만 입력)</label><input id="m-branch" type="text" autocomplete="off" placeholder="강남지점"></div>
       <div class="f full"><span class="flabel">원수사 코드 (원수사명 / 코드)</span><div id="m-codes" style="display:flex;flex-direction:column;gap:6px"></div><button type="button" class="btn sm" data-act="code-add" style="align-self:flex-start;margin-top:4px">+ 원수사 추가</button></div>
-      <label class="check f full" for="m-count"><input id="m-count" type="checkbox" style="width:auto"> 1인 생산량 인원에 포함 (대표는 해제)</label>
+      <label class="check f full" for="m-count"><input id="m-count" type="checkbox" style="width:auto"> 1인 생산량 인원에 포함 (대표, 사업단장은 해제)</label>
     </div>
     <p class="msg" id="m-msg"></p>
     <div class="dfoot">
@@ -83,8 +83,9 @@
 
 <dialog id="dlg-p" style="width:min(760px,calc(100vw - 24px))">
   <form id="form-p">
-    <h3>엑셀 붙여넣기</h3>
-    <p style="margin:0;font-size:13.5px;color:var(--ink2)">엑셀에서 여러 줄을 복사해 아래에 붙여넣으세요<br>열 순서: 계약날짜, 설계사명, 계약자명, 피보험자, 증번, 금액, 보험사, 상품명, 승인여부(Y/N)<br>설계사명은 조직도에 등록된 이름과 같아야 합니다</p>
+    <h3 id="p-title">엑셀 붙여넣기</h3>
+    <p id="p-help" style="margin:0;font-size:13.5px;color:var(--ink2)"></p>
+    <p style="margin:0"><a class="link" id="p-tpl" href="#">엑셀 양식 내려받기</a></p>
     <div class="f"><label for="p-text">붙여넣을 내용</label><textarea id="p-text" rows="7" spellcheck="false"></textarea></div>
     <div id="p-prev" style="font-size:13.5px"></div>
     <p class="msg" id="p-msg"></p>
@@ -96,6 +97,6 @@
 // 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 연결 안내 화면이 나온다
 window.PERF_API_URL="https://script.google.com/macros/s/AKfycbzIW4-W31CQDJLHFaVzfSci3Rpruo4x824tLlHkG62tvMwfhCkKX3Pv442vJSCdohr3/exec";
 </script>
-<script src="./app.js?v=1"></script>
+<script src="./app.js?v=2"></script>
 </body>
 </html>

@@ -183,3 +183,17 @@ button.grph:hover{border-color:var(--accent)}
 .login h2{font-size:18px}
 .login p{margin:0;font-size:14px;color:var(--ink2)}
 .login input{border:1px solid var(--line-strong);border-radius:10px;padding:12px;background:var(--surface);font-size:16px;width:100%}
+
+.cards.hq{padding-top:0}
+.btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:10px}
+.btile{text-align:left;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.btile:hover{border-color:var(--accent);background:var(--tint)}
+.btile .bn{font-size:13px;font-weight:700;color:var(--accent)}
+.btile .bh{font-size:18px;font-weight:800}
+.btile .bh small{font-size:12.5px;font-weight:600;color:var(--ink2);margin-left:4px}
+.btile .bs{margin-top:6px;font-size:14px;color:var(--ink2)}
+.btile .bs b{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.btile .bs i{font-style:normal;margin-left:8px;font-size:13px}
+.btile .ba{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.btile .go{margin-top:8px;font-size:12.5px;font-weight:700;color:var(--accent)}
+@media (max-width:420px){.btiles{grid-template-columns:1fr 1fr}.btile{padding:12px}.btile .bh{font-size:16px}.btile .bh small{display:block;margin:0}}
