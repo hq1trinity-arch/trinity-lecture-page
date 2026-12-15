@@ -109,16 +109,35 @@
       <p>비밀번호는 대화창에 적지 않아도 됩니다</p>
     </div>
   </section>
+
+  <section class="card step" id="update">
+    <span class="no">+</span>
+    <div style="min-width:0;flex:1">
+      <h2>이미 연결한 뒤 코드를 새 버전으로 바꾸기</h2>
+      <p>기능이 추가되어 코드를 바꿔 달라는 안내를 받았을 때만 합니다 (자료와 주소, 비밀번호는 그대로 남습니다)</p>
+      <ol>
+        <li>업적 관리용 구글 시트를 열고 <b>확장 프로그램 &gt; Apps Script</b> 를 누릅니다</li>
+        <li>보이는 코드를 모두 지웁니다 (Ctrl + A 후 Delete)</li>
+        <li>아래 <b>새 코드 복사</b> 버튼을 누르고 붙여넣은 뒤 <b>저장</b>합니다 (Ctrl + S)</li>
+        <li>오른쪽 위 <b>배포 &gt; 배포 관리</b> 를 누릅니다</li>
+        <li>연필 모양 <b>수정</b> 을 누르고, 버전을 <b>새 버전</b> 으로 바꾼 뒤 <b>배포</b> 를 누릅니다</li>
+        <li>업적 관리 화면에서 <b>새로 불러오기</b> 를 누릅니다</li>
+      </ol>
+      <p>"새 배포"가 아니라 "배포 관리"에서 수정해야 주소가 바뀌지 않습니다</p>
+      <button class="btn pri" type="button" id="copy2" style="margin-top:10px">새 코드 복사</button>
+      <span id="copied2" style="margin-left:8px;font-size:14px;color:var(--ok)"></span>
+    </div>
+  </section>
 </div>
 <script>
 (function(){
   var box=document.getElementById("code");
-  fetch("./Code.gs?v=1").then(function(r){return r.text()}).then(function(t){box.value=t}).catch(function(){box.value="코드를 불러오지 못했습니다, 새로고침해 주세요"});
-  document.getElementById("copy").addEventListener("click",function(){
-    var done=function(){document.getElementById("copied").textContent="복사했습니다"};
+  fetch("./Code.gs?v=2").then(function(r){return r.text()}).then(function(t){box.value=t}).catch(function(){box.value="코드를 불러오지 못했습니다, 새로고침해 주세요"});
+  ["copy","copy2"].forEach(function(bid){var b=document.getElementById(bid);if(b)b.addEventListener("click",function(){
+    var done=function(){document.getElementById(bid==="copy"?"copied":"copied2").textContent="복사했습니다"};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(box.value).then(done,function(){box.select();document.execCommand("copy");done()});
     else{box.select();document.execCommand("copy");done()}
-  });
+  })});
 })();
 </script>
 </body>

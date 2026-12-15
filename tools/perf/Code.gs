@@ -24,12 +24,20 @@ var SCHEMA = {
     labels: ['ID', '실효일', '설계사 ID', '계약자명', '피보험자', '증번', '금액', '보험사', '상품명', '상태', '메모', '입력시각'],
     withName: true
   },
+  forecasts: {
+    tab: '예상계약',
+    keys: ['id', 'date', 'memberId', 'ctp', 'amount', 'insurer', 'product', 'done', 'memo', 'savedAt'],
+    labels: ['ID', '계약예정일', '담당 FA ID', '계피', '월납', '보험사', '상품명', '체결여부', '특이사항', '입력시각'],
+    withName: true
+  },
   goals: {
     tab: '목표',
     keys: ['id', 'amount'],
     labels: ['월', '목표 금액']
   }
 };
+// 열람용 비밀번호로도 쓸 수 있는 탭 (지점장이 직접 고치는 자료)
+var VIEW_WRITABLE = { forecasts: true };
 var SETTINGS_TAB = '설정';
 var NUMBER_KEYS = { amount: true, order: true };
 
@@ -172,11 +180,11 @@ function doPost(e) {
   if (req.action === 'load') {
     var data = {};
     for (var col in SCHEMA) data[col] = readAll_(col);
-    return json_({ ok: true, role: role, data: data });
+    return json_({ ok: true, role: role, data: data, viewWrite: Object.keys(VIEW_WRITABLE) });
   }
 
-  if (role !== 'edit') return json_({ ok: false, error: 'view_only' });
   if (!SCHEMA[req.col]) return json_({ ok: false, error: 'bad_request' });
+  if (role !== 'edit' && !(role === 'view' && VIEW_WRITABLE[req.col])) return json_({ ok: false, error: 'view_only' });
 
   var lock = LockService.getScriptLock();
   try { lock.waitLock(20000); } catch (err) { return json_({ ok: false, error: 'busy' }); }
