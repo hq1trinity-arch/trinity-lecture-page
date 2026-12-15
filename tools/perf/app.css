@@ -214,8 +214,8 @@ button.grph:hover{border-color:var(--accent)}
 .mpop p{margin:9px 0 0;font-size:12px;color:var(--ink2)}
 
 /* 직책별 이름 색 */
-:root{--r-top:#B03A48;--r-head:#2B5F8E;--r-fa:#1F7A5C}
-@media (prefers-color-scheme:dark){:root{--r-top:#F08A96;--r-head:#8DB8E0;--r-fa:#6FCFA9}}
+:root{--r-top:#B45F06;--r-head:#2B5F8E;--r-fa:#1F7A5C}
+@media (prefers-color-scheme:dark){:root{--r-top:#F2B36B;--r-head:#8DB8E0;--r-fa:#6FCFA9}}
 .r-top .rn{color:var(--r-top)} .r-head .rn{color:var(--r-head)} .r-fa .rn{color:var(--r-fa)}
 .legend{display:flex;gap:14px;margin:6px 0 0;font-size:13px;font-weight:700}
 .legend span{display:inline-flex;align-items:center;gap:5px}
