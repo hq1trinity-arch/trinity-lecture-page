@@ -374,3 +374,6 @@ td.memo{white-space:normal;min-width:160px;max-width:320px;color:var(--ink2)}
   .tabs{max-width:100%;overflow-x:auto}
 }
 @media (max-width:420px){.tabs button{padding:8px 9px;font-size:14px}}
+
+/* 안내 글씨는 칸을 누르는 순간 사라진다 */
+.f input:focus::placeholder,.f textarea:focus::placeholder{color:transparent;opacity:0}
