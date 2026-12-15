@@ -335,3 +335,10 @@ button.tn:hover{border-color:var(--accent)}
 .chint{margin-top:0;font-size:12.5px}
 .codebox{margin-top:0;align-self:flex-start;flex-direction:row;align-items:baseline;gap:10px;padding:6px 12px;min-width:0;border-width:1px;border-radius:9px}
 .codebox b{font-size:16px}
+
+/* 원수사 코드: 생명보험, 손해보험 목록에서 고르기 */
+.csel{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700;color:var(--ink2);min-width:0}
+.csel select{border:1px solid var(--line-strong);border-radius:9px;padding:7px 10px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink);min-width:190px;max-width:100%;cursor:pointer}
+.csel.on select{border-color:var(--accent);background:var(--tint)}
+.codebox.none b{color:var(--ink3);font-weight:700}
+@media (max-width:520px){.ctypes{display:grid;grid-template-columns:1fr 1fr}.csel select{min-width:0;width:100%}}

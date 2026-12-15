@@ -137,17 +137,13 @@ function tnode(m,kind){
   return base+'<span class="tnm"><b class="rn">'+esc(m.name)+"</b>"+(hasLeft(m)?'<i class="rt">해촉</i>':"")+'</span><span class="ta">'+won(monthAmt(m.id))+"</span></button>";
 }
 function codesHtml(m){
-  const grp={"생명보험":[],"손해보험":[],"기타":[]};
-  (Array.isArray(m.codes)?m.codes:[]).forEach(c=>{if(!c||!c.code)return;const n=insNorm(c.co)||c.co||"이름 미입력",t=insType(n)||"기타";grp[t].push({co:n,code:c.code})});
-  ["생명보험","손해보험"].forEach(t=>grp[t].sort((a,b)=>INS_LIST[t].indexOf(a.co)-INS_LIST[t].indexOf(b.co)));
-  const types=["생명보험","손해보험"].concat(grp["기타"].length?["기타"]:[]);
-  let h='<div class="sec"><h2>원수사 코드</h2><div class="ctypes">'+types.map(t=>'<button class="ctype" type="button" data-act="ctype" data-t="'+t+'" aria-pressed="'+(S.codeType===t)+'">'+t+" <b>"+grp[t].length+"곳</b></button>").join("")+"</div>";
-  if(!S.codeType||!grp[S.codeType])return h+'<p class="chint">구분을 누르면 위촉된 보험사가 나옵니다</p></div>';
-  const list=grp[S.codeType];
-  if(!list.length)return h+'<p class="chint">위촉된 '+S.codeType+"사가 없습니다</p></div>";
-  h+='<div class="ccos">'+list.map(c=>'<button class="chip" type="button" data-act="cco" data-co="'+esc(c.co)+'" aria-pressed="'+(S.codeCo===c.co)+'">'+esc(c.co)+"</button>").join("")+"</div>";
-  const hit=list.find(c=>c.co===S.codeCo);
-  return h+(hit?'<div class="codebox"><span>'+esc(hit.co)+" 코드</span><b>"+esc(hit.code)+"</b></div>":'<p class="chint">보험사를 누르면 코드가 나옵니다</p>')+"</div>";
+  const have={},etc=[];
+  (Array.isArray(m.codes)?m.codes:[]).forEach(c=>{if(!c||!c.code)return;const n=insNorm(c.co);if(n)have[n]=c.code;else etc.push({co:c.co||"이름 미입력",code:c.code})});
+  const grp={"생명보험":INS_LIST["생명보험"],"손해보험":INS_LIST["손해보험"]};if(etc.length)grp["기타"]=etc.map(c=>c.co);
+  let h='<div class="sec"><h2>원수사 코드</h2><div class="ctypes">'+Object.keys(grp).map(t=>'<label class="csel'+(S.codeType===t&&S.codeCo?" on":"")+'"><span>'+t+'</span><select data-csel="'+t+'" aria-label="'+t+' 선택"><option value="">'+t+(t==="기타"?"":"사")+" 선택</option>"+grp[t].map(x=>'<option value="'+esc(x)+'"'+(S.codeType===t&&S.codeCo===x?" selected":"")+">"+esc(x)+"</option>").join("")+"</select></label>").join("")+"</div>";
+  if(!S.codeCo||!grp[S.codeType]||grp[S.codeType].indexOf(S.codeCo)<0)return h+'<p class="chint">보험사를 고르면 코드가 나옵니다</p></div>';
+  const code=S.codeType==="기타"?(etc.find(c=>c.co===S.codeCo)||{}).code:have[S.codeCo];
+  return h+'<div class="codebox'+(code?"":" none")+'"><span>'+esc(S.codeCo)+" 코드</span><b>"+esc(code||"미등록")+"</b></div></div>";
 }
 function cardHtml(m){
   const mo=Number(S.month.slice(5,7)),amt=sum(S.contracts.filter(c=>c.memberId===m.id&&c.date&&c.date.slice(0,7)===S.month&&isY(c)));
@@ -207,6 +203,7 @@ function applySearch(){
   document.querySelectorAll(".node").forEach(n=>{n.hidden=!!q&&n.dataset.q.indexOf(q)<0});
 }
 document.addEventListener("input",e=>{if(e.target.id==="org-q")applySearch()});
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.csel)return;S.codeType=t.value?t.dataset.csel:null;S.codeCo=t.value||null;render()});
 function viewLapse(){
   const all=S.lapses.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const years=Array.from(new Set(all.map(c=>String(c.date).slice(0,4)))).sort().reverse();
@@ -437,8 +434,6 @@ document.addEventListener("click",async e=>{
   else if(a==="lyear")S.lapseYear=b.dataset.y;
   else if(a==="toggle-left")S.showLeft=!S.showLeft;
   else if(a==="br-toggle"){S.brOpen[id]=!brOpen(id)}
-  else if(a==="ctype"){S.codeType=S.codeType===b.dataset.t?null:b.dataset.t;S.codeCo=null}
-  else if(a==="cco"){S.codeCo=S.codeCo===b.dataset.co?null:b.dataset.co}
   else if(a==="sel"){const was=S.sel;S.sel=S.sel===id?null:id;if(S.sel!==was){S.codeType=null;S.codeCo=null}const sm=byId(id),sb=sm&&branchOf(sm);if(sb&&S.sel)S.brOpen[sb]=true;clearQ();render();const d=$("#detail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});return}
   else if(a==="open-member"){if(!byId(id))return;S.sel=id;S.selYear="전체";S.codeType=null;S.codeCo=null;const ob=branchOf(byId(id));if(ob)S.brOpen[ob]=true;setView("org");render();const d=$("#detail");if(d)d.scrollIntoView({block:"start"});return}
   else if(a==="add-c"){openEntry("c",null,{memberId:id});return}
