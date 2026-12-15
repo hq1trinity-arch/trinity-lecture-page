@@ -132,8 +132,8 @@ function monthAmt(id){return sum(S.contracts.filter(c=>c.memberId===id&&c.date&&
 function brOpen(id){return id in S.brOpen?S.brOpen[id]:!(window.matchMedia&&matchMedia("(max-width:760px)").matches)}
 function tnode(m,kind){
   const k=roleKind(m),mo=Number(S.month.slice(5,7)),base='<button class="tn '+kind+" r-"+k+(hasLeft(m)?" dim":"")+'" type="button" data-act="sel" data-id="'+esc(m.id)+'" aria-pressed="'+(S.sel===m.id)+'">';
-  if(kind==="t-head"){const st=branchStats(m.id);return base+'<span class="tb">'+esc(branchName(m.id))+'</span><span class="tnm"><b class="rn">'+esc(m.name)+'</b><i class="rt">'+esc(m.role||"지점장")+'</i></span><span class="ts">'+st.total+"명 | 가동 "+st.active+'명</span><span class="ta">'+mo+"월 "+won(st.amt)+"</span></button>"}
-  if(kind==="t-top")return base+'<span class="tnm"><b class="rn">'+esc(m.name)+'</b><i class="rt">'+esc(m.role||"")+'</i></span><span class="ts">'+esc(m.job||"")+"</span></button>";
+  if(kind==="t-head"){const st=branchStats(m.id);return base+'<span class="tb">'+esc(branchName(m.id))+'</span><span class="tnm"><b class="rn">'+esc(m.name)+'</b><i class="rt">'+esc(m.role||"지점장")+'</i></span><span class="ts">'+st.total+"명 | 가동 "+st.active+"명 | <b>"+won(st.amt)+"</b></span></button>"}
+  if(kind==="t-top")return base+'<span class="tnm"><b class="rn">'+esc(m.name)+'</b><i class="rt">'+esc(m.role||"")+"</i>"+(m.job?'<span class="ts">'+esc(m.job)+"</span>":"")+"</span></button>";
   return base+'<span class="tnm"><b class="rn">'+esc(m.name)+"</b>"+(hasLeft(m)?'<i class="rt">해촉</i>':"")+'</span><span class="ta">'+won(monthAmt(m.id))+"</span></button>";
 }
 function codesHtml(m){
@@ -186,7 +186,7 @@ function viewOrg(){
   const tops=ms.filter(m=>!branchOf(m)&&roleKind(m)==="top"),loose=ms.filter(m=>!branchOf(m)&&roleKind(m)!=="top");
   const cols=heads.filter(hd=>ms.indexOf(hd)>=0).map(hd=>({id:hd.id,head:hd,kids:ms.filter(m=>branchOf(m)===hd.id&&m.id!==hd.id)}));
   if(loose.length)cols.push({id:"_hq",head:null,kids:loose});
-  h+='<section class="card" style="margin-top:14px"><div class="hd"><div><h2>조직도</h2><p>이름을 누르면 코드와 계약 내역이 열립니다 | 재직 '+(S.members.length-leftN)+"명, 지점 "+heads.length+'개</p><p class="legend"><span class="r-top"><i></i>대표</span><span class="r-head"><i></i>지점장</span><span class="r-fa"><i></i>FA</span></p></div><div class="chips">'+tools+"</div></div>";
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><div><h2>조직도</h2><p>이름을 누르면 코드와 계약 내역이 열립니다 <span style="white-space:nowrap">| 재직 '+(S.members.length-leftN)+"명, 지점 "+heads.length+'개</span></p><p class="legend"><span class="r-top"><i></i>대표</span><span class="r-head"><i></i>지점장</span><span class="r-fa"><i></i>FA</span></p></div><div class="chips">'+tools+"</div></div>";
   h+='<div data-main>';
   if(!ms.length)h+='<p style="color:var(--ink3);text-align:center;padding:28px 0;margin:0">등록된 구성원이 없습니다</p>';
   else{
