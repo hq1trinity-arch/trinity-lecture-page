@@ -20,7 +20,7 @@ function setInsurer(v){const n=insNorm(v),val=n||v||"",t=insType(val);$("#c-inst
 const COLS=["members","contracts","lapses","goals"];
 const DEMO=!!window.PERF_DEMO,API_URL=window.PERF_API_URL||""; // 예시 화면은 저장하지 않는다, 실제 화면은 구글 시트(Apps Script)에 저장한다
 
-const S={members:[],contracts:[],lapses:[],goals:[],got:{},db:null,dl:null,conn:"loading",canWrite:true,
+const S={brOpen:{},codeType:null,codeCo:null,members:[],contracts:[],lapses:[],goals:[],got:{},db:null,dl:null,conn:"loading",canWrite:true,
   view:"monthly",month:today().slice(0,7),filter:"전체",sel:null,selYear:"전체",lapseYear:"전체",showLeft:false,confirm:null,
   mode:"c",editId:null,editM:null,treeX:null,paste:[],branch:null,pasteKind:"contracts"};
 const VIEWS=["monthly","org","lapse"];
@@ -127,9 +127,31 @@ function viewMonthly(){
   return h;
 }
 
+function roleKind(m){return /대표|사업단장/.test(m.role||"")?"top":isHead(m)?"head":"fa"}
+function monthAmt(id){return sum(S.contracts.filter(c=>c.memberId===id&&c.date&&c.date.slice(0,7)===S.month&&isY(c)))}
+function brOpen(id){return id in S.brOpen?S.brOpen[id]:!(window.matchMedia&&matchMedia("(max-width:760px)").matches)}
+function tnode(m,kind){
+  const k=roleKind(m),mo=Number(S.month.slice(5,7)),base='<button class="tn '+kind+" r-"+k+(hasLeft(m)?" dim":"")+'" type="button" data-act="sel" data-id="'+esc(m.id)+'" aria-pressed="'+(S.sel===m.id)+'">';
+  if(kind==="t-head"){const st=branchStats(m.id);return base+'<span class="tb">'+esc(branchName(m.id))+'</span><span class="tnm"><b class="rn">'+esc(m.name)+'</b><i class="rt">'+esc(m.role||"지점장")+'</i></span><span class="ts">'+st.total+"명 | 가동 "+st.active+'명</span><span class="ta">'+mo+"월 "+won(st.amt)+"</span></button>"}
+  if(kind==="t-top")return base+'<span class="tnm"><b class="rn">'+esc(m.name)+'</b><i class="rt">'+esc(m.role||"")+'</i></span><span class="ts">'+esc(m.job||"")+"</span></button>";
+  return base+'<span class="tnm"><b class="rn">'+esc(m.name)+"</b>"+(hasLeft(m)?'<i class="rt">해촉</i>':"")+'</span><span class="ta">'+won(monthAmt(m.id))+"</span></button>";
+}
+function codesHtml(m){
+  const grp={"생명보험":[],"손해보험":[],"기타":[]};
+  (Array.isArray(m.codes)?m.codes:[]).forEach(c=>{if(!c||!c.code)return;const n=insNorm(c.co)||c.co||"이름 미입력",t=insType(n)||"기타";grp[t].push({co:n,code:c.code})});
+  ["생명보험","손해보험"].forEach(t=>grp[t].sort((a,b)=>INS_LIST[t].indexOf(a.co)-INS_LIST[t].indexOf(b.co)));
+  const types=["생명보험","손해보험"].concat(grp["기타"].length?["기타"]:[]);
+  let h='<div class="sec"><h2>원수사 코드</h2><div class="ctypes">'+types.map(t=>'<button class="ctype" type="button" data-act="ctype" data-t="'+t+'" aria-pressed="'+(S.codeType===t)+'">'+t+" <b>"+grp[t].length+"곳</b></button>").join("")+"</div>";
+  if(!S.codeType||!grp[S.codeType])return h+'<p class="chint">구분을 누르면 위촉된 보험사가 나옵니다</p></div>';
+  const list=grp[S.codeType];
+  if(!list.length)return h+'<p class="chint">위촉된 '+S.codeType+"사가 없습니다</p></div>";
+  h+='<div class="ccos">'+list.map(c=>'<button class="chip" type="button" data-act="cco" data-co="'+esc(c.co)+'" aria-pressed="'+(S.codeCo===c.co)+'">'+esc(c.co)+"</button>").join("")+"</div>";
+  const hit=list.find(c=>c.co===S.codeCo);
+  return h+(hit?'<div class="codebox"><span>'+esc(hit.co)+" 코드</span><b>"+esc(hit.code)+"</b></div>":'<p class="chint">보험사를 누르면 코드가 나옵니다</p>')+"</div>";
+}
 function cardHtml(m){
   const mo=Number(S.month.slice(5,7)),amt=sum(S.contracts.filter(c=>c.memberId===m.id&&c.date&&c.date.slice(0,7)===S.month&&isY(c)));
-  return '<button class="node'+(hasLeft(m)?" dim":"")+'" type="button" data-act="sel" data-id="'+esc(m.id)+'" data-q="'+esc((m.name+" "+(m.incaNo||"")+" "+(m.job||"")).toLowerCase())+'" aria-pressed="'+(S.sel===m.id)+'"><span class="nm">'+esc(m.name)+(m.role?'<span class="role">'+esc(m.role)+"</span>":"")+'</span><span class="ln">'+esc(m.job||"직업 미입력")+'</span><span class="ln">사번 '+esc(m.incaNo||"미입력")+'</span><span class="ln">위촉 '+esc(m.joinDate||"미입력")+"</span>"+(hasLeft(m)?'<span class="ln">해촉 '+esc(m.leftDate)+"</span>":"")+'<span class="amt">'+mo+"월 "+won(amt)+"</span></button>";
+  return '<button class="node r-'+roleKind(m)+(hasLeft(m)?" dim":"")+'" type="button" data-act="sel" data-id="'+esc(m.id)+'" data-q="'+esc((m.name+" "+(m.incaNo||"")+" "+(m.job||"")).toLowerCase())+'" aria-pressed="'+(S.sel===m.id)+'"><span class="nm"><b class="rn">'+esc(m.name)+"</b>"+(m.role?'<span class="role">'+esc(m.role)+"</span>":"")+'</span><span class="ln">'+esc(m.job||"직업 미입력")+'</span><span class="ln">사번 '+esc(m.incaNo||"미입력")+'</span><span class="ln">위촉 '+esc(m.joinDate||"미입력")+"</span>"+(hasLeft(m)?'<span class="ln">해촉 '+esc(m.leftDate)+"</span>":"")+'<span class="amt">'+mo+"월 "+won(amt)+"</span></button>";
 }
 function detailHtml(m){
 
@@ -139,10 +161,9 @@ function detailHtml(m){
     if(S.selYear!=="전체"&&years.indexOf(S.selYear)<0)S.selYear="전체";
     const list=S.selYear==="전체"?mine:mine.filter(c=>c.date.slice(0,4)===S.selYear);
     const ap=approved(list),boss=m.parentId&&byId(m.parentId),b=branchOf(m);
-    let h='<section class="card" id="detail" style="margin:4px 0 14px;border-color:var(--accent)"><div class="hd"><h2>'+esc(m.name)+(m.role?" "+esc(m.role):"")+(hasLeft(m)?' <span class="pill no">해촉</span>':"")+'</h2><div class="chips">'+(true?'<button class="btn sm" type="button" data-act="csv" data-k="member">엑셀 내려받기</button>':"")+(w()?'<button class="btn sm" type="button" data-act="edit-m" data-id="'+esc(m.id)+'">정보 수정</button><button class="btn sm pri" type="button" data-act="add-c" data-id="'+esc(m.id)+'">+ 계약 추가</button>':"")+"</div></div>";
+    let h='<section class="card" id="detail" style="margin:4px 0 14px;border-color:var(--accent)"><div class="hd"><h2 class="r-'+roleKind(m)+'"><b class="rn">'+esc(m.name)+"</b>"+(m.role?" "+esc(m.role):"")+(hasLeft(m)?' <span class="pill no">해촉</span>':"")+'</h2><div class="chips">'+(true?'<button class="btn sm" type="button" data-act="csv" data-k="member">엑셀 내려받기</button>':"")+(w()?'<button class="btn sm" type="button" data-act="edit-m" data-id="'+esc(m.id)+'">정보 수정</button><button class="btn sm pri" type="button" data-act="add-c" data-id="'+esc(m.id)+'">+ 계약 추가</button>':"")+"</div></div>";
     h+='<div class="who"><span>직업 <b>'+esc(m.job||"미입력")+"</b></span><span>인카 사번 <b>"+esc(m.incaNo||"미입력")+"</b></span><span>위촉날짜 <b>"+esc(m.joinDate||"미입력")+"</b></span>"+(m.leftDate?"<span>해촉날짜 <b>"+esc(m.leftDate)+"</b></span>":"")+"<span>소속 <b>"+esc(branchName(b))+"</b></span>"+(boss?"<span>상위자 <b>"+esc(boss.name)+"</b></span>":"")+"</div>";
-    const codes=(Array.isArray(m.codes)?m.codes:[]).filter(c=>c&&(c.co||c.code));
-    h+='<div class="sec"><h2>원수사 코드</h2>'+(codes.length?'<div class="codes" style="margin:0">'+codes.map(c=>'<div class="code"><span>'+esc(c.co||"원수사 미입력")+"</span><b>"+esc(c.code||"미등록")+"</b></div>").join("")+"</div>":'<p style="margin:0;color:var(--ink3);font-size:14px">등록된 코드가 없습니다</p>')+"</div>";
+    h+=codesHtml(m);
     h+='<div class="sec"><div class="hd" style="margin:0"><h2>계약 내역</h2><div class="chips">'+["전체"].concat(years).map(y=>'<button class="chip" type="button" data-act="year" data-y="'+y+'" aria-pressed="'+(S.selYear===y)+'">'+(y==="전체"?y:y+"년")+"</button>").join("")+"</div></div>";
     h+='<div class="minis"><span>승인 금액<b>'+won(sum(ap))+"</b></span><span>승인 건수<b>"+ap.length+"건</b></span>"+(S.selYear!=="전체"?"<span>월평균<b>"+won(sum(ap)/12)+"</b></span>":"")+"</div>";
     if(S.selYear!=="전체")h+=bars(yearBars(mine,S.selYear),-1,null);
@@ -160,25 +181,21 @@ function viewOrg(){
   const leftN=S.members.filter(hasLeft).length,mo=Number(S.month.slice(5,7));
   const ms=sortedMembers().filter(m=>S.showLeft||!hasLeft(m)||m.id===S.sel);
   const heads=sortedMembers().filter(isHead),sel=S.sel&&byId(S.sel);
-  if(S.branch&&!byId(S.branch))S.branch=null;
   const tools='<input id="org-q" class="search" type="search" placeholder="이름, 사번 검색" aria-label="이름, 사번 검색" autocomplete="off">'+(leftN?'<button class="chip" type="button" data-act="toggle-left" aria-pressed="'+S.showLeft+'">해촉자 '+leftN+"명 보기</button>":"");
-  let h=entryBar("여기서 입력합니다","구성원을 등록해야 계약을 그 사람 이름으로 넣을 수 있습니다",'<button class="btn pri lg" type="button" data-act="add-m">+ 구성원 한 명 입력</button><button class="btn lg" type="button" data-act="paste" data-k="members">엑셀에서 여러 명 붙여넣기</button>');
-  if(S.branch){ // B: 지점 상세
-    const hd=byId(S.branch),st=branchStats(S.branch),list=ms.filter(m=>branchOf(m)===S.branch&&m.id!==S.branch);
-    h+='<section class="card" style="margin-top:14px"><div class="hd"><div><button class="link" type="button" data-act="branch-back">‹ 전체 조직도</button><h2 style="margin-top:6px">'+esc(branchName(S.branch))+"</h2><p>전체 "+st.total+"명 | 가동 "+st.active+"명 | "+mo+"월 "+won(st.amt)+' | 이름을 누르면 코드와 계약 내역이 열립니다</p></div><div class="chips">'+tools+"</div></div>";
-    h+='<div class="grph plain"><b>지점장</b><span>카드를 누르면 지점장 본인의 계약 내역이 열립니다</span></div><div class="cards">'+cardHtml(hd)+"</div>";
-    h+='<div class="grph plain" style="margin-top:6px"><b>구성원 '+list.length+'명</b></div><div class="cards">'+(list.length?list.map(cardHtml).join(""):'<p style="margin:0;color:var(--ink3);font-size:14px">등록된 구성원이 없습니다</p>')+"</div>";
-    if(sel&&branchOf(sel)===S.branch)h+=detailHtml(sel);
-    return h+"</section>";
-  }
-  // A: 전체 조직도. 지점은 지점장과 인원만 보이고, 누르면 지점 상세로 들어간다
-  const hq=ms.filter(m=>!branchOf(m));
-  h+='<section class="card" style="margin-top:14px"><div class="hd"><div><h2>전체 조직도</h2><p>지점을 누르면 구성원이 보입니다 | 재직 '+(S.members.length-leftN)+"명, 지점 "+heads.length+'개</p></div><div class="chips">'+tools+"</div></div>";
+  let h=entryBar("여기서 입력합니다","구성원을 등록해야 계약을 넣을 수 있습니다",'<button class="btn pri lg" type="button" data-act="add-m">+ 구성원 한 명 입력</button><button class="btn lg" type="button" data-act="paste" data-k="members">엑셀에서 여러 명 붙여넣기</button>');
+  const tops=ms.filter(m=>!branchOf(m)&&roleKind(m)==="top"),loose=ms.filter(m=>!branchOf(m)&&roleKind(m)!=="top");
+  const cols=heads.filter(hd=>ms.indexOf(hd)>=0).map(hd=>({id:hd.id,head:hd,kids:ms.filter(m=>branchOf(m)===hd.id&&m.id!==hd.id)}));
+  if(loose.length)cols.push({id:"_hq",head:null,kids:loose});
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><div><h2>조직도</h2><p>이름을 누르면 코드와 계약 내역이 열립니다 | 재직 '+(S.members.length-leftN)+"명, 지점 "+heads.length+'개</p><p class="legend"><span class="r-top"><i></i>대표</span><span class="r-head"><i></i>지점장</span><span class="r-fa"><i></i>FA</span></p></div><div class="chips">'+tools+"</div></div>";
   h+='<div data-main>';
   if(!ms.length)h+='<p style="color:var(--ink3);text-align:center;padding:28px 0;margin:0">등록된 구성원이 없습니다</p>';
-  if(hq.length)h+='<div class="cards hq">'+hq.map(cardHtml).join("")+"</div>";
-  if(sel&&!branchOf(sel))h+=detailHtml(sel);
-  if(heads.length)h+='<div class="btiles">'+heads.map(hd=>{const st=branchStats(hd.id);return '<button class="btile" type="button" data-act="branch" data-id="'+esc(hd.id)+'"><span class="bn">'+esc(branchName(hd.id))+'</span><span class="bh">'+esc(hd.name)+" <small>지점장"+(hd.job?" | "+esc(hd.job):"")+'</small></span><span class="bs"><b>'+st.total+"</b>명 <i>가동 "+st.active+'명</i></span><span class="ba">'+mo+"월 "+won(st.amt)+'</span><span class="go">구성원 보기 ›</span></button>'}).join("")+"</div>";
+  else{
+    h+='<div class="oc-wrap"><div class="oc'+(tops.length?"":" notop")+'">';
+    if(tops.length)h+='<div class="oc-top">'+tops.map(m=>tnode(m,"t-top")).join("")+"</div>";
+    if(cols.length)h+='<div class="oc-brs" style="--n:'+cols.length+'">'+cols.map(c=>{const op=brOpen(c.id);return '<div class="oc-br">'+(c.head?tnode(c.head,"t-head"):'<div class="tn t-head nohead"><span class="tb">본부 직속</span><span class="ts">'+c.kids.length+"명</span></div>")+(c.kids.length?'<button class="oc-tg" type="button" data-act="br-toggle" data-id="'+esc(c.id)+'" aria-expanded="'+op+'">구성원 '+c.kids.length+"명 "+(op?"접기 ▴":"보기 ▾")+"</button>"+(op?'<div class="oc-kids">'+c.kids.map(m=>tnode(m,"t-fa")).join("")+"</div>":""):'<p class="oc-none">구성원 없음</p>')+"</div>"}).join("")+"</div>";
+    h+="</div></div>";
+  }
+  if(sel)h+=detailHtml(sel);
   h+='</div><div class="cards" data-results hidden>'+ms.map(cardHtml).join("")+"</div>";
   return h+"</section>";
 }
@@ -269,15 +286,18 @@ $("#form-c").addEventListener("submit",async e=>{
   busy=false;
 });
 
-function codeRow(co,code){return '<div class="coderow"><input type="text" class="m-co" autocomplete="off" aria-label="원수사명" placeholder="원수사명" value="'+esc(co)+'"><input type="text" class="m-cd" autocomplete="off" aria-label="코드" placeholder="코드" value="'+esc(code)+'"></div>'}
+function codeRows(m){
+  const have={},extra=[];(m&&Array.isArray(m.codes)?m.codes:[]).forEach(c=>{if(!c||!(c.co||c.code))return;const n=insNorm(c.co);if(n)have[n]=c.code||"";else if(c.code)extra.push(c)});
+  S.codeExtra=extra;
+  return ["생명보험","손해보험"].map((t,i)=>{const n=INS_LIST[t].filter(x=>have[x]).length;return '<details class="cgrp"'+(i===0||n?" open":"")+"><summary>"+t+" "+INS_LIST[t].length+"곳 <small>(코드 입력 "+n+"곳)</small></summary><div class=\"cgrid\">"+INS_LIST[t].map(x=>'<label class="crow"><span>'+esc(x)+'</span><input type="text" class="m-cd" data-co="'+esc(x)+'" autocomplete="off" placeholder="코드" value="'+esc(have[x]||"")+'"></label>').join("")+"</div></details>"}).join("");
+}
 function openMember(m){
   S.editM=m?m.id:null;
   $("#m-title").textContent=m?"구성원 수정":"구성원 추가";
   $("#m-name").value=m?m.name||"":"";$("#m-role").value=m?m.role||"":"FA";$("#m-job").value=m?m.job||"":"";$("#m-inca").value=m?m.incaNo||"":"";$("#m-join").value=m?m.joinDate||"":today();$("#m-left").value=m?m.leftDate||"":"";$("#m-branch").value=m?m.branch||"":"";
-  fillMemberSelect($("#m-parent"),m?m.parentId:(S.branch||""),true,m?m.id:null,false);
+  fillMemberSelect($("#m-parent"),m?m.parentId:(S.sel&&byId(S.sel)&&isHead(byId(S.sel))?S.sel:""),true,m?m.id:null,false);
   $("#m-count").checked=m?m.countIn!==false:true;
-  const codes=m&&Array.isArray(m.codes)&&m.codes.length?m.codes:INS.map(x=>({co:x,code:""}));
-  $("#m-codes").innerHTML=codes.map(c=>codeRow(c.co,c.code)).join("");
+  $("#m-codes").innerHTML=codeRows(m);
   $("#m-del").hidden=!m;$("#m-del").textContent="삭제";$("#m-msg").textContent="";
   $("#dlg-m").showModal();
 }
@@ -285,8 +305,8 @@ $("#m-role").addEventListener("input",e=>{$("#m-count").checked=!/대표|사업�
 $("#form-m").addEventListener("submit",async e=>{
   e.preventDefault();if(busy||!S.db)return;
   const old=S.editM&&byId(S.editM);
-  const cos=document.querySelectorAll("#m-codes .m-co"),cds=document.querySelectorAll("#m-codes .m-cd"),codes=[];
-  cos.forEach((el,i)=>{const co=el.value.trim(),code=cds[i].value.trim();if(co||code)codes.push({co:co,code:code})});
+  const codes=[];document.querySelectorAll("#m-codes .m-cd").forEach(el=>{const code=el.value.trim();if(code)codes.push({co:el.dataset.co,code:code})});
+  (S.codeExtra||[]).forEach(c=>codes.push(c));
   const data={name:$("#m-name").value.trim(),role:$("#m-role").value.trim(),job:$("#m-job").value.trim(),incaNo:$("#m-inca").value.trim(),joinDate:$("#m-join").value,leftDate:$("#m-left").value,parentId:$("#m-parent").value||"",branch:$("#m-branch").value.trim(),codes:codes,countIn:$("#m-count").checked,order:old?old.order||0:S.members.length+1};
   if(!data.name){$("#m-msg").textContent="이름을 입력해 주세요";return}
   for(let p=data.parentId,g=0;p&&g<50;g++){if(p===S.editM){$("#m-msg").textContent="자기 하위자는 상위자로 지정할 수 없습니다";return}const pm=byId(p);p=pm?pm.parentId:""}
@@ -339,7 +359,7 @@ function parseMembers(text){
     const w=r.raw,head=/지점장/.test(w.role),top=TOP.test(w.role);
     let parentId="";
     if(top)parentId="";else if(head)parentId=topId;else if(w.bn){parentId=heads[w.bn]||"";if(!parentId)r.errs.push("지점명(그 지점의 지점장이 없음)")}
-    r.data={_id:r.id,name:w.name,role:w.role,job:w.job,incaNo:w.incaNo,joinDate:w.joinDate,leftDate:"",parentId:parentId,branch:head?w.bn:"",codes:INS.map(c=>({co:c,code:""})),countIn:!top,order:++n};
+    r.data={_id:r.id,name:w.name,role:w.role,job:w.job,incaNo:w.incaNo,joinDate:w.joinDate,leftDate:"",parentId:parentId,branch:head?w.bn:"",codes:[],countIn:!top,order:++n};
   });
   return out;
 }
@@ -416,10 +436,11 @@ document.addEventListener("click",async e=>{
   else if(a==="year")S.selYear=b.dataset.y;
   else if(a==="lyear")S.lapseYear=b.dataset.y;
   else if(a==="toggle-left")S.showLeft=!S.showLeft;
-  else if(a==="branch"){clearQ();S.branch=id;S.sel=null;render();window.scrollTo(0,0);return}
-  else if(a==="branch-back"){clearQ();S.branch=null;S.sel=null}
-  else if(a==="sel"){const sm=byId(id),sb=sm?branchOf(sm):"";if(sb&&S.branch!==sb){clearQ();S.branch=sb;S.sel=id}else S.sel=S.sel===id?null:id;render();const d=$("#detail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});return}
-  else if(a==="open-member"){if(!byId(id))return;S.sel=id;S.selYear="전체";S.branch=branchOf(byId(id))||null;setView("org");render();const d=$("#detail");if(d)d.scrollIntoView({block:"start"});return}
+  else if(a==="br-toggle"){S.brOpen[id]=!brOpen(id)}
+  else if(a==="ctype"){S.codeType=S.codeType===b.dataset.t?null:b.dataset.t;S.codeCo=null}
+  else if(a==="cco"){S.codeCo=S.codeCo===b.dataset.co?null:b.dataset.co}
+  else if(a==="sel"){const was=S.sel;S.sel=S.sel===id?null:id;if(S.sel!==was){S.codeType=null;S.codeCo=null}const sm=byId(id),sb=sm&&branchOf(sm);if(sb&&S.sel)S.brOpen[sb]=true;clearQ();render();const d=$("#detail");if(d)d.scrollIntoView({behavior:"smooth",block:"nearest"});return}
+  else if(a==="open-member"){if(!byId(id))return;S.sel=id;S.selYear="전체";S.codeType=null;S.codeCo=null;const ob=branchOf(byId(id));if(ob)S.brOpen[ob]=true;setView("org");render();const d=$("#detail");if(d)d.scrollIntoView({block:"start"});return}
   else if(a==="add-c"){openEntry("c",null,{memberId:id});return}
   else if(a==="edit-c"){const c=S.contracts.find(x=>x.id===id);if(c)openEntry("c",c);return}
   else if(a==="add-l"){openEntry("l",null);return}
@@ -429,7 +450,6 @@ document.addEventListener("click",async e=>{
   else if(a==="del-yes"){S.confirm=null;try{await col(b.dataset.k).doc(id).delete();toast("삭제했습니다")}catch(err){toast(failText(err))}}
   else if(a==="add-m"){openMember(null);return}
   else if(a==="edit-m"){const m=byId(id);if(m)openMember(m);return}
-  else if(a==="code-add"){$("#m-codes").insertAdjacentHTML("beforeend",codeRow("",""));return}
   else if(a==="del-m"){
     const mid=S.editM;if(!mid)return;
     if(S.members.some(m=>m.parentId===mid)){$("#m-msg").textContent="하위 구성원이 있어 삭제할 수 없습니다, 먼저 상위자를 바꿔 주세요";return}

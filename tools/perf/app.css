@@ -212,3 +212,82 @@ button.grph:hover{border-color:var(--accent)}
 .mpop-g i{position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .mpop-g button[aria-pressed="true"] i{background:var(--on-accent)}
 .mpop p{margin:9px 0 0;font-size:12px;color:var(--ink2)}
+
+/* 직책별 이름 색 */
+:root{--r-top:#B03A48;--r-head:#2B5F8E;--r-fa:#1F7A5C}
+@media (prefers-color-scheme:dark){:root{--r-top:#F08A96;--r-head:#8DB8E0;--r-fa:#6FCFA9}}
+.r-top .rn{color:var(--r-top)} .r-head .rn{color:var(--r-head)} .r-fa .rn{color:var(--r-fa)}
+.legend{display:flex;gap:14px;margin:6px 0 0;font-size:13px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.legend .r-top{color:var(--r-top)} .legend .r-head{color:var(--r-head)} .legend .r-fa{color:var(--r-fa)}
+.legend .r-top i{background:var(--r-top)} .legend .r-head i{background:var(--r-head)} .legend .r-fa i{background:var(--r-fa)}
+.node .nm .rn{font-weight:800}
+
+/* 계층 조직도 */
+.oc-wrap{overflow-x:auto;padding:6px 2px 10px}
+.oc{min-width:min-content}
+.tn{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;padding:9px 12px;width:100%;min-width:0;position:relative}
+button.tn{cursor:pointer}
+button.tn:hover{border-color:var(--accent)}
+.tn[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);box-shadow:0 0 0 3px rgba(43,95,142,.2)}
+.tn.dim{opacity:.55;border-style:dashed}
+.tn .tnm{display:flex;align-items:center;gap:6px;min-width:0}
+.tn .rn{font-size:15px;font-weight:800;white-space:nowrap}
+.tn .rt{font-style:normal;font-size:11px;font-weight:700;color:var(--ink2);background:var(--tint);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.tn[aria-pressed="true"] .rt{background:var(--surface)}
+.tn .tb{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.tn .ts{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tn .ta{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.tn.r-top{border-left:5px solid var(--r-top)} .tn.r-head{border-left:5px solid var(--r-head)} .tn.r-fa{border-left:5px solid var(--r-fa)}
+.tn.t-top{width:200px;align-items:flex-start}
+.tn.t-top .rn{font-size:17px}
+.tn.t-head .rn{font-size:16px}
+.tn.t-fa{flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px}
+.tn.t-fa .ta{color:var(--ink2);white-space:nowrap}
+.oc-top{display:flex;justify-content:center;gap:10px;position:relative;padding-bottom:20px}
+.oc-top::after{content:"";position:absolute;left:50%;bottom:0;height:20px;border-left:1.5px solid var(--line-strong)}
+.oc-brs{display:grid;grid-template-columns:repeat(var(--n),minmax(168px,300px));gap:12px;justify-content:center}
+.oc-br{position:relative;padding-top:20px;min-width:0}
+.oc-br::before{content:"";position:absolute;top:0;left:50%;height:20px;border-left:1.5px solid var(--line-strong)}
+.oc-br::after{content:"";position:absolute;top:0;left:-6px;right:-6px;border-top:1.5px solid var(--line-strong)}
+.oc-br:first-child::after{left:50%} .oc-br:last-child::after{right:50%} .oc-br:only-child::after{display:none}
+.oc.notop .oc-br{padding-top:0} .oc.notop .oc-br::before,.oc.notop .oc-br::after{display:none}
+.oc-tg{margin:6px 0 0 14px;border:0;background:none;padding:4px 2px;font-size:12.5px;font-weight:700;color:var(--accent);cursor:pointer}
+.oc-none{margin:6px 0 0 14px;font-size:12.5px;color:var(--ink3)}
+.oc-kids{margin:2px 0 0 14px;padding:4px 0 0 12px;border-left:1.5px solid var(--line-strong);display:flex;flex-direction:column;gap:6px}
+.oc-kids .tn::before{content:"";position:absolute;left:-18.5px;top:50%;width:12px;border-top:1.5px solid var(--line-strong)}
+.oc-kids .tn:last-child::after{content:"";position:absolute;left:-19px;top:calc(50% + 1.5px);bottom:-6px;width:4px;background:var(--surface)}
+@media (max-width:760px){
+  .oc-wrap{overflow-x:visible;padding:4px 0 6px}
+  .oc{min-width:0}
+  .oc-top{flex-direction:column;padding-bottom:0}
+  .oc-top::after{display:none}
+  .tn.t-top{width:100%}
+  .oc-brs{display:flex;flex-direction:column;gap:10px;margin:0 0 0 14px;padding:10px 0 0 12px;border-left:1.5px solid var(--line-strong)}
+  .oc.notop .oc-brs{margin-left:0;padding-left:0;border-left:0}
+  .oc-br{padding-top:0}
+  .oc-br::after{display:none}
+  .oc-br::before{top:26px;left:-12px;height:0;width:12px;border-left:0;border-top:1.5px solid var(--line-strong)}
+  .oc.notop .oc-br::before{display:none}
+}
+
+/* 원수사 코드: 구분, 보험사, 코드 */
+.ctypes{display:flex;gap:8px;flex-wrap:wrap}
+.ctype{border:1.5px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:800;font-size:15px;cursor:pointer}
+.ctype b{font-size:13px;color:var(--accent);margin-left:4px}
+.ctype:hover{border-color:var(--accent)}
+.ctype[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ctype[aria-pressed="true"] b{color:var(--on-accent)}
+.ccos{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chint{margin:10px 0 0;font-size:13.5px;color:var(--ink3)}
+.codebox{margin-top:10px;display:inline-flex;flex-direction:column;gap:2px;border:1.5px solid var(--accent);background:var(--tint);border-radius:12px;padding:10px 16px;min-width:200px}
+.codebox span{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.codebox b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cgrp{border:1px solid var(--line-strong);border-radius:10px;padding:0 10px;background:var(--surface)}
+.cgrp summary{cursor:pointer;font-weight:800;padding:10px 0;font-size:14px}
+.cgrp summary small{font-weight:600;color:var(--ink2)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:0 0 10px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6px;font-size:13px;font-weight:600}
+.crow input{padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);width:100%;min-width:0}
+@media (max-width:520px){.cgrid{grid-template-columns:1fr}}
