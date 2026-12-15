@@ -336,17 +336,20 @@ function findMember(v){
 }
 const TOP=/대표|사업단장/;
 function parseMembers(text){
-  const out=[];
+  const out=[],ALL=INS_LIST["생명보험"].concat(INS_LIST["손해보험"]);
+  let cmap=ALL.map((x,k)=>({co:x,col:6+k})); // 제목 줄이 없으면 양식 순서대로
   text.split(/\r?\n/).forEach((line,i)=>{
     const r=line.split("\t").map(x=>x.trim());if(!r.some(Boolean))return;
-    if(/이름|성명/.test(r[0]))return; // 제목 줄
+    if(/이름|성명/.test(r[0])){const mm=[];r.forEach((hx,k)=>{if(k<6)return;const n=insNorm(hx.replace(/코드$/,""));if(n)mm.push({co:n,col:k})});if(mm.length)cmap=mm;return} // 제목 줄: 보험사 이름으로 코드 칸을 찾는다
     const join=r[4]?normDate(r[4]):"",errs=[];
     if(!r[0])errs.push("이름");if(r[4]&&!join)errs.push("위촉날짜");
-    if(r[0]&&S.members.some(x=>x.name===r[0]&&(x.incaNo||"")===(r[3]||"")))errs.push("이미 등록된 사람");
-    out.push({line:i+1,errs:errs,raw:{name:r[0]||"",role:r[1]||"FA",job:r[2]||"",incaNo:r[3]||"",joinDate:join,bn:r[5]||""}});
+    const codes=cmap.filter(c=>r[c.col]).map(c=>({co:c.co,code:r[c.col]}));
+    const ex=r[0]&&S.members.find(x=>x.name===r[0]&&(x.incaNo||"")===(r[3]||""));
+    if(ex){if(!codes.length)errs.push("이미 등록된 사람");else{const keep=(ex.codes||[]).filter(c=>c&&c.code&&!codes.some(n=>n.co===insNorm(c.co)));const d=Object.assign({},ex,{_id:ex.id,codes:keep.concat(codes)});delete d.id;out.push({line:i+1,errs:[],upd:true,data:d});return}}
+    out.push({line:i+1,errs:errs,codes:codes,raw:{name:r[0]||"",role:r[1]||"FA",job:r[2]||"",incaNo:r[3]||"",joinDate:join,bn:r[5]||""}});
   });
   // 상위자 연결: 지점장은 대표(사업단장) 밑, 나머지는 지점명이 같은 지점장 밑
-  const ok=out.filter(r=>!r.errs.length);ok.forEach(r=>{r.id=newId()});
+  const ok=out.filter(r=>!r.errs.length&&!r.upd);ok.forEach(r=>{r.id=newId()});
   const topOld=S.members.find(x=>TOP.test(x.role||"")),topNew=ok.find(r=>TOP.test(r.raw.role));
   const topId=topOld?topOld.id:(topNew?topNew.id:"");
   const heads={};S.members.filter(isHead).forEach(x=>{heads[branchName(x.id)]=x.id});
@@ -356,7 +359,7 @@ function parseMembers(text){
     const w=r.raw,head=/지점장/.test(w.role),top=TOP.test(w.role);
     let parentId="";
     if(top)parentId="";else if(head)parentId=topId;else if(w.bn){parentId=heads[w.bn]||"";if(!parentId)r.errs.push("지점명(그 지점의 지점장이 없음)")}
-    r.data={_id:r.id,name:w.name,role:w.role,job:w.job,incaNo:w.incaNo,joinDate:w.joinDate,leftDate:"",parentId:parentId,branch:head?w.bn:"",codes:[],countIn:!top,order:++n};
+    r.data={_id:r.id,name:w.name,role:w.role,job:w.job,incaNo:w.incaNo,joinDate:w.joinDate,leftDate:"",parentId:parentId,branch:head?w.bn:"",codes:r.codes||[],countIn:!top,order:++n};
   });
   return out;
 }
@@ -377,7 +380,8 @@ function pastePreview(){
   S.paste=M?parseMembers($("#p-text").value):parsePaste($("#p-text").value);
   const ok=S.paste.filter(r=>!r.errs.length),bad=S.paste.filter(r=>r.errs.length);
   let h="";
-  if(S.paste.length)h+="<b>저장할 수 있는 줄 "+ok.length+(M?"명</b>":"건</b> | 합계 "+won(sum(ok.map(r=>r.data))));
+  const upd=ok.filter(r=>r.upd).length,cn=M?ok.reduce((a,r)=>a+((r.upd?0:(r.data.codes||[]).length)),0):0;
+  if(S.paste.length)h+="<b>저장할 수 있는 줄 "+ok.length+(M?"명</b>"+(upd?" | 이미 등록된 "+upd+"명은 코드만 고칩니다":"")+(cn?" | 새 인원 코드 "+cn+"개 포함":""):"건</b> | 합계 "+won(sum(ok.map(r=>r.data))));
   if(bad.length)h+='<div style="color:var(--no);margin-top:6px">확인이 필요한 줄 '+bad.length+"건 (저장에서 빠집니다)<br>"+bad.slice(0,8).map(r=>r.line+"번째 줄: "+esc(r.errs.join(", "))+" 확인").join("<br>")+(bad.length>8?"<br>외 "+(bad.length-8)+"건":"")+"</div>";
   $("#p-prev").innerHTML=h;$("#p-save").textContent=ok.length?ok.length+(M?"명 저장":"건 저장"):"저장";
 }
@@ -386,7 +390,7 @@ $("#form-p").addEventListener("submit",async e=>{
   e.preventDefault();if(busy||!S.db)return;
   const ok=S.paste.filter(r=>!r.errs.length);if(!ok.length){$("#p-msg").textContent="저장할 수 있는 줄이 없습니다";return}
   busy=true;let done=0;
-  try{$("#p-save").textContent="저장 중";if(S.pasteKind==="members"){await S.db.bulk("members",ok.map(r=>r.data));done=ok.length;S.branch=null;$("#dlg-p").close();toast(done+"명을 저장했습니다")}
+  try{$("#p-save").textContent="저장 중";if(S.pasteKind==="members"){const nw=ok.filter(r=>!r.upd);if(nw.length)await S.db.bulk("members",nw.map(r=>r.data));for(const r of ok.filter(r=>r.upd)){const d=Object.assign({},r.data),uid=d._id;delete d._id;await col("members").doc(uid).set(d)}done=ok.length;S.branch=null;$("#dlg-p").close();toast(done+"명을 저장했습니다")}
     else{await S.db.bulk("contracts",ok.map(r=>Object.assign({savedAt:new Date().toISOString()},r.data)));done=ok.length;
     S.month=ok[0].data.date.slice(0,7);$("#dlg-p").close();toast(done+"건을 저장했습니다")}}
   catch(err){$("#p-msg").textContent=failText(err)+" ("+done+"건까지 저장됨)"}
@@ -455,7 +459,7 @@ document.addEventListener("click",async e=>{
   else if(a==="goal"){const g=S.goals.find(x=>x.id===S.month);$("#g-title").textContent=Number(S.month.slice(5,7))+"월 목표 설정";$("#g-amount").value=g&&g.amount?Number(g.amount).toLocaleString("ko-KR"):"";$("#g-msg").textContent="";$("#dlg-g").showModal();return}
   else if(a==="paste"){const M=b.dataset.k==="members";if(!M&&!S.members.length){toast("조직도에 구성원을 먼저 등록해 주세요");return}S.pasteKind=M?"members":"contracts";
     $("#p-title").textContent=M?"구성원 엑셀 붙여넣기":"계약 엑셀 붙여넣기";
-    $("#p-help").innerHTML=M?"엑셀에서 여러 줄을 복사해 아래에 붙여넣으세요<br>열 순서: 이름, 직책, 직업, 인카 사번, 위촉날짜, 지점명<br>지점장 줄에는 직책에 지점장, 지점명에 그 지점 이름을 적습니다<br>구성원 줄은 지점명만 같게 적으면 그 지점장 밑으로 들어갑니다":"엑셀에서 여러 줄을 복사해 아래에 붙여넣으세요<br>열 순서: 계약날짜, 설계사명, 계약자명, 피보험자, 증번, 금액, 보험사, 상품명, 승인여부(Y/N)<br>설계사명은 조직도에 등록된 이름과 같아야 합니다 (동명이인은 사번으로)";
+    $("#p-help").innerHTML=M?"엑셀에서 여러 줄을 복사해 아래에 붙여넣으세요<br>열 순서: 이름, 직책, 직업, 인카 사번, 위촉날짜, 지점명, 그 뒤로 보험사별 코드 (양식 순서)<br>지점장 줄에는 직책에 지점장, 지점명에 그 지점 이름을 적습니다<br>구성원 줄은 지점명만 같게 적으면 그 지점장 밑으로 들어갑니다<br>이미 등록된 사람을 이름, 사번 그대로 다시 붙여넣으면 코드만 고칩니다":"엑셀에서 여러 줄을 복사해 아래에 붙여넣으세요<br>열 순서: 계약날짜, 설계사명, 계약자명, 피보험자, 증번, 금액, 보험사, 상품명, 승인여부(Y/N)<br>설계사명은 조직도에 등록된 이름과 같아야 합니다 (동명이인은 사번으로)";
     const tp=$("#p-tpl");tp.href=(DEMO?"../":"./")+(M?"template-members.xlsx":"template-contracts.xlsx");tp.setAttribute("download",M?"인원추가_양식.xlsx":"계약입력_양식.xlsx");
     $("#p-text").value="";$("#p-msg").textContent="";pastePreview();$("#dlg-p").showModal();return}
   else if(a==="csv"){exportCsv(b.dataset.k);return}
