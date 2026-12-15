@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>TRINITY ONE 업적 관리 예시</title>
 <link rel="icon" type="image/png" href="/assets/trinity-one-logo.png">
-<link rel="stylesheet" href="../app.css?v=10">
+<link rel="stylesheet" href="../app.css?v=11">
 </head>
 <body>
 <div class="wrap">
@@ -16,6 +16,7 @@
       <button role="tab" data-act="view" data-v="monthly">월별 업적</button>
       <button role="tab" data-act="view" data-v="org">조직도</button>
       <button role="tab" data-act="view" data-v="lapse">실효 관리</button>
+      <button role="tab" data-act="view" data-v="forecast">예상 계약</button>
     </div>
     <div class="hbtns" id="hbtns" hidden><button class="btn sm" type="button" data-act="reload">새로 불러오기</button><button class="btn sm" type="button" data-act="logout">로그아웃</button></div>
   </header>
@@ -73,6 +74,29 @@
   </form>
 </dialog>
 
+<dialog id="dlg-f">
+  <form id="form-f">
+    <h3 id="f-title">예상 계약 추가</h3>
+    <div class="grid">
+      <div class="f"><label for="f-date">계약예정일</label><input id="f-date" type="date" required></div>
+      <div class="f"><label for="f-member">담당 FA</label><select id="f-member" required></select></div>
+      <div class="f"><label for="f-instype">보험사 구분</label><select id="f-instype"><option value="">선택</option><option>생명보험</option><option>손해보험</option></select></div>
+      <div class="f"><label for="f-insurer">보험사</label><select id="f-insurer"></select></div>
+      <div class="f"><label for="f-amount">월납 (원)</label><input id="f-amount" type="text" inputmode="numeric" autocomplete="off" required></div>
+      <div class="f"><label for="f-product">상품명</label><input id="f-product" type="text" autocomplete="off"></div>
+      <div class="f"><label for="f-ctp">계피 (계약자, 피보험자)</label><input id="f-ctp" type="text" autocomplete="off" placeholder="예: OOO / OOO"></div>
+      <div class="f"><label for="f-done">계약체결여부</label><select id="f-done"><option>N</option><option>Y</option></select></div>
+      <div class="f full"><label for="f-memo">특이사항 (메모)</label><textarea id="f-memo" rows="3" placeholder="예: 계약이 안 된 이유"></textarea></div>
+    </div>
+    <p class="msg" id="f-msg"></p>
+    <div class="dfoot">
+      <button type="button" class="btn" data-act="close" data-d="dlg-f">닫기</button>
+      <button type="submit" class="btn" value="more">저장하고 계속 추가</button>
+      <button type="submit" class="btn pri" value="save">저장</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="dlg-g">
   <form id="form-g">
     <h3 id="g-title">월 목표 설정</h3>
@@ -95,7 +119,7 @@
 </dialog>
 <div class="toast" id="toast" hidden></div>
 <script>window.PERF_DEMO=true;</script>
-<script src="./sample.js?v=10"></script>
-<script src="../app.js?v=10"></script>
+<script src="./sample.js?v=11"></script>
+<script src="../app.js?v=11"></script>
 </body>
 </html>

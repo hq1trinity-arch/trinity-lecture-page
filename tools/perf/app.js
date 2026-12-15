@@ -17,13 +17,13 @@ function insNorm(v){const k=String(v||"").replace(/\s+/g,"").replace(/\(주\)|�
 function insType(v){return INS_LIST["생명보험"].includes(v)?"생명보험":INS_LIST["손해보험"].includes(v)?"손해보험":""}
 function fillInsurer(type,val){const el=$("#c-insurer"),list=INS_LIST[type]||[];let h='<option value="">'+(type?type+"사 선택":"먼저 구분을 고르세요")+"</option>"+list.map(x=>'<option>'+esc(x)+"</option>").join("");if(val&&!list.includes(val))h+='<option value="'+esc(val)+'">'+esc(val)+" (기존 입력값)</option>";el.innerHTML=h;el.disabled=!type&&!val;el.value=val||""}
 function setInsurer(v){const n=insNorm(v),val=n||v||"",t=insType(val);$("#c-instype").value=t;fillInsurer(t,val)}
-const COLS=["members","contracts","lapses","goals"];
+const COLS=["members","contracts","lapses","goals","forecasts"];
 const DEMO=!!window.PERF_DEMO,API_URL=window.PERF_API_URL||""; // 예시 화면은 저장하지 않는다, 실제 화면은 구글 시트(Apps Script)에 저장한다
 
-const S={brOpen:{},codeType:null,codeCo:null,members:[],contracts:[],lapses:[],goals:[],got:{},db:null,dl:null,conn:"loading",canWrite:true,
+const S={forecasts:[],fView:"list",fDay:null,fcReady:true,viewWrite:[],brOpen:{},codeType:null,codeCo:null,members:[],contracts:[],lapses:[],goals:[],got:{},db:null,dl:null,conn:"loading",canWrite:true,
   view:"monthly",month:today().slice(0,7),filter:"전체",sel:null,selYear:"전체",lapseYear:"전체",showLeft:false,confirm:null,
   mode:"c",editId:null,editM:null,treeX:null,paste:[],branch:null,pasteKind:"contracts"};
-const VIEWS=["monthly","org","lapse"];
+const VIEWS=["monthly","org","lapse","forecast"];
 try{const v=localStorage.getItem("perf.view");if(VIEWS.indexOf(v)>=0)S.view=v}catch(e){}
 if(VIEWS.indexOf(location.hash.slice(1))>=0)S.view=location.hash.slice(1);
 
@@ -44,6 +44,7 @@ function yearBars(list,year){const v=Array(12).fill(0);approved(list).forEach(c=
 const lapsedSet=()=>new Set(S.lapses.filter(l=>l.policyNo&&l.state!=="부활").map(l=>l.policyNo));
 const per=(a,b)=>b?won(a/b):"0원";
 const w=()=>S.canWrite&&!!S.db&&S.conn==="ok";
+const wf=()=>!!S.db&&S.conn==="ok"&&S.fcReady&&(S.canWrite||S.viewWrite.indexOf("forecasts")>=0); // 예상 계약은 지점장(열람용)도 고칠 수 있다
 
 /* ---------- 화면 조각 ---------- */
 function bars(vals,selIdx,act){
@@ -99,7 +100,7 @@ function viewMonthly(){
   const activeIds=new Set(ap.map(c=>c.memberId).filter(id=>ids.has(id))),hc=people.length,ac=activeIds.size;
   const shown=S.filter==="전체"?all:all.filter(c=>(S.filter==="Y")===isY(c));
   const goal=(S.goals.find(g=>g.id===S.month)||{}).amount||0;
-  let h='<div class="bar-row"><div class="monthnav"><button class="btn icon" type="button" data-act="mprev" aria-label="이전 달">‹</button><button class="mpick" type="button" data-act="mpick" aria-haspopup="true" aria-expanded="'+!!S.mpick+'" title="달 고르기">'+y+"년 "+mo+'월 <span aria-hidden="true">▾</span></button>'+(S.mpick?'<div class="mpop" role="dialog" aria-label="달 고르기"><div class="mpop-y"><button class="btn icon" type="button" data-act="mpy" data-d="-1" aria-label="이전 해">‹</button><b>'+S.mpick+'년</b><button class="btn icon" type="button" data-act="mpy" data-d="1" aria-label="다음 해">›</button></div><div class="mpop-g">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const k=S.mpick+"-"+String(n).padStart(2,"0"),has=S.contracts.some(c=>String(c.date).slice(0,7)===k);return'<button type="button" data-act="mset" data-m="'+k+'" aria-pressed="'+(k===S.month)+'"'+(k===today().slice(0,7)?' class="now"':"")+">"+n+"월"+(has?'<i></i>':"")+"</button>"}).join("")+'</div><p>점이 있는 달은 입력된 계약이 있습니다</p></div>':"")+'<button class="btn icon" type="button" data-act="mnext" aria-label="다음 달">›</button><button class="btn sm" type="button" data-act="mnow">이번 달</button></div><div class="chips">'+(true?'<button class="btn" type="button" data-act="csv" data-k="month">엑셀 내려받기</button>':"")+"</div></div>"+entryBar("여기서 입력합니다","계약을 넣으면 합계와 조직도에 바로 반영됩니다",'<button class="btn pri lg" type="button" data-act="add-c">+ 계약 한 건 입력</button><button class="btn lg" type="button" data-act="paste">엑셀에서 여러 건 붙여넣기</button>');
+  let h='<div class="bar-row">'+monthNav()+'<div class="chips">'+(true?'<button class="btn" type="button" data-act="csv" data-k="month">엑셀 내려받기</button>':"")+"</div></div>"+entryBar("여기서 입력합니다","계약을 넣으면 합계와 조직도에 바로 반영됩니다",'<button class="btn pri lg" type="button" data-act="add-c">+ 계약 한 건 입력</button><button class="btn lg" type="button" data-act="paste">엑셀에서 여러 건 붙여넣기</button>');
   h+='<section class="tiles" style="margin-top:14px">'
     +'<div class="tile hero"><span class="lb">총 금액 (승인 Y)</span><span class="num">'+num(total)+'<small>원</small></span>'
       +(goal?'<span class="prog"><i style="width:'+Math.min(100,Math.round(total/goal*100))+'%"></i></span><span class="sub">목표 '+won(goal)+" | 달성률 "+Math.round(total/goal*100)+"%</span>":'<span class="sub">승인 '+ap.length+"건</span>")
@@ -204,6 +205,54 @@ function applySearch(){
 }
 document.addEventListener("input",e=>{if(e.target.id==="org-q")applySearch()});
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.csel)return;S.codeType=t.value?t.dataset.csel:null;S.codeCo=t.value||null;render()});
+function monthNav(){const y=Number(S.month.slice(0,4)),mo=Number(S.month.slice(5,7));return '<div class="monthnav"><button class="btn icon" type="button" data-act="mprev" aria-label="이전 달">‹</button><button class="mpick" type="button" data-act="mpick" aria-haspopup="true" aria-expanded="'+!!S.mpick+'" title="달 고르기">'+y+"년 "+mo+'월 <span aria-hidden="true">▾</span></button>'+(S.mpick?'<div class="mpop" role="dialog" aria-label="달 고르기"><div class="mpop-y"><button class="btn icon" type="button" data-act="mpy" data-d="-1" aria-label="이전 해">‹</button><b>'+S.mpick+'년</b><button class="btn icon" type="button" data-act="mpy" data-d="1" aria-label="다음 해">›</button></div><div class="mpop-g">'+[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>{const k=S.mpick+"-"+String(n).padStart(2,"0"),has=S.contracts.some(c=>String(c.date).slice(0,7)===k);return'<button type="button" data-act="mset" data-m="'+k+'" aria-pressed="'+(k===S.month)+'"'+(k===today().slice(0,7)?' class="now"':"")+">"+n+"월"+(has?'<i></i>':"")+"</button>"}).join("")+'</div><p>점이 있는 달은 입력된 계약이 있습니다</p></div>':"")+'<button class="btn icon" type="button" data-act="mnext" aria-label="다음 달">›</button><button class="btn sm" type="button" data-act="mnow">이번 달</button></div>'}
+function fcMonth(){return S.forecasts.filter(c=>c.date&&c.date.slice(0,7)===S.month).sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.savedAt||"").localeCompare(String(b.savedAt||"")))}
+const fcY=c=>c.done==="Y";
+function fcTable(list,empty){
+  const ed=wf();
+  let h='<div class="tw"><table><thead><tr><th>계약예정일</th><th>담당 FA</th><th>계피</th><th>보험사</th><th>상품명</th><th class="n">월납</th><th>체결여부</th><th>특이사항</th>'+(ed?"<th></th>":"")+"</tr></thead><tbody>";
+  if(!list.length)h+='<tr><td class="empty" colspan="'+(ed?9:8)+'">'+empty+"</td></tr>";
+  list.forEach(c=>{
+    const pill='<span class="pill '+(fcY(c)?"ok":"wait")+'">'+(fcY(c)?"Y":"N")+"</span>";
+    h+="<tr><td>"+esc(c.date)+"</td><td>"+memberLink(c.memberId)+"</td><td>"+esc(c.ctp)+"</td><td>"+esc(c.insurer)+"</td><td>"+esc(c.product)+'</td><td class="n">'+won(c.amount)+"</td><td>"+(ed?'<button class="pillbtn" type="button" data-act="fc-toggle" data-id="'+esc(c.id)+'" title="누르면 Y, N 이 바뀝니다">'+pill+"</button>":pill)+'</td><td class="memo">'+esc(c.memo)+"</td>"+(ed?'<td><div class="acts"><button class="btn sm" type="button" data-act="edit-f" data-id="'+esc(c.id)+'">수정</button>'+delBtn("forecasts",c.id)+"</div></td>":"")+"</tr>";
+  });
+  if(!list.length)h+="</tbody>";
+  if(list.length)h+='</tbody><tfoot><tr><td colspan="5">합계 '+list.length+"건 (체결 Y "+list.filter(fcY).length+'건)</td><td class="n">'+won(sum(list))+'</td><td colspan="'+(ed?3:2)+'">체결 Y '+won(sum(list.filter(fcY)))+"</td></tr></tfoot>";
+  return h+"</table></div>";
+}
+function fcCalendar(list){
+  const y=Number(S.month.slice(0,4)),mo=Number(S.month.slice(5,7)),first=new Date(y,mo-1,1).getDay(),days=new Date(y,mo,0).getDate(),td=today();
+  let h='<div class="cal"><div class="cal-h">'+["일","월","화","수","목","금","토"].map(d=>"<span>"+d+"</span>").join("")+'</div><div class="cal-g">';
+  for(let i=0;i<first;i++)h+='<span class="cal-x"></span>';
+  for(let d=1;d<=days;d++){
+    const k=S.month+"-"+pad(d),mine=list.filter(c=>c.date===k);
+    h+='<button type="button" class="cal-d'+(k===td?" now":"")+(mine.length?" has":"")+'" data-act="fc-day" data-d="'+k+'" aria-pressed="'+(S.fDay===k)+'"><b>'+d+"</b>"+(mine.length?'<span class="cal-n">'+mine.length+'건</span><span class="cal-a">'+num(Math.round(sum(mine)/10000))+"만</span>"+mine.slice(0,3).map(c=>'<span class="cal-c '+(fcY(c)?"y":"n")+'">'+esc(nameOf(c.memberId))+" "+num(Math.round((Number(c.amount)||0)/10000))+"만</span>").join("")+(mine.length>3?'<span class="cal-m">외 '+(mine.length-3)+"건</span>":""):"")+"</button>";
+  }
+  return h+'</div><p class="cal-leg"><span class="cal-c y">체결 Y</span><span class="cal-c n">미체결 N</span>날짜를 누르면 그날 예정만 아래에 나옵니다</p></div>';
+}
+function viewForecast(){
+  const mo=Number(S.month.slice(5,7)),list=fcMonth(),yes=list.filter(fcY);
+  if(S.fDay&&S.fDay.slice(0,7)!==S.month)S.fDay=null;
+  let h='<div class="bar-row">'+monthNav()+'<div class="chips"><div class="seg">'+[["list","목록"],["cal","달력"]].map(v=>'<button type="button" data-act="fc-view" data-v="'+v[0]+'" aria-pressed="'+(S.fView===v[0])+'">'+v[1]+"</button>").join("")+'</div><button class="btn" type="button" data-act="csv" data-k="fc">엑셀 내려받기</button></div></div>';
+  if(!S.fcReady)h+='<div class="note warn" style="margin-top:12px"><span>예상 계약을 저장하려면 구글 시트의 연결 코드를 새 버전으로 바꿔야 합니다</span><a class="link" href="./setup.html#update">바꾸는 방법 보기</a></div>';
+  h+=wf()?'<div class="entry"><div><b>여기서 입력합니다</b><span>지점장도 직접 넣고 고칠 수 있습니다</span></div><div class="chips"><button class="btn pri lg" type="button" data-act="add-f">+ 예상 계약 입력</button></div></div>':"";
+  h+='<section class="tiles" style="margin-top:14px"><div class="tile hero"><span class="lb">'+mo+'월 예상 월납 합계</span><span class="num">'+num(sum(list))+'<small>원</small></span><span class="sub">예상 '+list.length+'건</span></div><div class="tile"><span class="lb">체결 (Y)</span><span class="num">'+num(sum(yes))+'<small>원</small></span><span class="sub">'+yes.length+'건</span></div><div class="tile"><span class="lb">미체결 (N)</span><span class="num">'+num(sum(list)-sum(yes))+'<small>원</small></span><span class="sub">'+(list.length-yes.length)+'건</span></div><div class="tile"><span class="lb">체결률 (건수 기준)</span><span class="num">'+(list.length?Math.round(yes.length/list.length*100):0)+'<small>%</small></span><span class="sub">체결 '+yes.length+"건 / 예상 "+list.length+'건</span></div></section>';
+  if(S.fView==="cal")h+='<section class="card" style="margin-top:14px"><div class="hd"><h2>'+mo+"월 예상 계약 달력</h2></div>"+fcCalendar(list)+"</section>";
+  const shown=S.fView==="cal"&&S.fDay?list.filter(c=>c.date===S.fDay):list;
+  h+='<section class="card" style="margin-top:14px"><div class="hd"><h2>'+(S.fView==="cal"&&S.fDay?Number(S.fDay.slice(8))+"일 예상 계약":mo+"월 예상 계약")+"</h2>"+(S.fView==="cal"&&S.fDay?'<button class="chip" type="button" data-act="fc-day" data-d="">'+mo+"월 전체 보기</button>":wf()?"<p>체결여부의 Y, N 을 누르면 바로 바뀝니다</p>":"")+"</div>"+fcTable(shown,"이 "+(S.fView==="cal"&&S.fDay?"날":"달")+"에 등록된 예상 계약이 없습니다")+"</section>";
+  return h;
+}
+function fFill(type,val){const el=$("#f-insurer"),list=INS_LIST[type]||[];let h='<option value="">'+(type?type+"사 선택":"먼저 구분을 고르세요")+"</option>"+list.map(x=>"<option>"+esc(x)+"</option>").join("");if(val&&!list.includes(val))h+='<option value="'+esc(val)+'">'+esc(val)+"</option>";el.innerHTML=h;el.disabled=!type&&!val;el.value=val||""}
+function openForecast(rec){
+  if(!S.members.length){toast("조직도에서 구성원을 먼저 등록해 주세요");return}
+  S.editF=rec?rec.id:null;$("#f-title").textContent=rec?"예상 계약 수정":"예상 계약 추가";
+  const first=sortedMembers().filter(m=>!hasLeft(m))[0]||sortedMembers()[0];
+  fillMemberSelect($("#f-member"),rec?rec.memberId:first.id,false,null,true);
+  const d=today();$("#f-date").value=rec?rec.date:(S.fDay||(d.slice(0,7)===S.month?d:S.month+"-01"));
+  const iv=rec?insNorm(rec.insurer)||rec.insurer||"":"",it=insType(iv)||(rec?"":"생명보험");$("#f-instype").value=it;fFill(it,iv);
+  $("#f-amount").value=rec&&rec.amount?Number(rec.amount).toLocaleString("ko-KR"):"";$("#f-product").value=rec?rec.product||"":"";$("#f-ctp").value=rec?rec.ctp||"":"";$("#f-done").value=rec&&fcY(rec)?"Y":"N";$("#f-memo").value=rec?rec.memo||"":"";
+  $("#f-msg").textContent="";$("#dlg-f").showModal();
+}
 function viewLapse(){
   const all=S.lapses.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const years=Array.from(new Set(all.map(c=>String(c.date).slice(0,4)))).sort().reverse();
@@ -224,13 +273,13 @@ function render(){
   let n="";
   if(S.conn==="none")n+='<div class="note err"><span>자료를 불러오지 못했습니다 | 인터넷 연결을 확인하고 다시 시도해 주세요</span><button class="btn sm" type="button" data-act="reload">다시 시도</button></div>';
   else if(S.conn==="loading")n+='<div class="note">자료를 불러오는 중입니다</div>';
-  if(S.conn==="ok"&&S.db&&!S.canWrite)n+='<div class="note">보기 전용으로 들어왔습니다 | 입력은 담당 실무자가 합니다</div>';
+  if(S.conn==="ok"&&S.db&&!S.canWrite)n+='<div class="note">보기 전용으로 들어왔습니다 | 입력은 담당 실무자가 합니다'+(S.viewWrite.indexOf("forecasts")>=0?" (예상 계약 탭은 직접 고칠 수 있습니다)":"")+"</div>";
   if(DEMO)n+='<div class="note warn"><span>예시 화면입니다 | 이름은 OOO, 증번과 코드는 모두 가상이고 여기서 고친 내용은 저장되지 않습니다</span></div>';
   $("#hbtns").hidden=DEMO||S.conn!=="ok";
   $("#notes").innerHTML=n?'<div style="display:flex;flex-direction:column;gap:8px">'+n+"</div>":"";
   const q0=$("#org-q"),qv=q0?q0.value:"";
   if(S.conn==="login"||S.conn==="nourl"||S.conn==="loading"||S.conn==="none"){$("#app").innerHTML=S.conn==="login"||S.conn==="nourl"?viewGate():"";const pi=$("#pw");if(pi)pi.focus();return}
-  $("#app").innerHTML=S.view==="org"?viewOrg():S.view==="lapse"?viewLapse():viewMonthly();
+  $("#app").innerHTML=S.view==="org"?viewOrg():S.view==="lapse"?viewLapse():S.view==="forecast"?viewForecast():viewMonthly();
   const q1=$("#org-q");if(q1&&qv){q1.value=qv;applySearch()}
 }
 
@@ -240,7 +289,7 @@ function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTim
 function failText(e){const c=e&&e.code;if(c==="view_only"){S.canWrite=false;render();return"열람용 비밀번호로는 입력할 수 없습니다"}if(c==="auth"||c==="locked"){return"비밀번호가 바뀌었습니다, 로그아웃 후 다시 들어와 주세요"}return"저장하지 못했습니다, 잠시 후 다시 시도해 주세요"}
 const col=n=>S.db.collection(n);
 const moneyInput=e=>{const v=e.target.value.replace(/[^\d]/g,"");e.target.value=v?Number(v).toLocaleString("ko-KR"):""};
-$("#c-amount").addEventListener("input",moneyInput);$("#g-amount").addEventListener("input",moneyInput);
+$("#c-amount").addEventListener("input",moneyInput);$("#f-amount").addEventListener("input",moneyInput);$("#g-amount").addEventListener("input",moneyInput);
 
 function fillMemberSelect(sel,cur,withNone,exclude,hideLeft){
   sel.innerHTML=(withNone?'<option value="">없음 (최상위)</option>':"")+sortedMembers().filter(m=>m.id!==exclude&&(!hideLeft||!hasLeft(m)||m.id===cur)).map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+(m.role?" ("+esc(m.role)+")":"")+"</option>").join("");
@@ -265,6 +314,21 @@ function openEntry(mode,rec,pre){
   $("#dlg-c").showModal();
 }
 $("#c-instype").addEventListener("change",e=>fillInsurer(e.target.value,""));
+$("#f-instype").addEventListener("change",e=>fFill(e.target.value,""));
+$("#form-f").addEventListener("submit",async e=>{
+  e.preventDefault();if(busy||!S.db)return;
+  const more=e.submitter&&e.submitter.value==="more";
+  const data={date:$("#f-date").value,memberId:$("#f-member").value,ctp:$("#f-ctp").value.trim(),amount:digits($("#f-amount").value),insurer:$("#f-insurer").value,product:$("#f-product").value.trim(),done:$("#f-done").value,memo:$("#f-memo").value.trim(),savedAt:new Date().toISOString()};
+  if(!data.date||!data.memberId||!data.amount){$("#f-msg").textContent="계약예정일, 담당 FA, 월납은 꼭 입력해 주세요";return}
+  busy=true;
+  try{
+    const c=col("forecasts"),ref=S.editF?c.doc(S.editF):c.doc();await ref.set(data);S.month=data.date.slice(0,7);
+    if(more){S.editF=null;["#f-ctp","#f-amount","#f-product","#f-memo"].forEach(x=>{$(x).value=""});$("#f-done").value="N";$("#f-msg").textContent="";$("#f-ctp").focus();toast("저장했습니다, 다음 건을 입력하세요")}
+    else{$("#dlg-f").close();toast("저장했습니다")}
+    render();
+  }catch(err){$("#f-msg").textContent=failText(err)}
+  busy=false;
+});
 $("#form-c").addEventListener("submit",async e=>{
   e.preventDefault();if(busy||!S.db)return;
   const more=e.submitter&&e.submitter.value==="more",L=S.mode==="l";
@@ -401,7 +465,11 @@ $("#form-p").addEventListener("submit",async e=>{
 async function exportCsv(kind){
   let rows,head,name;
   const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
-  if(kind==="lapse"){
+  if(kind==="fc"){
+    head=["계약예정일","담당 FA","계피","보험사","상품명","월납","체결여부","특이사항"];
+    rows=fcMonth().map(c=>[c.date,nameOf(c.memberId),c.ctp,c.insurer,c.product,c.amount,fcY(c)?"Y":"N",c.memo]);
+    name="예상계약_"+S.month+".csv";
+  }else if(kind==="lapse"){
     head=["실효일","설계사명","계약자명","피보험자","증번","금액","보험사","상품명","상태","메모"];
     rows=S.lapses.filter(c=>S.lapseYear==="전체"||String(c.date).slice(0,4)===S.lapseYear).sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(c=>[c.date,nameOf(c.memberId),c.contractor,c.insured,c.policyNo,c.amount,c.insurer,c.product,c.state||"실효",c.memo]);
     name="실효내역_"+(S.lapseYear==="전체"?"전체":S.lapseYear)+".csv";
@@ -445,6 +513,11 @@ document.addEventListener("click",async e=>{
   else if(a==="add-l"){openEntry("l",null);return}
   else if(a==="edit-l"){const c=S.lapses.find(x=>x.id===id);if(c)openEntry("l",c);return}
   else if(a==="to-lapse"){const c=S.contracts.find(x=>x.id===id);if(c)openEntry("l",null,c);return}
+  else if(a==="add-f"){openForecast(null);return}
+  else if(a==="edit-f"){const c=S.forecasts.find(x=>x.id===id);if(c)openForecast(c);return}
+  else if(a==="fc-view"){S.fView=b.dataset.v;S.fDay=null}
+  else if(a==="fc-day"){S.fDay=b.dataset.d&&S.fDay!==b.dataset.d?b.dataset.d:null}
+  else if(a==="fc-toggle"){const c=S.forecasts.find(x=>x.id===id);if(c&&!busy){busy=true;const d=Object.assign({},c,{done:fcY(c)?"N":"Y"});delete d.id;try{await col("forecasts").doc(id).set(d)}catch(err){toast(failText(err))}busy=false}}
   else if(a==="del")S.confirm=b.dataset.k+":"+id;
   else if(a==="del-yes"){S.confirm=null;try{await col(b.dataset.k).doc(id).delete();toast("삭제했습니다")}catch(err){toast(failText(err))}}
   else if(a==="add-m"){openMember(null);return}
@@ -452,7 +525,7 @@ document.addEventListener("click",async e=>{
   else if(a==="del-m"){
     const mid=S.editM;if(!mid)return;
     if(S.members.some(m=>m.parentId===mid)){$("#m-msg").textContent="하위 구성원이 있어 삭제할 수 없습니다, 먼저 상위자를 바꿔 주세요";return}
-    if(S.contracts.some(c=>c.memberId===mid)||S.lapses.some(c=>c.memberId===mid)){$("#m-msg").textContent="등록된 계약이 있어 삭제할 수 없습니다, 해촉날짜를 입력해 주세요";return}
+    if(S.contracts.some(c=>c.memberId===mid)||S.lapses.some(c=>c.memberId===mid)||S.forecasts.some(c=>c.memberId===mid)){$("#m-msg").textContent="등록된 계약이 있어 삭제할 수 없습니다, 해촉날짜를 입력해 주세요";return}
     if(S.confirm!=="m:"+mid){S.confirm="m:"+mid;b.textContent="정말 삭제";return}
     S.confirm=null;try{await col("members").doc(mid).delete();S.sel=null;$("#dlg-m").close();toast("삭제했습니다")}catch(err){$("#m-msg").textContent=failText(err)}
   }
@@ -495,6 +568,7 @@ async function load(){
   try{
     const out=await api({action:"load"});
     COLS.forEach(k=>{S[k]=Array.isArray(out.data[k])?out.data[k]:[]});
+    S.fcReady=Array.isArray(out.data.forecasts);S.viewWrite=Array.isArray(out.viewWrite)?out.viewWrite:[];
     S.canWrite=out.role==="edit";S.db=makeDb(true);S.conn="ok";lastLoad=Date.now();
     try{sessionStorage.setItem("perf.pw",PW)}catch(e){}
   }catch(err){
