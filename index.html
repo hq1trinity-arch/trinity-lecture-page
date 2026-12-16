@@ -666,6 +666,88 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   /* P22 프로그램 매트릭스(41절 12): 열 머리 → 칩 → 흐름 화살표 순서로 등장.
      PC(900 이상) = 매트릭스 전체가 들어오면 머리 5개(0.1초 간격) 뒤 칩(열 순서, 열 안은 위에서 아래), 마지막에 화살표.
      모바일 = 날짜 블록마다 따로(블록이 화면에 들어오면 머리 → 칩). 움직임 줄이기 · 미지원이면 처음부터 보임(CSS 가 rise-on 일 때만 숨김) */
+  /* 2026-12-16 세미나 모자이크 순환: 세로 포스터 칸은 강의 포스터를 무작위로 바꾸고(한 바퀴 다 돌기 전엔 다시 안 나옴),
+     나머지 사진 칸은 두 칸씩 자리를 바꾼다(칸 모양과 비율이 너무 다른 사진끼리는 바꾸지 않음).
+     비슷한 디자인의 포스터는 하나만 쓴다. 화면에 보일 때만 돌고, 움직임 줄이기 설정이면 처음 화면 그대로 둔다 */
+  var SEM_POSTERS = [
+    { id: '0728', alt: '트리니티원 비즈니스 컨퍼런스 포스터(2026.07.28)' },
+    { id: '1013', alt: '세무조사 대응 전략 강의 포스터(2026.10.13)' },
+    { id: '1125', alt: '중소기업 핵심 절세설계와 전략 강의 포스터(2026.11.25)' },
+    { id: '1201', alt: 'TRINITY ONE BASE CAMP 신입 전문직 5일 과정 포스터' }
+  ];
+  function wireMosaicCycle() {
+    var box = document.querySelector('.sem-mosaic');
+    if (!box || !motionOn || !window.Promise) return;
+    var poster = box.querySelector('.m-poster');
+    var photos = Array.prototype.filter.call(box.querySelectorAll('figure'), function (f) { return f !== poster; });
+    function measure(r, im) { if (im.naturalWidth) r.ar = im.naturalWidth / im.naturalHeight; }
+    function record(fig) {
+      var im = fig.querySelector('img'), so = fig.querySelector('source');
+      var r = { webp: so ? so.getAttribute('srcset') : '', src: im.getAttribute('src'), srcset: im.getAttribute('srcset') || '',
+                alt: im.alt, pos: getComputedStyle(im).objectPosition, ar: 0 };
+      if (im.complete) measure(r, im); else im.addEventListener('load', function () { measure(r, im); });
+      return r;
+    }
+    [poster].concat(photos).forEach(function (f) { f._sizes = f.querySelector('img').getAttribute('sizes') || ''; f._rec = record(f); });
+    var pool = [poster._rec].concat(SEM_POSTERS.map(function (p) {
+      var b = 'assets/photos/poster-' + p.id;
+      return { webp: b + '-480.webp 480w, ' + b + '-800.webp 800w', src: b + '-800.jpg', srcset: b + '-480.jpg 480w, ' + b + '-800.jpg 800w',
+               alt: p.alt, pos: '50% 50%', ar: 0 };
+    }));
+    var bag = [], shown = 0, lastPair = '';
+    function nextPoster() {
+      if (!bag.length) {
+        bag = pool.map(function (_, i) { return i; }).filter(function (i) { return i !== shown; });
+        for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+      }
+      shown = bag.pop();
+      return pool[shown];
+    }
+    function show(fig, r) {
+      return new Promise(function (done) {
+        var p = document.createElement('picture'), im = document.createElement('img');
+        p.className = 'cyc';
+        if (r.webp) { var so = document.createElement('source'); so.type = 'image/webp'; so.setAttribute('srcset', r.webp); so.setAttribute('sizes', fig._sizes); p.appendChild(so); }
+        im.alt = r.alt; im.decoding = 'async'; im.style.objectPosition = r.pos;
+        if (r.srcset) { im.setAttribute('srcset', r.srcset); im.setAttribute('sizes', fig._sizes); }
+        im.src = r.src; p.appendChild(im); fig.appendChild(p);
+        var finished = false;
+        function reveal() {
+          if (finished) return; finished = true; measure(r, im);
+          requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add('on'); }); });
+          setTimeout(function () {
+            Array.prototype.forEach.call(fig.querySelectorAll('picture'), function (q) { if (q !== p) fig.removeChild(q); });
+            fig._rec = r; done();
+          }, 950);
+        }
+        im.addEventListener('load', reveal); if (im.complete && im.naturalWidth) reveal();
+        im.addEventListener('error', function () { if (!finished) { finished = true; fig.removeChild(p); done(); } });
+      });
+    }
+    function fits(r, fig) { var t = fig.clientWidth / fig.clientHeight, a = r.ar || 1.5; return Math.max(a / t, t / a) <= 1.6; }
+    function swapPhotos() {
+      var pairs = [];
+      for (var i = 0; i < photos.length; i++) for (var j = i + 1; j < photos.length; j++) {
+        var a = photos[i], b = photos[j];
+        if (i + '-' + j !== lastPair && fits(a._rec, b) && fits(b._rec, a)) pairs.push([a, b, i + '-' + j]);
+      }
+      if (!pairs.length) return Promise.resolve();
+      var pr = pairs[Math.floor(Math.random() * pairs.length)], ra = pr[0]._rec, rb = pr[1]._rec;
+      lastPair = pr[2];
+      return Promise.all([show(pr[0], rb), show(pr[1], ra)]);
+    }
+    var visible = false, timer = null, busy = false, turn = 0;
+    function schedule() { if (!timer && !busy) timer = setTimeout(tick, 3200); }
+    function tick() {
+      timer = null;
+      if (!visible || document.hidden || busy) return;
+      busy = true;
+      (turn++ % 2 === 0 ? show(poster, nextPoster()) : swapPhotos()).then(function () { busy = false; schedule(); });
+    }
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) schedule(); }, { threshold: 0.2 }).observe(box);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && visible) schedule(); });
+  }
+
   function wireMatrix() {
     var box = document.getElementById('bc-matrix');
     if (!box || !motionOn) return;
@@ -869,6 +951,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     wireSliders();
     wireZoom();
     wireMatrix();
+    wireMosaicCycle();
     wireSurvey();
     wireLegal();
     wireRise();
@@ -1286,6 +1369,10 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   .sem-mosaic .m-room{grid-area:o}
   .sem-mosaic .m-lec{grid-area:l}
   .sem-mosaic .m-lec img{object-position:50% 60%}
+  /* 2026-12-16 모자이크 순환: 새 사진을 위에 겹쳐 0.9초 동안 서서히 띄운 뒤 아래 사진을 치운다 */
+  .sem-mosaic picture{position:absolute;inset:0;display:block}
+  .sem-mosaic picture.cyc{opacity:0;transition:opacity .9s ease}
+  .sem-mosaic picture.cyc.on{opacity:1}
   .ghost{display:inline-flex;align-items:center;gap:8px;margin-top:22px;height:48px;padding:0 20px;border-radius:12px;
     border:1.5px solid var(--violet);color:var(--violet-dark);font-weight:800;font-size:var(--fs-body);text-decoration:none;letter-spacing:-0.3px;background:#FFFFFF}
   .ghost:hover{background:var(--lavender-bg)}
