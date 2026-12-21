@@ -2184,10 +2184,10 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     .rev{grid-column:span 2;padding:46px 28px 36px}
     .rev::before{left:20px;top:6px}
     .rev:nth-child(n+4){grid-column:span 3}
-    /* 2026-12-21 PC: 한 줄 카드끼리 직역 라벨, 흐린 인용, 보라 인용, 본문 줄을 맞춤(subgrid). 흐린 인용은 칸 아래에 붙여 보라 인용과 간격을 모든 카드에서 같게 */
+    /* 2026-12-21 PC: 한 줄 카드끼리 직역 라벨, 흐린 인용, 보라 인용, 본문 줄을 맞춤(subgrid). 흐린 인용은 직역 라벨 바로 아래 같은 높이에서 시작(2026-12-21 사용자 지시: 위에 맞추고 보라 인용도 같은 줄에서 시작) */
     .rev-grid{grid-auto-rows:auto}
     .rev{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
-    .rev .bf{align-self:end}
+    .rev .bf{align-self:start}
     .rev .af,.rev .tx{align-self:start}
     /* 2026-12-16 PC: 세미나 사진 띠 한 줄 높이 */
     .sem-strip{gap:10px}
