@@ -922,26 +922,40 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   }
 
   /* 2026-12-21 위기, 기회 카드 슬라이드: 화살표, 점, 6초마다 자동 넘김(화면 밖, 손댄 뒤, 움직임 줄이기면 멈춤) */
+  /* 2026-12-21: 위기 카드 슬라이드는 끝에서 처음으로 이어지며 계속 돈다. 카드 한 벌을 뒤에 복제해 두고,
+     복제 구간에 들어서면 같은 위치의 원본으로 순간 이동한다. 마우스를 올리거나 만지면 잠깐 멈췄다가 5초 뒤 다시 돈다 */
   function wireChanceSlider() {
     var tr = document.getElementById('chance-track'); if (!tr) return;
-    var cards = tr.querySelectorAll('.news-card'), dots = document.querySelector('.cs-dots');
+    var orig = Array.prototype.slice.call(tr.querySelectorAll('.news-card')), n = orig.length, dots = document.querySelector('.cs-dots');
     var prev = document.querySelector('.cs-arrow[data-dir="-1"]'), next = document.querySelector('.cs-arrow[data-dir="1"]');
-    Array.prototype.forEach.call(cards, function () { dots.appendChild(document.createElement('i')); });
-    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    if (n < 2) return;
+    orig.forEach(function (c) { var k = c.cloneNode(true); k.setAttribute('aria-hidden', 'true'); k.removeAttribute('id');
+      Array.prototype.forEach.call(k.querySelectorAll('a,button,[tabindex]'), function (e) { e.setAttribute('tabindex', '-1'); });
+      tr.appendChild(k); });
+    orig.forEach(function () { dots.appendChild(document.createElement('i')); });
+    function step() { return orig[1].offsetLeft - orig[0].offsetLeft; }
     function idx() { return Math.round(tr.scrollLeft / step()); }
-    function maxI() { return Math.max(0, Math.round((tr.scrollWidth - tr.clientWidth) / step())); }
-    function sync() { var i = idx(); Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
-      prev.disabled = tr.scrollLeft <= 2; next.disabled = tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 2; }
-    function go(i) { tr.scrollTo({ left: Math.max(0, Math.min(i, maxI())) * step() }); }
-    prev.addEventListener('click', function () { stop(); go(idx() - 1); });
-    next.addEventListener('click', function () { stop(); go(idx() + 1); });
-    tr.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
-    var timer = null, seen = false, touched = false;
-    function stop() { touched = true; clearInterval(timer); timer = null; }
-    ['pointerdown', 'wheel', 'touchstart', 'focusin'].forEach(function (ev) { tr.addEventListener(ev, stop, { passive: true }); });
-    function run() { if (timer || touched || !seen || !motionOn) return; timer = setInterval(function () { var i = idx(); go(i >= maxI() ? 0 : i + 1); }, 6000); }
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) run(); else { clearInterval(timer); timer = null; } }, { threshold: 0.5 }).observe(tr);
-    window.addEventListener('resize', sync); sync();
+    function jump(i) { tr.style.scrollBehavior = 'auto'; tr.scrollLeft = i * step(); tr.offsetWidth; tr.style.scrollBehavior = ''; }
+    function sync() { var i = idx() % n; Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); }); }
+    function go(i) { if (i < 0) { jump(n); i = n - 1; } tr.scrollTo({ left: i * step(), behavior: 'smooth' }); }
+    var endT = null;
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(sync); clearTimeout(endT);
+      endT = setTimeout(function () { var i = idx(); if (i >= n) jump(i - n); }, 140); }, { passive: true });
+    prev.addEventListener('click', function () { pause(); go(idx() - 1); });
+    next.addEventListener('click', function () { pause(); go(idx() + 1); });
+    var timer = null, seen = false, hold = false, resumeT = null;
+    function tick() { go(idx() + 1); }
+    function run() { if (timer || hold || !seen || !motionOn) return; timer = setInterval(tick, 4000); }
+    function halt() { clearInterval(timer); timer = null; }
+    function pause() { halt(); clearTimeout(resumeT); resumeT = setTimeout(function () { if (!hold) run(); }, 5000); }
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (ev) { tr.addEventListener(ev, pause, { passive: true }); });
+    var box = tr.parentNode;
+    box.addEventListener('mouseenter', function () { hold = true; halt(); });
+    box.addEventListener('mouseleave', function () { hold = false; pause(); });
+    box.addEventListener('focusin', function () { hold = true; halt(); });
+    box.addEventListener('focusout', function () { hold = false; pause(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) run(); else halt(); }, { threshold: 0.4 }).observe(tr);
+    window.addEventListener('resize', function () { jump(idx() % n); sync(); }); sync();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -2170,6 +2184,11 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     .rev{grid-column:span 2;padding:46px 28px 36px}
     .rev::before{left:20px;top:6px}
     .rev:nth-child(n+4){grid-column:span 3}
+    /* 2026-12-21 PC: 한 줄 카드끼리 직역 라벨, 흐린 인용, 보라 인용, 본문 줄을 맞춤(subgrid). 흐린 인용은 칸 아래에 붙여 보라 인용과 간격을 모든 카드에서 같게 */
+    .rev-grid{grid-auto-rows:auto}
+    .rev{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+    .rev .bf{align-self:end}
+    .rev .af,.rev .tx{align-self:start}
     /* 2026-12-16 PC: 세미나 사진 띠 한 줄 높이 */
     .sem-strip{gap:10px}
     .sem-track{gap:10px}
@@ -2591,9 +2610,9 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     <div class="wide">
       <h3 class="rev-h rise-me">트리니티원과 함께 한 후기</h3>
       <ul class="rev-grid">
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">1</span>세무사 FA</span><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 늘 불안했어요”</p><p class="af">“이제는 가결산 자료 들고 제가 먼저 찾아가요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx1" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx1">대표님이 “기장하면서 왜 이런 얘기는 <span class="nw">안 해주셨어요?”</span> 하시면 정말 아찔하잖아요, 그래서 요즘은 제가 먼저 이것저것 챙겨서 말씀드리는데 기장만 맡기시던 대표님들이 이제 다른 것도 물어보세요</p></li>
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">2</span>노무사 FA</span><p class="bf">“노무사는 문제가 터지고 나서야 찾으셨어요”</p><p class="af">“지금은 회계사, 세무사님과 미리 <span class="nw">원장님을 만나요”</span></p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx2" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx2">4대보험이 너무 부담스러운 원장님이 계셨는데, 세무는 세무사님이, 인사노무는 제가 맡았어요, 혼자 갔으면 제 분야 얘기밖에 못 했을 텐데, 같이 가니 원장님 질문이 끝이 없더라고요</p></li>
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">3</span>세무사 FA</span><p class="bf">“거래처 늘리는 것 말고는 답이 없는 줄 알았어요”</p><p class="af">“지금은 본업 말고 소득이 하나 더 있어요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx3" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx3">그 소득으로 사무실에 사람을 한 명 더 뽑았고 가족이랑 보내는 시간도 늘었어요, 여유가 생기니까 본업도 덜 쫓기면서 해요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">1</span>세무사 FA</span><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 <span class="nw">늘 불안했어요”</span></p><p class="af">“이제는 가결산 자료 들고 제가 먼저 찾아가요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx1" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx1">대표님이 “기장하면서 왜 이런 얘기는 <span class="nw">안 해주셨어요?”</span> 하시면 정말 아찔하잖아요, 그래서 요즘은 제가 먼저 이것저것 챙겨서 말씀드리는데 기장만 맡기시던 대표님들이 이제 다른 것도 물어보세요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">2</span>노무사 FA</span><p class="bf">“노무사는 문제가 터지고 나서야 찾으셨어요”</p><p class="af">“지금은 회계사, 세무사님과 미리 <span class="nw">원장님을 만나요”</span></p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx2" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx2">4대보험이 너무 부담스러운 원장님이 계셨는데, 세무는 세무사님이, 인사노무는 제가 맡았어요, 혼자 갔으면 제 분야 얘기밖에 <span class="nw">못 했을 텐데</span>, 같이 가니 원장님 질문이 끝이 없더라고요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">3</span>세무사 FA</span><p class="bf">“거래처 늘리는 것 말고는 답이 없는 <span class="nw">줄 알았어요”</span></p><p class="af">“지금은 본업 말고 <span class="nw">소득이 하나 더 있어요”</span></p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx3" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx3">그 소득으로 사무실에 사람을 한 명 더 뽑았고 가족이랑 보내는 시간도 늘었어요, 여유가 생기니까 본업도 덜 쫓기면서 해요</p></li>
         <li class="rev"><span class="who"><span class="av" aria-hidden="true">4</span>회계사 FA</span><p class="bf">“회계사는 회계감사만 하는 줄 아는 대표님이 많았어요”</p><p class="af">“요즘은 ‘회계사님이 이런 것도 하세요?’ 소리를 들어요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx4" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx4">트리니티원에서 배운 컨설팅 기법으로 가업승계나 법인전환 얘기를 먼저 꺼내니 대표님 반응이 확실히 다르고, 소개도 많이 시켜주세요</p></li>
         <li class="rev"><span class="who"><span class="av" aria-hidden="true">5</span>변호사 FA</span><p class="bf">“변호사는 일이 터진 다음에 찾는 사람이었죠”</p><p class="af">“이제는 일이 생기기 전에 대표님을 만나요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx5" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx5">가업승계나 상속 얘기로 미리 뵈니까 대화가 완전히 달라져서, 자녀분 얘기나 회사를 어떻게 넘겨줄지 같은 고민을 대표님이 먼저 꺼내세요</p></li>
       </ul>
