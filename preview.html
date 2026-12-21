@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- PREVIEW: 검토용 더미 페이지. 검색 노출 차단, 사이트맵 제외. 메인 반영 때 이 줄과 title 을 원래대로 -->
 <meta name="robots" content="noindex, nofollow">
+<script>/* preview.html 은 색감 사본의 원본. 직접 열면 모노 블랙 사본으로 보낸다 */
+if(/\/preview\.html$/.test(location.pathname))location.replace('preview-mono.html'+location.search+location.hash);</script>
 <title>트리니티원 메인 개편 미리보기</title>
 <meta name="description" content="트리니티원은 세무사, 회계사, 변호사, 노무사 등 다양한 전문가들이 보험 컨설턴트와 한 팀으로 법인 대표를 만나는 조직입니다">
 <meta property="og:type" content="website">
@@ -919,12 +921,36 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     });
   }
 
+  /* 2026-12-21 위기, 기회 카드 슬라이드: 화살표, 점, 6초마다 자동 넘김(화면 밖, 손댄 뒤, 움직임 줄이기면 멈춤) */
+  function wireChanceSlider() {
+    var tr = document.getElementById('chance-track'); if (!tr) return;
+    var cards = tr.querySelectorAll('.news-card'), dots = document.querySelector('.cs-dots');
+    var prev = document.querySelector('.cs-arrow[data-dir="-1"]'), next = document.querySelector('.cs-arrow[data-dir="1"]');
+    Array.prototype.forEach.call(cards, function () { dots.appendChild(document.createElement('i')); });
+    function step() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : tr.clientWidth; }
+    function idx() { return Math.round(tr.scrollLeft / step()); }
+    function maxI() { return Math.max(0, Math.round((tr.scrollWidth - tr.clientWidth) / step())); }
+    function sync() { var i = idx(); Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+      prev.disabled = tr.scrollLeft <= 2; next.disabled = tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 2; }
+    function go(i) { tr.scrollTo({ left: Math.max(0, Math.min(i, maxI())) * step() }); }
+    prev.addEventListener('click', function () { stop(); go(idx() - 1); });
+    next.addEventListener('click', function () { stop(); go(idx() + 1); });
+    tr.addEventListener('scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
+    var timer = null, seen = false, touched = false;
+    function stop() { touched = true; clearInterval(timer); timer = null; }
+    ['pointerdown', 'wheel', 'touchstart', 'focusin'].forEach(function (ev) { tr.addEventListener(ev, stop, { passive: true }); });
+    function run() { if (timer || touched || !seen || !motionOn) return; timer = setInterval(function () { var i = idx(); go(i >= maxI() ? 0 : i + 1); }, 6000); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen) run(); else { clearInterval(timer); timer = null; } }, { threshold: 0.5 }).observe(tr);
+    window.addEventListener('resize', sync); sync();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     wireHeroVideo();
     applySiteUrl();
     wireNav();
     wireCtas();
     wirePick();
+    wireChanceSlider();
     wireSocial();
     wireStickyBar();
     wireAccordions();
@@ -1003,6 +1029,42 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   }
 </style>
 <style>
+
+  /* ===== 2026-12-21 내용 정리 ===== */
+  .br-m{display:none}
+  @media (max-width:899px){ .br-m{display:inline} }
+  /* 위기, 기회 카드 가로 슬라이드 */
+  .chance-slider{position:relative;margin-top:22px}
+  .chance-slider .chance-grid{display:flex!important;gap:14px;margin:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;scroll-behavior:smooth}
+  .chance-slider .chance-grid::-webkit-scrollbar{display:none}
+  .chance-slider .news-card{flex:0 0 86%;scroll-snap-align:start}
+  @media (min-width:900px){ .chance-slider .news-card{flex-basis:calc((100% - 28px) / 2.4)} .chance-slider .chance-grid{gap:20px} }
+  .cs-nav{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:14px}
+  .cs-arrow{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:#FFFFFF;color:var(--ink);cursor:pointer}
+  .cs-arrow svg{width:18px;height:18px}
+  .cs-arrow:disabled{opacity:.35;cursor:default}
+  .cs-dots{display:flex;gap:6px;margin-right:auto}
+  .cs-dots i{width:6px;height:6px;border-radius:999px;background:var(--line);transition:width .2s,background .2s}
+  .cs-dots i.on{width:18px;background:var(--ink)}
+  /* 설문 카드: 줄마다 같은 높이 */
+  @media (min-width:900px){
+    .sv-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));columns:auto!important;gap:12px}
+    .sv-alt .sv-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .sv{margin:0!important;display:flex!important;align-items:center}
+  }
+  /* SUMMIT 과정 이름 한 줄 */
+  @media (min-width:900px){ .step .name{white-space:nowrap;font-size:clamp(18px,1.75vw,22px);letter-spacing:-0.6px} }
+  /* 합류 프로세스: 01 설명이 옆 칸으로 넘어가지 않게 */
+  @media (min-width:900px){ .tl-item:first-child .tl-l{white-space:normal!important} .tl-item{padding-right:28px} }
+  /* 조인웍 후기: 두 말풍선 같은 높이 */
+  .jw-msg{display:flex;flex-direction:column}
+  .jw-bubble{flex:1}
+  @media (min-width:900px){ .jw-list{align-items:stretch!important} }
+  @media (min-width:900px){
+    .closing h2{white-space:nowrap;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+    .timeline{grid-template-columns:1.4fr 1fr 1.05fr 1fr .8fr!important}
+  }
+  .chance-slider .news-card{opacity:1!important;transform:none!important}
   /* ===== preview.html 전용 표시 (메인 반영 때 이 블록과 .pv-* 요소를 지운다) ===== */
   .pv-banner{position:relative;z-index:31;padding:10px 16px;background:#FFD84E;color:#191600;font-size:13px;font-weight:700;line-height:1.5;text-align:center}
   .pv-banner b{font-weight:900}
@@ -2529,11 +2591,11 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     <div class="wide">
       <h3 class="rev-h rise-me">트리니티원과 함께 한 후기</h3>
       <ul class="rev-grid">
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">1</span>세무사 FA</span><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 늘 불안했어요”</p><p class="af">“이제는 가결산 자료 들고 제가 먼저 찾아가요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx1" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx1">대표님이 “기장하면서 왜 이런 얘기는 안 해주셨어요?” 하시면 정말 아찔하잖아요<br>요즘은 제가 먼저 이것저것 챙겨서 말씀드려요<br>기장만 맡기시던 대표님들이 이제 다른 것도 물어보세요</p></li>
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">2</span>노무사 FA</span><p class="bf">“노무사는 문제가 터지고 나서야 찾으셨어요”</p><p class="af">“지금은 회계사, 세무사님과 미리 <span class="nw">원장님을 만나요”</span></p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx2" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx2">4대보험이 너무 부담스러운 원장님이 계셨습니다<br>세무는 세무사님이, 인사노무는 제가 맡았어요<br>혼자 갔으면 제 분야 얘기밖에 못 했을 텐데, 같이 가니 원장님 질문이 끝이 없더라고요</p></li>
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">3</span>세무사 FA</span><p class="bf">“거래처 늘리는 것 말고는 답이 없는 줄 알았어요”</p><p class="af">“지금은 본업 말고 소득이 하나 더 있어요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx3" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx3">그 소득으로 사무실에 사람을 한 명 더 뽑았어요<br>가족이랑 보내는 시간도 늘었고요<br>여유가 생기니까 본업도 덜 쫓기면서 해요</p></li>
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">4</span>회계사 FA</span><p class="bf">“회계사는 회계감사만 하는 줄 아는 대표님이 많았어요”</p><p class="af">“요즘은 ‘회계사님이 이런 것도 하세요?’ 소리를 들어요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx4" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx4">트리니티원에서 배운 컨설팅 기법으로 가업승계나 법인전환 얘기를 먼저 꺼내요<br>대표님 반응이 확실히 다르네요<br>소개도 많이 시켜주시구요</p></li>
-        <li class="rev"><span class="who"><span class="av" aria-hidden="true">5</span>변호사 FA</span><p class="bf">“변호사는 일이 터진 다음에 찾는 사람이었죠”</p><p class="af">“이제는 일이 생기기 전에 대표님을 만나요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx5" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx5">가업승계나 상속 얘기로 미리 뵈니까 대화가 완전히 달라요<br>자녀분 얘기, 회사를 어떻게 넘겨줄지 같은 고민을 대표님이 먼저 꺼내세요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">1</span>세무사 FA</span><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 늘 불안했어요”</p><p class="af">“이제는 가결산 자료 들고 제가 먼저 찾아가요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx1" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx1">대표님이 “기장하면서 왜 이런 얘기는 <span class="nw">안 해주셨어요?”</span> 하시면 정말 아찔하잖아요, 그래서 요즘은 제가 먼저 이것저것 챙겨서 말씀드리는데 기장만 맡기시던 대표님들이 이제 다른 것도 물어보세요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">2</span>노무사 FA</span><p class="bf">“노무사는 문제가 터지고 나서야 찾으셨어요”</p><p class="af">“지금은 회계사, 세무사님과 미리 <span class="nw">원장님을 만나요”</span></p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx2" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx2">4대보험이 너무 부담스러운 원장님이 계셨는데, 세무는 세무사님이, 인사노무는 제가 맡았어요, 혼자 갔으면 제 분야 얘기밖에 못 했을 텐데, 같이 가니 원장님 질문이 끝이 없더라고요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">3</span>세무사 FA</span><p class="bf">“거래처 늘리는 것 말고는 답이 없는 줄 알았어요”</p><p class="af">“지금은 본업 말고 소득이 하나 더 있어요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx3" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx3">그 소득으로 사무실에 사람을 한 명 더 뽑았고 가족이랑 보내는 시간도 늘었어요, 여유가 생기니까 본업도 덜 쫓기면서 해요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">4</span>회계사 FA</span><p class="bf">“회계사는 회계감사만 하는 줄 아는 대표님이 많았어요”</p><p class="af">“요즘은 ‘회계사님이 이런 것도 하세요?’ 소리를 들어요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx4" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx4">트리니티원에서 배운 컨설팅 기법으로 가업승계나 법인전환 얘기를 먼저 꺼내니 대표님 반응이 확실히 다르고, 소개도 많이 시켜주세요</p></li>
+        <li class="rev"><span class="who"><span class="av" aria-hidden="true">5</span>변호사 FA</span><p class="bf">“변호사는 일이 터진 다음에 찾는 사람이었죠”</p><p class="af">“이제는 일이 생기기 전에 대표님을 만나요”</p><button class="rev-more" type="button" aria-expanded="false" aria-controls="rev-tx5" data-more=".rev">자세히<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><p class="tx" id="rev-tx5">가업승계나 상속 얘기로 미리 뵈니까 대화가 완전히 달라져서, 자녀분 얘기나 회사를 어떻게 넘겨줄지 같은 고민을 대표님이 먼저 꺼내세요</p></li>
       </ul>
     </div>
   </div>
@@ -2559,7 +2621,17 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
       </svg>
       <p class="shift rise-me"><span class="sh">자격증 인플레이션, AI와 자동화, 그리고 온라인으로 격화되는 무한경쟁</span><span class="sh">이제는 판이 바뀌었습니다</span></p>
       <h3 class="chance-h rise-me">전문직의 위기 속 새로운 기회가 온다</h3>
-      <div class="chance-grid">
+      <div class="chance-slider">
+        <div class="chance-grid" id="chance-track" tabindex="0" aria-label="전문직 시장 변화 카드, 옆으로 넘겨 보기">
+        <article class="news-card">
+          <h4>해마다 늘어나는 세무사</h4>
+          <p>세무사 시험은 매년 최소 <b class="fig">700명</b>을 합격시키고, 새로 개업하는 사무소가 늘면서 기장 수임은 가격 경쟁으로 흐르는 중</p>
+          <p class="src">출처: 국세청 세무사자격심의위원회 최소합격인원 결정(2025, 2026년 시험)</p>
+        </article>
+        <article class="news-card">
+          <h4>AI가 가져가는 기장과 신고</h4>
+          <p>장부 정리와 단순 신고는 자동화 서비스가 빠르게 대신하는 영역, 숫자를 맞추는 일만으로는 거래처가 비용을 낼 이유가 줄어드는 흐름</p>
+        </article>
         <article class="news-card">
           <h4>전문가형 설계사의 등장</h4>
           <p>단순 금융상품이 아닌 법인 절세, 상속 영역을 두루 검토하는 설계사 증가<br>세무와 법률 전문가가 한 팀으로 붙는 <b class="fig">패밀리오피스형 자문</b>이 늘어나는 것도 같은 흐름</p>
@@ -2569,6 +2641,12 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
           <p>순자산 3,000만 달러 이상 서울의 초고액 자산가는 1년 사이 <b class="fig">36.3% 증가</b></p>
           <p class="src">출처: 알트라타(Altrata), World Ultra Wealth Report 2026(2025년 기준)</p>
         </article>
+        </div>
+        <div class="cs-nav" aria-hidden="false">
+          <button type="button" class="cs-arrow" data-dir="-1" aria-label="이전 카드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="cs-dots" aria-hidden="true"></span>
+          <button type="button" class="cs-arrow" data-dir="1" aria-label="다음 카드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button>
+        </div>
       </div>
     </div>
   </div>
@@ -2625,26 +2703,26 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
           <div class="sv-group">
             <p class="sv-q rise-me"><span class="sv-no" aria-hidden="true">Q</span>강의 중 가장 유익했던 내용</p>
             <ul class="sv-list" id="sv-list1">
-              <li class="sv">실무적인 디테일한 접근법과 사례 위주의 내용이 <span class="nw">넘 좋았습니다</span><br>시간이 더 길었으면 좋겠어요!</li>
               <li class="sv">개인투자조합 소득공제 절세방법에 대해서 구체적으로 알 수 있었고, AI를 활용한 실무 적용 사례들도 실질적으로 정말 크게 도움이 될 것 같습니다</li>
-              <li class="sv">실무적인 문제점이나 이슈사항을 콕 찝어주셔서 너무 좋았어요</li>
-              <li class="sv">절차와 필요서류를 자세히 열거해주셔서 좋았습니다<br>단순 이론이 아니라 실무에 바로 쓸 수 있게 얘기해주셔서 감사했습니다</li>
+              <li class="sv">절차와 필요서류를 자세히 열거해주셔서 좋았고, 단순 이론이 아니라 실무에 바로 쓸 수 있게 얘기해주셔서 감사했습니다</li>
+              <li class="sv">AI는 너무 신기했다, 나도 열심히 쓴다고 쓰는데 사실 솔직히 드는 생각은 회계사님이 넘사라 똑똑하신 분이 AI 쓰는 방법이나 활용하는 걸 발끝이라도 따라가야겠다 라는 거다</li>
+              <li class="sv">실무적인 디테일한 접근법과 사례 위주의 내용이 넘 좋았고, 시간이 더 길었으면 좋겠어요!</li>
               <li class="sv">법인 컨설팅 내용도 유익하고, 이를 보험과 연결하는 방식도 잘 알려줘서 유익했습니다</li>
-              <li class="sv">AI는 너무 신기했다<br>나도 열심히 쓴다고 쓰는데 사실 솔직히 드는 생각은 회계사님이 넘사라 똑똑하신 분이 AI 쓰는 방법이나 활용하는 걸 발끝이라도 따라가야겠다 라는 거다</li>
+              <li class="sv">실무적인 문제점이나 이슈사항을 콕 찝어주셔서 너무 좋았어요</li>
             </ul>
             <button class="sv-more" type="button" aria-expanded="false" aria-controls="sv-list1" data-more=".sv-group"><span data-more-label>더 보기 (3)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
           </div>
           <div class="sv-group sv-alt">
             <p class="sv-q rise-me"><span class="sv-no" aria-hidden="true">Q</span>이 강의를 주변에 추천한다면 어떻게 소개하시겠어요?</p>
             <ul class="sv-list" id="sv-list2">
-              <li class="sv">새로운 인사이트를 얻을 수 있는 최고의 강의라고 소개하겠습니다</li>
-              <li class="sv">최근 트렌드에 맞는 강의라고 추천하겠다<br>컨설팅을 고민하는 전문직이라면 꼭 들어야 할 강의</li>
-              <li class="sv">한 단계 더 성장할 수 있는 강의라고 소개할 것 같습니다</li>
-              <li class="sv">더 높은 세상을 경험해보고 싶니?</li>
+              <li class="sv">최근 트렌드에 맞는 강의라고 추천하겠다, 컨설팅을 고민하는 전문직이라면 꼭 들어야 할 강의</li>
               <li class="sv">본업 성장에 큰 도움이 되고, 기존의 세무사들이 모르는 새로운 컨설팅을 익힐 수 있으니 꼭 들으라고 할거에요</li>
-              <li class="sv">자기발전을 할 수 있는 엄청난 기회</li>
               <li class="sv">혼자서 맨땅에 헤딩해야하는 내용들을 하루안에 틀을 잡을 수 있게 도와주는 강의라고 소개하고 싶어요!</li>
               <li class="sv">돈 왕창 벌 수 있는 강의, 주변 세무사, 회계사님에게 소개해드리고 싶어요</li>
+              <li class="sv">새로운 인사이트를 얻을 수 있는 최고의 강의라고 소개하겠습니다</li>
+              <li class="sv">한 단계 더 성장할 수 있는 강의라고 소개할 것 같습니다</li>
+              <li class="sv">자기발전을 할 수 있는 엄청난 기회</li>
+              <li class="sv">더 높은 세상을 경험해보고 싶니?</li>
             </ul>
             <button class="sv-more" type="button" aria-expanded="false" aria-controls="sv-list2" data-more=".sv-group"><span data-more-label>더 보기 (5)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button>
           </div>
@@ -2797,25 +2875,25 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
         <span class="top"><span class="idx" aria-hidden="true"></span><span class="alt" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
         <b class="name">BASE CAMP</b>
         <span><span class="cyc">신입 입과 과정</span></span>
-        <p>법인 컨설팅의 주요 주제부터 상품 이해와 세일즈까지<br>고객에게 제안할 내용을 정리하고, 롤플레이로 실전 감각을 익힙니다</p>
+        <p>법인 컨설팅 주제와 상품, 세일즈를 익히고 고객 제안을 정리해 롤플레이로 실전 감각을 키웁니다</p>
       </li>
       <li class="step" data-lv="2">
         <span class="top"><span class="idx" aria-hidden="true"></span><span class="alt" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
         <b class="name">MONTHLY ASCENT</b>
         <span><span class="cyc">월 정기 실전 팔로업 과정</span></span>
-        <p>현장에서 마주한 케이스를 바탕으로<br>상품 설계와 고객별 세일즈 전략을 공유합니다</p>
+        <p>현장에서 마주한 케이스를 바탕으로 상품 설계와 고객별 세일즈 전략을 공유합니다</p>
       </li>
       <li class="step" data-lv="3">
         <span class="top"><span class="idx" aria-hidden="true"></span><span class="alt" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
         <b class="name">ALTITUDE COURSE</b>
         <span><span class="cyc">분기별 심화 과정</span></span>
-        <p>세법 개정과 시장 변화를 짚고,<br>주제별 케이스 스터디로 컨설팅의 깊이를 더합니다</p>
+        <p>세법 개정과 시장 변화를 짚고, 주제별 케이스 스터디로 컨설팅의 깊이를 더합니다</p>
       </li>
       <li class="step" data-lv="4">
         <span class="top"><span class="idx" aria-hidden="true"></span><span class="alt" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
         <b class="name">SUMMIT CLASS</b>
         <span><span class="cyc">반기별 집중 과정</span></span>
-        <p>상담 화법과 스피치, 프레젠테이션<br>제안은 더 정교하게, 설득은 더 날카롭게</p>
+        <p>상담 화법과 스피치, 프레젠테이션으로 제안은 더 정교하게, 설득은 더 날카롭게</p>
       </li>
     </ol>
     <!-- P20(39절 15): 카드 아래 우상향 화살표(장식, 가는 보라 곡선 + 노랑 화살촉) -->
@@ -2891,7 +2969,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     <p class="member-def"><span class="md-1"><b>멤버십</b> = 트리니티원 지사에 위촉 형태로 합류하시면 됩니다</span></p>
     <ol class="timeline" aria-label="합류 과정 다섯 단계">
       <!-- P18: 01 흐름 한 줄(개정 4차 · U3 · U4 · U27), 04 동행 한 줄(Q&A 2 원문 범위) -->
-      <li class="tl-item"><span class="num" aria-hidden="true"></span><span class="tl-body"><span class="stage">커피챗</span><span class="tl-desc"><span class="tl-l">카톡 문의시 8시간 내 피드백</span><span class="tl-l"><span class="nw">세무사, 회계사</span> 등 전문직 출신 선배와의 커피챗</span></span></span></li>
+      <li class="tl-item"><span class="num" aria-hidden="true"></span><span class="tl-body"><span class="stage">커피챗</span><span class="tl-desc"><span class="tl-l">카톡 문의시 <span class="nw">8시간 내 피드백</span></span><span class="tl-l"><span class="nw">세무사, 회계사 등</span> <span class="nw">전문직 출신 선배와의 커피챗</span></span></span></span></li>
       <li class="tl-item"><span class="num" aria-hidden="true"></span><span class="tl-body"><span class="stage">사업설명회</span></span></li>
       <li class="tl-item"><span class="num" aria-hidden="true"></span><span class="tl-body"><span class="stage">온보딩 5 Days</span></span></li>
       <li class="tl-item"><span class="num" aria-hidden="true"></span><span class="tl-body"><span class="stage">현장 동행</span><span class="tl-desc"><span class="tl-l">필요시 실제 고객을 만나는 자리에</span><span class="tl-l">전문직 선배가 동행</span></span></span></li>
@@ -2902,8 +2980,8 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     <div class="joinwork rise-me">
       <h3 class="jw-h">아무도 혼자 실패하게 두지 않습니다</h3>
       <ul class="jw-list">
-        <li class="jw-msg"><span class="jw-who"><span class="jw-av" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z" fill="currentColor"/></svg></span>트리니티원 멤버의 후기</span><div class="jw-bubble"><p>오늘 트리니티원 대표님, 단장님과 함께 거래처 미팅을 다녀왔습니다</p><p>처음 해 보는 조인웍이라 긴장을 많이 했는데, 두 분께서 미팅을 잘 이끌어 주셔서 조만간 좋은 결과가 있으리라 기대하고 있습니다</p><p>특히 거래처 앞에서 제 역할과 역량을 돋보이게 소개해 주셔서, 거래처와의 관계도 한층 좋아진 것 같아요</p><p>이번을 시작으로 두 분께 많이 배워서, 저도 더 보탬이 되고 싶습니다</p></div></li>
-        <li class="jw-msg"><span class="jw-who"><span class="jw-av" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z" fill="currentColor"/></svg></span>트리니티원 멤버의 후기</span><div class="jw-bubble"><p>오늘 대표님, 단장님과 함께 조인웍을 진행했습니다</p><p>중간에 우여곡절이 있어 시간이 좀 걸렸지만, 두 분이 이끌어 주신 덕분에 9부 능선은 넘은 느낌입니다</p><p>두 분의 상담 스킬과 고객사 대표님을 대하는 방식에서 또 많이 배운 하루였습니다</p></div></li>
+        <li class="jw-msg"><span class="jw-who"><span class="jw-av" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z" fill="currentColor"/></svg></span>트리니티원 멤버의 후기</span><div class="jw-bubble"><p>오늘 트리니티원 대표님, 단장님과 함께 거래처 미팅을 다녀왔어요, 처음 해 보는 조인웍이라 긴장을 많이 했는데 <span class="nw">두 분께서</span> 미팅을 잘 이끌어 주셔서 조만간 좋은 결과가 있으리라 기대하고 있습니다</p><p>특히 거래처 앞에서 제 역할과 역량을 돋보이게 소개해 주셔서 거래처와의 관계도 한층 좋아진 것 같아요, 이번을 시작으로 <span class="nw">두 분께</span> 많이 배워서 저도 더 보탬이 되고 싶습니다</p></div></li>
+        <li class="jw-msg"><span class="jw-who"><span class="jw-av" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="9" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7.5 8-7.5s8 3.1 8 7.5z" fill="currentColor"/></svg></span>트리니티원 멤버의 후기</span><div class="jw-bubble"><p>오늘 대표님, 단장님과 함께 조인웍을 진행했어요, 중간에 우여곡절이 있어 시간이 좀 걸렸지만 <span class="nw">두 분이</span> 이끌어 주신 덕분에 9부 능선은 넘은 느낌입니다</p><p>두 분의 상담 스킬과 고객사 대표님을 대하는 방식에서 또 많이 배운 하루였습니다</p></div></li>
       </ul>
     </div>
 
@@ -2966,7 +3044,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
 
 <section class="night closing" id="s-closing" data-section="closing">
   <div class="wrap">
-    <h2>다음으로 함께할 전문가,<br>바로 당신입니다</h2>
+    <h2>다음으로 함께할 전문가,<br class="br-m"> 바로 당신입니다</h2>
     <p class="lead"><span class="ln">혼자 고민하던 일, 이제 트리니티원 동료들과 함께 풀어가세요</span> <span class="ln">트리니티원과 함께 하는 어제와 다른 내일</span></p>
     <!-- 2026-12-17 직업 선택 후 카톡 연결: 누르면 인사말을 복사하고 카톡 상담창을 연다(카톡 채널 링크는 첫 메시지를 미리 채울 수 없어 복사로 대신) -->
     <div class="pick pv-wrap"><span class="pv-new">NEW</span>
@@ -3169,11 +3247,8 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   <div class="pv-sw-panel" id="pv-sw-panel" hidden>
     <p class="pv-sw-t">색감</p>
     <ul class="pv-sw-list">
-      <li><a href="preview.html" data-f="preview.html"><i style="background:linear-gradient(135deg,#2a0f6e,#1d0a4c)"></i>지금 그대로 (보라)</a></li>
       <li><a href="preview-mono.html" data-f="preview-mono.html"><i style="background:#0e0d14;box-shadow:inset -8px 0 0 #4a1bd0"></i>모노 블랙</a></li>
-      <li><a href="preview-navy.html" data-f="preview-navy.html"><i style="background:#0c1628;box-shadow:inset -8px 0 0 #c6d4e8"></i>딥 네이비</a></li>
       <li><a href="preview-bronze.html" data-f="preview-bronze.html"><i style="background:#121110;box-shadow:inset -8px 0 0 #c8a57a"></i>블랙 + 브론즈</a></li>
-      <li><a href="preview-green.html" data-f="preview-green.html"><i style="background:#0e221d;box-shadow:inset -8px 0 0 #d6c9a8"></i>딥 그린</a></li>
     </ul>
     <div class="pv-sw-tg"><span>디자인 정리</span><button type="button" id="pv-clean" aria-pressed="false" aria-label="디자인 정리 켜고 끄기"></button></div>
     <p class="pv-sw-note">빛 번짐, 그림 장식을 빼고 카드와 버튼을 단정하게</p>
