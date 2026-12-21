@@ -4,6 +4,6 @@ Disallow: /tools/
 Disallow: /ai-viewer/
 Disallow: /s/admin/
 Disallow: /templates/
-Disallow: /preview.html
+Disallow: /preview
 
 Sitemap: https://trinityone.co.kr/sitemap.xml

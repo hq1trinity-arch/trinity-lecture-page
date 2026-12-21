@@ -1004,13 +1004,49 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
 </style>
 <style>
   /* ===== preview.html 전용 표시 (메인 반영 때 이 블록과 .pv-* 요소를 지운다) ===== */
-  .pv-banner{position:relative;z-index:31;padding:10px 16px;background:#FFD84D;color:#191600;font-size:13px;font-weight:700;line-height:1.5;text-align:center}
+  .pv-banner{position:relative;z-index:31;padding:10px 16px;background:#FFD84E;color:#191600;font-size:13px;font-weight:700;line-height:1.5;text-align:center}
   .pv-banner b{font-weight:900}
-  .pv-new{position:absolute;top:-9px;right:14px;z-index:2;padding:2px 8px;border-radius:6px;background:#FFD84D;color:#191600;font-size:11px;font-weight:900;letter-spacing:.6px;line-height:1.5}
-  .pv-draft{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#FFD84D;color:#191600;font-size:11px;font-weight:900;vertical-align:2px;letter-spacing:.2px}
-  .pv-slot{display:inline-block;padding:0 6px;border-radius:5px;background:#FFF3B8;color:#6B5200;font-weight:700;font-size:.92em}
+  .pv-new{position:absolute;top:-9px;right:14px;z-index:2;padding:2px 8px;border-radius:6px;background:#FFD84E;color:#191600;font-size:11px;font-weight:900;letter-spacing:.6px;line-height:1.5}
+  .pv-draft{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#FFD84E;color:#191600;font-size:11px;font-weight:900;vertical-align:2px;letter-spacing:.2px}
+  .pv-slot{display:inline-block;padding:0 6px;border-radius:5px;background:#FFF3B9;color:#6B5200;font-weight:700;font-size:.92em}
   .skel{display:inline-block;height:.9em;border-radius:5px;background:#ECE8F6;vertical-align:-1px}
   .pv-wrap{position:relative}
+
+  /* ===== 디자인 정리 실험 (html.clean, 스위처로 켜고 끔). 참고: Stripe Press, Increase, Aave, Clou ===== */
+  html.clean .night,html.clean .why-now,html.clean .value .case,html.clean .joinwork{background:var(--hero-bg)!important}
+  html.clean .hero-sec::after,html.clean .closing::before,html.clean .why-now::after,html.clean .why-now::before{display:none!important}
+  html.clean .hero-fig,html.clean .mono-fig,html.clean .chance-fig,html.clean .qa-fig,html.clean .summit-fig,html.clean .skater{display:none!important}
+  html.clean .fx-hl .ug,html.clean .fx-hl .ur::before{display:none!important}
+  html.clean .hero h1 .l2{background:none!important;color:var(--on-dark)!important;-webkit-text-fill-color:currentColor}
+  html.clean h2{letter-spacing:-1.6px}
+  html.clean .qa h2,html.clean .cs-sec h2{font-size:var(--fs-h2)}
+  html.clean .rev,html.clean .value-card,html.clean .news-card,html.clean .qa-item,html.clean .cs-card,html.clean .next-lec,html.clean .sv{box-shadow:none!important}
+  html.clean .rev{background:#FFFFFF!important;border:1px solid var(--line)!important}
+  html.clean .news-card{border:1px solid var(--line)!important;border-radius:14px!important}
+  html.clean .value-card{border-radius:16px!important}
+  html.clean .cta,html.clean .ghost,html.clean .nl-btn,html.clean .pick-b{border-radius:999px!important}
+  html.clean .cta{box-shadow:none!important}
+  html.clean .stickybar .cta{box-shadow:0 10px 24px -10px rgba(0,0,0,.5)!important}
+  html.clean .sb-btn{border-radius:999px}
+  html.clean .topics li{background:transparent!important}
+
+  /* 색감 스위처 (preview 전용) */
+  .pv-sw{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:45;font-family:inherit}
+  @media (min-width:900px){.pv-sw{left:20px;bottom:20px}}
+  .pv-sw-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;border-radius:999px;background:#FFD84E;color:#191600;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
+  .pv-sw-panel{position:absolute;left:0;bottom:48px;width:248px;padding:14px;border-radius:16px;background:#FFFFFF;color:#111;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);border:1px solid #E5E5E5}
+  .pv-sw-panel[hidden]{display:none}
+  .pv-sw-t{font-size:12px;font-weight:800;color:#666;letter-spacing:.2px}
+  .pv-sw-list{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:6px}
+  .pv-sw-list a{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:10px;color:#111;text-decoration:none;font-size:14px;font-weight:700}
+  .pv-sw-list a[aria-current="true"]{background:#F2F2F2}
+  .pv-sw-list i{flex:none;width:30px;height:20px;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
+  .pv-sw-tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px 2px;border-top:1px solid #EEE;font-size:14px;font-weight:700}
+  .pv-sw-tg button{width:46px;height:26px;border:0;border-radius:999px;background:#CCC;position:relative;cursor:pointer}
+  .pv-sw-tg button::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#FFF;transition:left .15s}
+  .pv-sw-tg button[aria-pressed="true"]{background:#111}
+  .pv-sw-tg button[aria-pressed="true"]::after{left:23px}
+  .pv-sw-note{margin-top:6px;font-size:12px;line-height:1.5;color:#777}
 </style>
 <style>
   /* 톤: 트리니티원 신입교육 페이지(class-1020) 와 같은 조직으로 보이게 맞춘 토큰(P6 부터 유지). 문장·이미지는 가져오지 않았다. */
@@ -2219,7 +2255,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
      화면 글자는 정본 문장 그대로(줄바꿈·배치만 조정). 대괄호 지시·메모는 화면에 내지 않는다.
      상단 앵커 메뉴: 항목 하나 = <a href="#챕터 id">글자</a>. 챕터 id 는 README 1절 표
      ========================================================= -->
-<div class="pv-banner" role="note"><b>검토용 미리보기</b> | 실제 사이트에는 아직 반영되지 않았어요<br>노란 <b>NEW</b>, <b>초안</b> 표시가 새로 넣거나 고친 곳이에요</div>
+<div class="pv-banner" role="note"><b>검토용 미리보기</b> | 실제 사이트에는 아직 반영되지 않았어요<br>노란 <b>NEW</b>, <b>초안</b> 표시가 새로 넣거나 고친 곳이에요<br>왼쪽 아래 <b>색감 바꾸기</b>로 색과 디자인을 바꿔 볼 수 있어요</div>
 <nav class="topnav" id="topnav" aria-label="이 페이지 안 이동">
   <div class="topnav-in">
     <a class="topnav-logo" href="#s-hero" aria-label="맨 위로"><img src="assets/logo-horizontal-light.png" alt="TRINITY ONE" width="640" height="150"></a>
@@ -3127,5 +3163,55 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   </div>
 </dialog>
 
+
+<!-- preview 전용: 색감 스위처. 색감은 파일을 바꿔 열고(스크롤 위치 유지), 디자인 정리는 html.clean 을 켜고 끈다 -->
+<div class="pv-sw" id="pv-sw">
+  <div class="pv-sw-panel" id="pv-sw-panel" hidden>
+    <p class="pv-sw-t">색감</p>
+    <ul class="pv-sw-list">
+      <li><a href="preview.html" data-f="preview.html"><i style="background:linear-gradient(135deg,#2a0f6e,#1d0a4c)"></i>지금 그대로 (보라)</a></li>
+      <li><a href="preview-mono.html" data-f="preview-mono.html"><i style="background:#0e0d14;box-shadow:inset -8px 0 0 #4a1bd0"></i>모노 블랙</a></li>
+      <li><a href="preview-navy.html" data-f="preview-navy.html"><i style="background:#0c1628;box-shadow:inset -8px 0 0 #c6d4e8"></i>딥 네이비</a></li>
+      <li><a href="preview-bronze.html" data-f="preview-bronze.html"><i style="background:#121110;box-shadow:inset -8px 0 0 #c8a57a"></i>블랙 + 브론즈</a></li>
+      <li><a href="preview-green.html" data-f="preview-green.html"><i style="background:#0e221d;box-shadow:inset -8px 0 0 #d6c9a8"></i>딥 그린</a></li>
+    </ul>
+    <div class="pv-sw-tg"><span>디자인 정리</span><button type="button" id="pv-clean" aria-pressed="false" aria-label="디자인 정리 켜고 끄기"></button></div>
+    <p class="pv-sw-note">빛 번짐, 그림 장식을 빼고 카드와 버튼을 단정하게</p>
+  </div>
+  <button class="pv-sw-btn" type="button" id="pv-sw-btn" aria-expanded="false" aria-controls="pv-sw-panel">색감 바꾸기</button>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), root = document.documentElement;
+  var clean = q.get('clean') === '1';
+  if (clean) root.classList.add('clean');
+  var btn = document.getElementById('pv-sw-btn'), panel = document.getElementById('pv-sw-panel'), tg = document.getElementById('pv-clean');
+  var here = location.pathname.split('/').pop() || 'preview.html';
+  function sync() {
+    tg.setAttribute('aria-pressed', clean ? 'true' : 'false');
+    Array.prototype.forEach.call(document.querySelectorAll('.pv-sw-list a'), function (a) {
+      a.setAttribute('aria-current', a.getAttribute('data-f') === here ? 'true' : 'false');
+    });
+  }
+  btn.addEventListener('click', function () { var o = panel.hidden; panel.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  tg.addEventListener('click', function () {
+    clean = !clean; root.classList.toggle('clean', clean); sync();
+    var u = new URL(location.href); if (clean) u.searchParams.set('clean', '1'); else u.searchParams.delete('clean'); u.searchParams.delete('y');
+    history.replaceState(null, '', u);
+  });
+  document.querySelectorAll('.pv-sw-list a').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var u = new URL(a.getAttribute('data-f'), location.href);
+      if (clean) u.searchParams.set('clean', '1');
+      u.searchParams.set('y', String(Math.round(scrollY)));
+      location.href = u.toString();
+    });
+  });
+  var y = parseInt(q.get('y') || '', 10);
+  if (y > 0) addEventListener('load', function () { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, y); setTimeout(function () { scrollTo(0, y); document.documentElement.style.scrollBehavior = ''; }, 400); });
+  sync();
+})();
+</script>
 </body>
 </html>
