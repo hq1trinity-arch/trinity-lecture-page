@@ -1122,6 +1122,9 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   .pv-sw-tg button::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#FFF;transition:left .15s}
   .pv-sw-tg button[aria-pressed="true"]{background:#111}
   .pv-sw-tg button[aria-pressed="true"]::after{left:23px}
+  .pv-sw-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 12px;padding:3px;border-radius:12px;background:#F2F2F2}
+  .pv-sw-seg button{height:32px;border:0;border-radius:9px;background:transparent;color:#555;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+  .pv-sw-seg button[aria-pressed="true"]{background:#111;color:#FFF}
   .pv-sw-note{margin-top:6px;font-size:12px;line-height:1.5;color:#777}
 </style>
 <style>
@@ -2328,47 +2331,88 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     .qa-a:not([hidden]){animation:none}
   }
 </style>
+<script>/* preview 전용: 배치 비교(?lay=r1|r2). 기본은 기존 배치 */(function(){var l=new URLSearchParams(location.search).get('lay'),c=document.documentElement.classList;if(l==='r1'||l==='r2')c.add('lay-new');if(l==='r2')c.add('lay-r2')})()</script>
 <style id="pv-layout">
-  /* ===== 2026-12-21 배치 1차 (참고: Increase, Aave, Fora). 색과 관계없이 위치만 바꾼다 =====
+  /* ===== 2026-12-21 배치 1차 (참고: Increase, Aave, Fora). 색과 관계없이 위치만 바꾼다. html.lay-new 일 때만 적용(스위처 「배치」로 기존과 비교) =====
      1. PC 섹션 시작선 통일(모든 본문 폭 1180, 왼쪽 선 하나)
      2. 히어로: 버튼을 헤드라인 바로 아래로, 설명 두 줄은 그 아래 2단
      3. 골든타임: 왼쪽 제목, 오른쪽 독백(2단)
      4. 세미나: 사진 띠 전폭 → 아래 2단(왼쪽 소개, 주제 | 오른쪽 다가오는 강의, 버튼)
      5. Q&A: 왼쪽 제목 고정, 오른쪽 질문 목록(2단)
      6. 본문 중간 버튼은 PC 에서 왼쪽 선에 맞춤(마지막 마무리 절만 가운데) */
-  .seminar .sem-strip{margin-bottom:28px}
-  .sem-side .next-lec{margin-top:0}
-  @media (max-width:899px){ .sem-side{margin-top:28px} }
+  html.lay-new .seminar .sem-strip{margin-bottom:28px}
+  html.lay-new .sem-side .next-lec{margin-top:0}
+  @media (max-width:899px){ html.lay-new .sem-side{margin-top:28px} }
   @media (min-width:900px){
-    :root{--wide:1180px}
-    .hero{max-width:var(--wide)}
-    .hero .hero-body{display:flex;flex-direction:column;margin-top:40px;padding-top:0;border-top:0}
-    .hero .hb-act{order:-1;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:22px}
-    .hero .hb-act .cta-block{margin:0;width:380px;flex:none}
-    .hero .now{margin:0;font-size:var(--fs-body);font-weight:700}
-    .hero .hb-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;margin-top:72px;padding-top:28px;border-top:1px solid rgba(200,165,122,.14)}
-    .hero .hb-text .claim{margin:0}
-    .hero .hb-text .body{margin:0}
-    .hero .hero-body,.hero .hb-text{max-width:none;width:100%;box-sizing:border-box}
+    html.lay-new{--wide:1180px}
+    html.lay-new .hero{max-width:var(--wide)}
+    html.lay-new .hero .hero-body{display:flex;flex-direction:column;margin-top:40px;padding-top:0;border-top:0}
+    html.lay-new .hero .hb-act{order:-1;display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:22px}
+    html.lay-new .hero .hb-act .cta-block{margin:0;width:380px;flex:none}
+    html.lay-new .hero .now{margin:0;font-size:var(--fs-body);font-weight:700}
+    html.lay-new .hero .hb-text{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;margin-top:72px;padding-top:28px;border-top:1px solid rgba(200,165,122,.14)}
+    html.lay-new .hero .hb-text .claim{margin:0}
+    html.lay-new .hero .hb-text .body{margin:0}
+    html.lay-new .hero .hero-body,html.lay-new .hero .hb-text{max-width:none;width:100%;box-sizing:border-box}
 
-    .why-in{max-width:var(--wide);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}
-    .why-in .strap{grid-column:1;grid-row:1;text-align:left;border-bottom:0;padding-bottom:0}
-    .why-in .strap::before{margin-left:0}
-    .why-in .monologue{display:contents}
-    .why-in .monologue h2{grid-column:1;grid-row:2;margin-top:18px}
-    .why-in .mono-fig{grid-column:1;grid-row:3;position:static;margin:28px 0 0}
-    .why-in .thoughts{grid-column:2;grid-row:1 / span 3;margin-top:74px}
-    .why-in .thoughts .said.m-br{display:block;margin-top:2px}
+    html.lay-new .why-in{max-width:var(--wide);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}
+    html.lay-new .why-in .strap{grid-column:1;grid-row:1;text-align:left;border-bottom:0;padding-bottom:0}
+    html.lay-new .why-in .strap::before{margin-left:0}
+    html.lay-new .why-in .monologue{display:contents}
+    html.lay-new .why-in .monologue h2{grid-column:1;grid-row:2;margin-top:18px}
+    html.lay-new .why-in .mono-fig{grid-column:1;grid-row:3;position:static;margin:28px 0 0}
+    html.lay-new .why-in .thoughts{grid-column:2;grid-row:1 / span 3;margin-top:74px}
+    html.lay-new .why-in .thoughts .said.m-br{display:block;margin-top:2px}
 
-    .seminar .sem-strip{margin-bottom:56px}
-    .seminar-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:start}
-    .sem-side .ghost,.sem-side .cta-block,.sem-side .next-lec{max-width:none}
+    html.lay-new .seminar .sem-strip{margin-bottom:56px}
+    html.lay-new .seminar-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:start}
+    html.lay-new .sem-side .ghost,html.lay-new .sem-side .cta-block,html.lay-new .sem-side .next-lec{max-width:none}
 
-    .qa .wrap{max-width:var(--wide);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;align-items:start}
-    .qa-head{position:sticky;top:96px;flex-direction:column;align-items:flex-start;gap:24px}
-    .qa .qa-list{margin-top:0}
+    html.lay-new .qa .wrap{max-width:var(--wide);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;align-items:start}
+    html.lay-new .qa-head{position:sticky;top:96px;flex-direction:column;align-items:flex-start;gap:24px}
+    html.lay-new .qa .qa-list{margin-top:0}
 
-    .value .cta-block,.process .cta-block{margin-left:0;margin-right:0;max-width:380px}
+    html.lay-new .value .cta-block,html.lay-new .process .cta-block{margin-left:0;margin-right:0;max-width:380px}
+  }
+</style>
+<style id="pv-layout-r2">
+  /* ===== 2026-12-21 배치 2차 (html.lay-r2, 1차 위에 더함). 섹션 라벨, 얇은 선 카드 같은 흔한 장식 대신 편집 지면처럼 배치만 바꾼다. 색은 그대로, PC(900 이상)만 =====
+     1. 제목 가르기: 혜택, 멤버, 성과, 사례, 합류 프로세스의 제목은 왼쪽 단, 설명은 오른쪽 단 아래 선에 맞춤(골든타임, Q&A 와 같은 5:7 축)
+     2. 혜택 세 카드 → 번호, 제목, 설명이 한 줄로 놓인 세 행(가로 구분선만)
+     3. 성과: 제목 왼쪽, 숫자 두 개 오른쪽, 숫자는 상자 없이 왼쪽 정렬(1240 이상) */
+  @media (min-width:900px){
+    html.lay-r2 .value .wide,html.lay-r2 .cs-sec .wide,html.lay-r2 .process .wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:end}
+    html.lay-r2 .value .wide > *,html.lay-r2 .cs-sec .wide > *,html.lay-r2 .process .wide > *{grid-column:1 / -1}
+    html.lay-r2 .value .wide > h2,html.lay-r2 .cs-sec .wide > h2,html.lay-r2 .process .wide > h2{grid-column:1;grid-row:1}
+    html.lay-r2 .value .wide > .lead,html.lay-r2 .cs-sec .wide > .sub,html.lay-r2 .process .wide > .sub{grid-column:2;grid-row:1;margin:0;padding-bottom:6px}
+    html.lay-r2 .value .wide > .cta-block,html.lay-r2 .process .wide > .cta-block{justify-self:start;width:380px}
+
+    html.lay-r2 .team-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:end}
+    html.lay-r2 .team-head h2{margin:0}
+    html.lay-r2 .team-head .team-lead{margin:0}
+
+    html.lay-r2 .value-cards{grid-template-columns:1fr;gap:0;margin-top:56px;border-bottom:1px solid var(--line)}
+    html.lay-r2 .value-card{grid-row:auto;grid-template-rows:auto auto;grid-template-columns:132px minmax(0,4fr) minmax(0,5fr);column-gap:48px;align-content:start;
+      padding:40px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+    html.lay-r2 .value-card .vc-top{grid-column:1;grid-row:1 / span 2;align-self:start}
+    html.lay-r2 .value-card .vc-title{grid-column:2;grid-row:1 / span 2;align-self:start;margin:0;padding:0;background:transparent;align-items:flex-start}
+    html.lay-r2 .value-card .vc-title .ic{margin-top:4px}
+    html.lay-r2 .value-card h3{font-size:26px;letter-spacing:-0.8px;line-height:1.4}
+    html.lay-r2 .value-card p.key{grid-column:3;grid-row:1;margin-top:4px}
+    html.lay-r2 .value-card p.key + p{grid-column:3;grid-row:2;margin-top:10px}
+
+  }
+  @media (min-width:1240px){
+    /* 성과 가르기는 숫자 두 개와 설명이 한 줄씩 들어가는 폭에서만(좁은 PC 는 1차 상자 배치) */
+    html.lay-r2 .results .wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:center}
+    html.lay-r2 .results .res-h{text-align:left;margin:0}
+    html.lay-r2 .stats{margin:0;max-width:none;gap:0}
+    html.lay-r2 .stat{background:transparent;border:0;border-radius:0;padding:0 0 0 24px;border-left:1px solid rgba(255,255,255,.16);text-align:left}
+    html.lay-r2 .stat:first-child{padding-left:0;border-left:0}
+    html.lay-r2 .stat .note{white-space:nowrap}
+    html.lay-r2 .stat .v{justify-content:flex-start}
+    html.lay-r2 .stat .n{font-size:60px;letter-spacing:-2.4px}
+    html.lay-r2 .stat .u{font-size:22px}
   }
 </style>
 <style id="pv-theme">:root{--hero-hi:#1A1918;--hero-bg:#121110;--hero-lo:#0A0A09;--glow1:rgba(0,0,0,0);--glow2:rgba(0,0,0,0);--violet:#1A1918;--violet-dark:#000000;--lavender:#8C6A45;--accent:#C8A57A;--page-bg:#FFFFFF;--lavender-bg:#F6F4F1;--violet-bg:#EFEBE6;--line:#E6E1DA;--card-border:#E6E1DA;--ink:#141312;--ink-2:#3D3A36;--ink-soft:#716C66;--on-dark:#F5F3F0;--on-dark-2:#D9D4CD;--on-dark-3:#ABA59D;--on-dark-4:#8E8880}</style>
@@ -3309,9 +3353,11 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
 </dialog>
 
 
-<!-- preview 전용: 색감 스위처. 색감은 파일을 바꿔 열고(스크롤 위치 유지), 디자인 정리는 html.clean 을 켜고 끈다 -->
+<!-- preview 전용: 배치, 색감 스위처. 배치는 html.lay-new(1차), lay-r2(2차)를 켜고 끄고(세미나는 사진 띠 위치를 옮김), 색감은 파일을 바꿔 열고(스크롤 위치 유지), 디자인 정리는 html.clean 을 켜고 끈다 -->
 <div class="pv-sw" id="pv-sw">
   <div class="pv-sw-panel" id="pv-sw-panel" hidden>
+    <p class="pv-sw-t">배치</p>
+    <div class="pv-sw-seg" role="group" aria-label="배치 고르기"><button type="button" data-lay="old">기존</button><button type="button" data-lay="r1">1차</button><button type="button" data-lay="r2">2차</button></div>
     <p class="pv-sw-t">색감</p>
     <ul class="pv-sw-list">
       <li><a href="preview-mono.html" data-f="preview-mono.html"><i style="background:#0e0d14;box-shadow:inset -8px 0 0 #4a1bd0"></i>모노 블랙</a></li>
@@ -3320,7 +3366,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     <div class="pv-sw-tg"><span>디자인 정리</span><button type="button" id="pv-clean" aria-pressed="false" aria-label="디자인 정리 켜고 끄기"></button></div>
     <p class="pv-sw-note">빛 번짐, 그림 장식을 빼고 카드와 버튼을 단정하게</p>
   </div>
-  <button class="pv-sw-btn" type="button" id="pv-sw-btn" aria-expanded="false" aria-controls="pv-sw-panel">색감 바꾸기</button>
+  <button class="pv-sw-btn" type="button" id="pv-sw-btn" aria-expanded="false" aria-controls="pv-sw-panel">배치, 색감 바꾸기</button>
 </div>
 <script>
 (function () {
@@ -3346,8 +3392,33 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
       ev.preventDefault();
       var u = new URL(a.getAttribute('data-f'), location.href);
       if (clean) u.searchParams.set('clean', '1');
+      if (lay !== 'old') u.searchParams.set('lay', lay);
       u.searchParams.set('y', String(Math.round(scrollY)));
       location.href = u.toString();
+    });
+  });
+  /* 배치: 기존(old), 1차(r1), 2차(r2). 마크업은 1차 구조라 기존일 때만 세미나 사진 띠와 오른쪽 단을 예전 자리로 옮긴다 */
+  var lay = q.get('lay'); if (lay !== 'r1' && lay !== 'r2') lay = 'old';
+  var sStrip = document.querySelector('.seminar .sem-strip'), sGrid = document.querySelector('.seminar-grid'), sSide = document.querySelector('.sem-side');
+  var sLeft = sGrid && sGrid.firstElementChild;
+  function placeSeminar() {
+    if (!sStrip || !sGrid || !sSide || !sLeft) return;
+    if (lay === 'old') { sLeft.appendChild(sSide); sGrid.appendChild(sStrip); }
+    else { sGrid.parentNode.insertBefore(sStrip, sGrid); sGrid.appendChild(sSide); }
+  }
+  function setLay(v) {
+    lay = v;
+    root.classList.toggle('lay-new', v !== 'old'); root.classList.toggle('lay-r2', v === 'r2');
+    placeSeminar();
+    Array.prototype.forEach.call(document.querySelectorAll('.pv-sw-seg button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lay') === lay ? 'true' : 'false'); });
+    window.dispatchEvent(new Event('resize'));
+  }
+  setLay(lay);
+  document.querySelectorAll('.pv-sw-seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLay(b.getAttribute('data-lay'));
+      var u = new URL(location.href); if (lay !== 'old') u.searchParams.set('lay', lay); else u.searchParams.delete('lay'); u.searchParams.delete('y');
+      history.replaceState(null, '', u);
     });
   });
   var y = parseInt(q.get('y') || '', 10);
