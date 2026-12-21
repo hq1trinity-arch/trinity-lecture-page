@@ -7,15 +7,9 @@ TH = {
  'mono':   dict(hero_hi='#17151F', hero_bg='#0E0D14', hero_lo='#08080C', dark_rgb='14,13,20', pri='#4A1BD0', pri_d='#2E0F9E', sec='#6E4AE8', acc='#B9A4FF',
                 pri_rgb='74,27,208', sec_rgb='110,74,232', pale_rgb='185,164,255', page='#FFFFFF', tint='#F5F5F7', tint2='#EFEFF3', line='#E8E8EE',
                 ink='#111014', ink2='#3A3940', inks='#6E6D76', od='#F5F5F7', od2='#D8D7DE', od3='#AEADB8', od4='#8E8D98'),
- 'navy':   dict(hero_hi='#13203A', hero_bg='#0C1628', hero_lo='#070D19', dark_rgb='12,22,40', pri='#16325C', pri_d='#0C1F3D', sec='#3E5E8A', acc='#C6D4E8',
-                pri_rgb='22,50,92', sec_rgb='62,94,138', pale_rgb='198,212,232', page='#FFFFFF', tint='#F3F5F8', tint2='#ECF0F5', line='#E1E6ED',
-                ink='#0E1626', ink2='#344054', inks='#667085', od='#F2F4F7', od2='#D0D5DD', od3='#98A2B3', od4='#7D8799'),
  'bronze': dict(hero_hi='#1A1918', hero_bg='#121110', hero_lo='#0A0A09', dark_rgb='18,17,16', pri='#1A1918', pri_d='#000000', sec='#8C6A45', acc='#C8A57A',
                 pri_rgb='26,25,24', sec_rgb='140,106,69', pale_rgb='200,165,122', page='#FFFFFF', tint='#F6F4F1', tint2='#EFEBE6', line='#E6E1DA',
                 ink='#141312', ink2='#3D3A36', inks='#716C66', od='#F5F3F0', od2='#D9D4CD', od3='#ABA59D', od4='#8E8880'),
- 'green':  dict(hero_hi='#16302A', hero_bg='#0E221D', hero_lo='#081612', dark_rgb='14,34,29', pri='#174034', pri_d='#0D2A22', sec='#4A7366', acc='#D6C9A8',
-                pri_rgb='23,64,52', sec_rgb='74,115,102', pale_rgb='214,201,168', page='#FFFFFF', tint='#F3F5F2', tint2='#EBEFEA', line='#E0E6E0',
-                ink='#101714', ink2='#36403B', inks='#69736E', od='#F2F5F3', od2='#CFD8D3', od3='#9CAAA3', od4='#83908A'),
 }
 src = (ROOT / 'preview.html').read_text(encoding='utf-8')
 for name, t in TH.items():
