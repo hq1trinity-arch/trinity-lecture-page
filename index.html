@@ -1375,8 +1375,8 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   .value-card .no{display:block;font-size:56px;font-weight:900;letter-spacing:-3px;line-height:1;color:#C9B8F5}
   /* P42(62절 3 · ref116~119): 머리 = 큰 숫자 한 줄, 그 아래 연보라 박스 하나 안에 왼쪽 아이콘 글리프 + 오른쪽 제목. P25 아이콘 판 · P29 모바일 글리프 규칙을 대체 */
   .value-card .vc-title{position:relative;display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px 14px;border-radius:14px;background:var(--lavender-bg)}
-  /* P54(75절 · ref132): 제목 안 핵심어(다채로운 제안 · 수익 · 시장) 강조 = 진한 보라 + 글자 아래 노란 형광 띠 */
-  .value-card .vc-title h3 .kw{font-style:normal;color:var(--violet-dark);background:linear-gradient(transparent 60%,rgba(255,216,77,.6) 60%);padding:0 2px;border-radius:2px}
+  /* P54(75절 · ref132): 제목 안 핵심어(다채로운 제안 · 수익 · 시장) 강조 = 진한 보라 + 노란 형광펜 마킹(2026-12-21: 밑줄처럼 보이던 얇은 띠를 글자 몸통까지 덮는 마킹으로 확실히 구분) */
+  .value-card .vc-title h3 .kw{font-style:normal;color:var(--violet-dark);background:linear-gradient(transparent 28%,rgba(255,216,77,.72) 28%,rgba(255,216,77,.72) 94%,transparent 94%);padding:0 4px;margin:0 -1px;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .value-card .ic{flex:none;display:flex;align-items:center;justify-content:center;color:var(--violet)}
   .value-card .ic svg{width:24px;height:24px}
   .value-card .ic path{stroke-width:1.8}
