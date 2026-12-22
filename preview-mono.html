@@ -1125,6 +1125,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   .pv-sw-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 12px;padding:3px;border-radius:12px;background:#F2F2F2}
   .pv-sw-seg button{height:32px;border:0;border-radius:9px;background:transparent;color:#555;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
   .pv-sw-seg button[aria-pressed="true"]{background:#111;color:#FFF}
+  .pv-sw-new{display:block;margin:-4px 0 14px;padding:10px 12px;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:800;text-decoration:none;text-align:center}
   .pv-sw-note{margin-top:6px;font-size:12px;line-height:1.5;color:#777}
 </style>
 <style>
@@ -3358,6 +3359,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   <div class="pv-sw-panel" id="pv-sw-panel" hidden>
     <p class="pv-sw-t">배치</p>
     <div class="pv-sw-seg" role="group" aria-label="배치 고르기"><button type="button" data-lay="old">기존</button><button type="button" data-lay="r1">1차</button><button type="button" data-lay="r2">2차</button></div>
+    <a class="pv-sw-new" id="pv-new-link" href="preview-new.html">새 구성 시안 보기 (처음부터 다시 짠 디자인)</a>
     <p class="pv-sw-t">색감</p>
     <ul class="pv-sw-list">
       <li><a href="preview-mono.html" data-f="preview-mono.html"><i style="background:#0e0d14;box-shadow:inset -8px 0 0 #4a1bd0"></i>모노 블랙</a></li>
@@ -3375,6 +3377,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   if (clean) root.classList.add('clean');
   var btn = document.getElementById('pv-sw-btn'), panel = document.getElementById('pv-sw-panel'), tg = document.getElementById('pv-clean');
   var here = location.pathname.split('/').pop() || 'preview.html';
+  var nl = document.getElementById('pv-new-link'); if (nl && here.indexOf('bronze') > -1) nl.href = 'preview-new.html?tone=bronze';
   function sync() {
     tg.setAttribute('aria-pressed', clean ? 'true' : 'false');
     Array.prototype.forEach.call(document.querySelectorAll('.pv-sw-list a'), function (a) {
