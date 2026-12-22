@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- PREVIEW: 검토용 더미 페이지. 검색 노출 차단, 사이트맵 제외. 메인 반영 때 이 줄과 title 을 원래대로 -->
 <meta name="robots" content="noindex, nofollow">
+<script>/* 비교 화면(preview-design.html) 안에서는 자체 스위처를 숨기고, 따로 열면 비교 화면으로 보낸다(?solo=1 이면 그대로) */(function(){var q=new URLSearchParams(location.search);if(window.top!==window.self){document.documentElement.classList.add('in-host');return}if(q.get('solo')==='1')return;var t=location.pathname.indexOf('bronze')>-1,u='preview-design.html?d=old'+(t?'&tone=bronze':'');if(q.get('lay'))u+='&lay='+q.get('lay');if(q.get('clean')==='1')u+='&clean=1';location.replace(u+location.hash)})();</script>
+<style>html.in-host .pv,html.in-host .pv-sw,html.in-host .pv-banner{display:none!important}</style>
 <script>/* preview.html 은 색감 사본의 원본. 직접 열면 모노 블랙 사본으로 보낸다 */
 if(/\/preview\.html$/.test(location.pathname))location.replace('preview-mono.html'+location.search+location.hash);</script>
 <title>트리니티원 메인 개편 미리보기</title>
