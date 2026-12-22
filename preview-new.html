@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- PREVIEW: 새 구성 시안(2026-12-22). 검색 노출 차단, 사이트맵 제외. 참고: Stripe Press(책 표지, 읽는 흐름), Fora(큰 인물 사진), Increase(장부형 숫자, 시간표), Clou(사진 갤러리) -->
+<!-- PREVIEW: 시안1(2026-12-22). 검색 노출 차단, 사이트맵 제외. 참고: Stripe Press(책 표지, 읽는 흐름), Fora(큰 인물 사진), Increase(장부형 숫자, 시간표), Clou(사진 갤러리) -->
 <meta name="robots" content="noindex, nofollow">
-<title>트리니티원 새 구성 시안</title>
+<title>트리니티원 시안1</title>
 <meta name="description" content="세무사, 회계사, 변호사, 노무사 등 다양한 전문가들이 보험 컨설턴트와 한 팀으로 법인 대표를 만나는 조직입니다">
 <link rel="icon" href="assets/trinity-one-logo.png">
 <script>
@@ -461,6 +461,7 @@ footer .sns svg{width:16px;height:16px}
 .pv-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:8px 0 14px;padding:3px;border-radius:12px;background:#f2f2f2}
 .pv-seg button,.pv-seg a{display:flex;align-items:center;justify-content:center;height:34px;border:0;border-radius:9px;background:transparent;color:#555;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none}
 .pv-seg [aria-pressed="true"]{background:#111;color:#fff}
+.pv-seg.three{grid-template-columns:repeat(3,1fr)}
 .pv-note{font-size:12px;line-height:1.5;color:#777}
 </style>
 </head>
@@ -951,10 +952,10 @@ footer .sns svg{width:16px;height:16px}
 <div class="pv" id="pv">
   <div class="pv-panel" id="pv-panel" hidden>
     <p class="t">디자인</p>
-    <div class="pv-seg"><a href="preview-mono.html" id="pv-old">이전 디자인</a><button type="button" aria-pressed="true">새 구성</button></div>
+    <div class="pv-seg three"><a href="preview-mono.html" data-go="old">이전</a><a href="preview-new.html" data-go="s1" aria-pressed="true">시안1</a><a href="preview-new2.html" data-go="s2">시안2</a></div>
     <p class="t">색감</p>
     <div class="pv-seg" role="group" aria-label="색감 고르기"><button type="button" data-tone="mono">모노 블랙</button><button type="button" data-tone="bronze">블랙 + 브론즈</button></div>
-    <p class="pv-note">새 구성은 처음부터 다시 짠 시안이에요<br>문구와 사진은 그대로, 구성과 흐름만 바꿨어요</p>
+    <p class="pv-note">시안1은 밝은 종이 바탕에 책과 신문 지면처럼 짠 시안이에요<br>문구와 사진은 그대로예요</p>
   </div>
   <button class="pv-btn" type="button" id="pv-btn" aria-expanded="false" aria-controls="pv-panel">디자인, 색감 바꾸기</button>
 </div>
@@ -1075,7 +1076,8 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   function syncTone() {
     var t = root.getAttribute('data-tone');
     Array.prototype.forEach.call(d.querySelectorAll('[data-tone]'), function (b) { if (b !== root) b.setAttribute('aria-pressed', b.getAttribute('data-tone') === t ? 'true' : 'false'); });
-    d.getElementById('pv-old').href = t === 'bronze' ? 'preview-bronze.html' : 'preview-mono.html';
+    var q = t === 'bronze' ? '?tone=bronze' : '';
+    Array.prototype.forEach.call(d.querySelectorAll('.pv-seg [data-go]'), function (a) { var g = a.getAttribute('data-go'); a.href = g === 'old' ? (t === 'bronze' ? 'preview-bronze.html' : 'preview-mono.html') : (g === 's1' ? 'preview-new.html' : 'preview-new2.html') + q; });
   }
   Array.prototype.forEach.call(d.querySelectorAll('.pv-seg [data-tone]'), function (b) {
     b.addEventListener('click', function () {
