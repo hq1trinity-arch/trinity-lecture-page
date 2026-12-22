@@ -1127,7 +1127,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   .pv-sw-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 12px;padding:3px;border-radius:12px;background:#F2F2F2}
   .pv-sw-seg button{height:32px;border:0;border-radius:9px;background:transparent;color:#555;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
   .pv-sw-seg button[aria-pressed="true"]{background:#111;color:#FFF}
-  .pv-sw-news{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 14px}
+  .pv-sw-news{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0 14px}
   .pv-sw-new{display:block;margin:0;padding:10px 12px;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:800;text-decoration:none;text-align:center}
   .pv-sw-note{margin-top:6px;font-size:12px;line-height:1.5;color:#777}
 </style>
@@ -3362,7 +3362,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
     <p class="pv-sw-t">배치</p>
     <div class="pv-sw-seg" role="group" aria-label="배치 고르기"><button type="button" data-lay="old">기존</button><button type="button" data-lay="r1">1차</button><button type="button" data-lay="r2">2차</button></div>
     <p class="pv-sw-t">새 디자인 시안</p>
-    <div class="pv-sw-news"><a class="pv-sw-new" id="pv-new-link" href="preview-new.html">시안1</a><a class="pv-sw-new" id="pv-new2-link" href="preview-new2.html">시안2</a></div>
+    <div class="pv-sw-news"><a class="pv-sw-new" id="pv-new-link" href="preview-new.html">시안1</a><a class="pv-sw-new" id="pv-new2-link" href="preview-new2.html">시안2</a><a class="pv-sw-new" id="pv-new3-link" href="preview-new3.html">시안3</a></div>
     <p class="pv-sw-t">색감</p>
     <ul class="pv-sw-list">
       <li><a href="preview-mono.html" data-f="preview-mono.html"><i style="background:#0e0d14;box-shadow:inset -8px 0 0 #4a1bd0"></i>모노 블랙</a></li>
@@ -3380,7 +3380,7 @@ var HERO_VIDEO_POSTER = 'assets/site/photo-quote.jpg';
   if (clean) root.classList.add('clean');
   var btn = document.getElementById('pv-sw-btn'), panel = document.getElementById('pv-sw-panel'), tg = document.getElementById('pv-clean');
   var here = location.pathname.split('/').pop() || 'preview.html';
-  if (here.indexOf('bronze') > -1) { var nl = document.getElementById('pv-new-link'), nl2 = document.getElementById('pv-new2-link'); if (nl) nl.href = 'preview-new.html?tone=bronze'; if (nl2) nl2.href = 'preview-new2.html?tone=bronze'; }
+  if (here.indexOf('bronze') > -1) { var nl = document.getElementById('pv-new-link'), nl2 = document.getElementById('pv-new2-link'); if (nl) nl.href = 'preview-new.html?tone=bronze'; if (nl2) nl2.href = 'preview-new2.html?tone=bronze'; var nl3 = document.getElementById('pv-new3-link'); if (nl3) nl3.href = 'preview-new3.html?tone=bronze'; }
   function sync() {
     tg.setAttribute('aria-pressed', clean ? 'true' : 'false');
     Array.prototype.forEach.call(document.querySelectorAll('.pv-sw-list a'), function (a) {
