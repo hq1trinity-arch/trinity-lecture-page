@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- PREVIEW: 디자인 비교(2026-12-22). 이전 디자인, 시안1, 시안2를 한 화면에서 바로 바꿔 본다. 검색 노출 차단, 사이트맵 제외
+<!-- PREVIEW: 디자인 비교(2026-12-22). 이전 디자인, 시안1, 시안2, 시안3을 한 화면에서 바로 바꿔 본다. 검색 노출 차단, 사이트맵 제외
      세 페이지를 같은 주소 안에 겹쳐 두고, 바꿀 때 보고 있던 섹션 위치를 맞춰 준다 -->
 <meta name="robots" content="noindex, nofollow">
 <title>트리니티원 디자인 비교</title>
@@ -43,6 +43,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic 
 <iframe class="fr" id="f-old" title="이전 디자인" data-d="old"></iframe>
 <iframe class="fr" id="f-s1" title="시안1" data-d="s1"></iframe>
 <iframe class="fr" id="f-s2" title="시안2" data-d="s2"></iframe>
+<iframe class="fr" id="f-s3" title="시안3" data-d="s3"></iframe>
 
 <div class="dk" id="dk">
   <div class="row sub" id="sub" hidden>
@@ -53,7 +54,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic 
   </div>
   <div class="row main">
     <span class="cur" id="cur"></span>
-    <div class="seg" id="des" role="group" aria-label="디자인 고르기"><button type="button" data-d="old">이전</button><button type="button" data-d="s1">시안1</button><button type="button" data-d="s2">시안2</button></div>
+    <div class="seg" id="des" role="group" aria-label="디자인 고르기"><button type="button" data-d="old">이전</button><button type="button" data-d="s1">시안1</button><button type="button" data-d="s2">시안2</button><button type="button" data-d="s3">시안3</button></div>
     <span class="sep" aria-hidden="true"></span>
     <div class="seg tone" id="tone" role="group" aria-label="색감 고르기"><button type="button" data-t="mono">모노</button><button type="button" data-t="bronze">브론즈</button></div>
     <button class="fold" type="button" id="fold" aria-label="버튼 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 15l6-6 6 6"/></svg></button>
@@ -64,19 +65,20 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic 
 (function () {
   var d = document, q = new URLSearchParams(location.search);
   var st = {
-    d: /^(old|s1|s2)$/.test(q.get('d')) ? q.get('d') : 's2',
+    d: /^(old|s1|s2|s3)$/.test(q.get('d')) ? q.get('d') : 's3',
     tone: q.get('tone') === 'bronze' ? 'bronze' : 'mono',
     lay: /^(r1|r2)$/.test(q.get('lay')) ? q.get('lay') : 'old',
     clean: q.get('clean') === '1'
   };
-  var NAME = { old: '이전', s1: '시안1', s2: '시안2' };
+  var NAME = { old: '이전', s1: '시안1', s2: '시안2', s3: '시안3' };
   /* 섹션 짝: 디자인마다 같은 내용의 블록. 바꿀 때 이 짝으로 위치를 맞춘다 */
   var MAP = {
     old: { hero: '#s-hero', pain: '#s-why', market: '#s-chance', value: '#s-value', team: '#s-team', stats: '#s-team .stats', reviews: '#s-reviews', seminar: '.seminar', cases: '#s-cases', qa: '#s-qa', summit: '#s-summit', join: '#s-process', camp: '.bc-matrix', quote: '#s-motive', close: '#s-closing' },
     s1: { hero: '.hero', pain: '.mono', market: '.press', value: '#v-value', team: '#v-team', stats: '.ledger', reviews: '.voices', seminar: '#v-seminar', cases: '.cases', qa: '#v-qa', summit: '#v-summit', join: '#v-join', camp: '.camp', quote: 'figure.quote', close: '.close' },
-    s2: { hero: '#w-hero', pain: '.note-sec', market: 'section[aria-labelledby="mk-h"]', value: '#w-value', team: '#w-team', stats: '#stats', reviews: 'section[aria-labelledby="rev-h"]', seminar: '#w-seminar', cases: 'section[aria-labelledby="cs-h"]', qa: '#w-qa', summit: '#w-summit', join: '#w-join', camp: 'section[aria-labelledby="bc-h"]', quote: '.fin figure', close: '#fin-h' }
+    s2: { hero: '#w-hero', pain: '.note-sec', market: 'section[aria-labelledby="mk-h"]', value: '#w-value', team: '#w-team', stats: '#stats', reviews: 'section[aria-labelledby="rev-h"]', seminar: '#w-seminar', cases: 'section[aria-labelledby="cs-h"]', qa: '#w-qa', summit: '#w-summit', join: '#w-join', camp: 'section[aria-labelledby="bc-h"]', quote: '.fin figure', close: '#fin-h' },
+    s3: { hero: '#x-hero', pain: '#x-pain', market: '#x-market', value: '#x-value', team: '#x-team', stats: '#x-stats', reviews: '#x-reviews', seminar: '#x-seminar', cases: '#x-cases', qa: '#x-qa', summit: '#x-summit', join: '#x-join', camp: '#x-camp', quote: '#x-fin figure', close: '#fin-h' }
   };
-  var F = { old: d.getElementById('f-old'), s1: d.getElementById('f-s1'), s2: d.getElementById('f-s2') };
+  var F = { old: d.getElementById('f-old'), s1: d.getElementById('f-s1'), s2: d.getElementById('f-s2'), s3: d.getElementById('f-s3') };
   var ready = {}, waiters = {};
   function srcOf(k, extra) {
     if (k === 'old') {
@@ -86,7 +88,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic 
       if (extra) p.push(extra);
       return u + (p.length ? '?' + p.join('&') : '');
     }
-    return (k === 's1' ? 'preview-new.html' : 'preview-new2.html') + (st.tone === 'bronze' ? '?tone=bronze' : '');
+    return ({ s1: 'preview-new.html', s2: 'preview-new2.html', s3: 'preview-new3.html' })[k] + (st.tone === 'bronze' ? '?tone=bronze' : '');
   }
   function load(k, extra) {
     ready[k] = false;
@@ -163,7 +165,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic 
   function setTone(t) {
     if (t === st.tone) return;
     st.tone = t;
-    applyTone('s1'); applyTone('s2');
+    applyTone('s1'); applyTone('s2'); applyTone('s3');
     /* 이전 디자인은 색감마다 파일이 달라 다시 불러오고, 보던 자리를 되찾는다 */
     if (F.old.src) {
       var pos = ready.old ? where('old') : null;
@@ -213,7 +215,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic 
   });
   d.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input,textarea')) return;
-    if (e.key === '1') show('old'); else if (e.key === '2') show('s1'); else if (e.key === '3') show('s2');
+    if (e.key === '1') show('old'); else if (e.key === '2') show('s1'); else if (e.key === '3') show('s2'); else if (e.key === '4') show('s3');
   });
 
   /* 보는 디자인을 먼저 불러오고, 나머지는 그 뒤에 */
