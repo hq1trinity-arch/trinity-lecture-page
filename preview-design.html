@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PREVIEW: 디자인 비교(2026-12-22). 이전 디자인, 시안1, 시안2를 한 화면에서 바로 바꿔 본다. 검색 노출 차단, 사이트맵 제외
+     세 페이지를 같은 주소 안에 겹쳐 두고, 바꿀 때 보고 있던 섹션 위치를 맞춰 준다 -->
+<meta name="robots" content="noindex, nofollow">
+<title>트리니티원 디자인 비교</title>
+<link rel="icon" href="assets/trinity-one-logo.png">
+<style>
+@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+html,body{margin:0;height:100%;background:#0E0D12;overflow:hidden}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.fr{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden;pointer-events:none}
+.fr.on{visibility:visible;pointer-events:auto}
+.load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);font-size:14px;font-weight:700;pointer-events:none;transition:opacity .2s}
+.load.off{opacity:0}
+
+.dk{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));z-index:10;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 24px)}
+@media (min-width:900px){ .dk{bottom:20px} }
+.row{display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(17,17,20,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 12px 30px -10px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.row[hidden]{display:none}
+.seg{display:flex;gap:2px}
+.seg button{height:36px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.72);font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-0.2px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.seg button:hover{color:#fff}
+.seg button[aria-pressed="true"]{background:#FFD84E;color:#191600}
+.seg.tone button[aria-pressed="true"]{background:#fff;color:#111}
+.sep{width:1px;height:20px;background:rgba(255,255,255,.16)}
+.sub .lb{padding:0 4px 0 10px;font-size:12px;font-weight:700;color:rgba(255,255,255,.5);white-space:nowrap}
+.sub .seg button{height:30px;padding:0 11px;font-size:12.5px}
+.fold{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.fold svg{width:14px;height:14px;transition:transform .2s}
+.dk.min .main .seg,.dk.min .main .sep,.dk.min .sub{display:none}
+.dk.min .main .cur{display:block}
+.cur{display:none;padding:0 6px 0 12px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.dk.min .fold svg{transform:rotate(180deg)}
+@media (max-width:374px){ .seg button{padding:0 10px;font-size:13px} }
+</style>
+</head>
+<body>
+<p class="load" id="load">불러오는 중</p>
+<iframe class="fr" id="f-old" title="이전 디자인" data-d="old"></iframe>
+<iframe class="fr" id="f-s1" title="시안1" data-d="s1"></iframe>
+<iframe class="fr" id="f-s2" title="시안2" data-d="s2"></iframe>
+
+<div class="dk" id="dk">
+  <div class="row sub" id="sub" hidden>
+    <span class="lb">배치</span>
+    <div class="seg" id="lay"><button type="button" data-lay="old">기존</button><button type="button" data-lay="r1">1차</button><button type="button" data-lay="r2">2차</button></div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="seg"><button type="button" id="clean" aria-pressed="false">디자인 정리</button></div>
+  </div>
+  <div class="row main">
+    <span class="cur" id="cur"></span>
+    <div class="seg" id="des" role="group" aria-label="디자인 고르기"><button type="button" data-d="old">이전</button><button type="button" data-d="s1">시안1</button><button type="button" data-d="s2">시안2</button></div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="seg tone" id="tone" role="group" aria-label="색감 고르기"><button type="button" data-t="mono">모노</button><button type="button" data-t="bronze">브론즈</button></div>
+    <button class="fold" type="button" id="fold" aria-label="버튼 접기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M6 15l6-6 6 6"/></svg></button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var d = document, q = new URLSearchParams(location.search);
+  var st = {
+    d: /^(old|s1|s2)$/.test(q.get('d')) ? q.get('d') : 's2',
+    tone: q.get('tone') === 'bronze' ? 'bronze' : 'mono',
+    lay: /^(r1|r2)$/.test(q.get('lay')) ? q.get('lay') : 'old',
+    clean: q.get('clean') === '1'
+  };
+  var NAME = { old: '이전', s1: '시안1', s2: '시안2' };
+  /* 섹션 짝: 디자인마다 같은 내용의 블록. 바꿀 때 이 짝으로 위치를 맞춘다 */
+  var MAP = {
+    old: { hero: '#s-hero', pain: '#s-why', market: '#s-chance', value: '#s-value', team: '#s-team', stats: '#s-team .stats', reviews: '#s-reviews', seminar: '.seminar', cases: '#s-cases', qa: '#s-qa', summit: '#s-summit', join: '#s-process', camp: '.bc-matrix', quote: '#s-motive', close: '#s-closing' },
+    s1: { hero: '.hero', pain: '.mono', market: '.press', value: '#v-value', team: '#v-team', stats: '.ledger', reviews: '.voices', seminar: '#v-seminar', cases: '.cases', qa: '#v-qa', summit: '#v-summit', join: '#v-join', camp: '.camp', quote: 'figure.quote', close: '.close' },
+    s2: { hero: '#w-hero', pain: '.note-sec', market: 'section[aria-labelledby="mk-h"]', value: '#w-value', team: '#w-team', stats: '#stats', reviews: 'section[aria-labelledby="rev-h"]', seminar: '#w-seminar', cases: 'section[aria-labelledby="cs-h"]', qa: '#w-qa', summit: '#w-summit', join: '#w-join', camp: 'section[aria-labelledby="bc-h"]', quote: '.fin figure', close: '#fin-h' }
+  };
+  var F = { old: d.getElementById('f-old'), s1: d.getElementById('f-s1'), s2: d.getElementById('f-s2') };
+  var ready = {}, waiters = {};
+  function srcOf(k, extra) {
+    if (k === 'old') {
+      var u = (st.tone === 'bronze' ? 'preview-bronze.html' : 'preview-mono.html'), p = [];
+      if (st.lay !== 'old') p.push('lay=' + st.lay);
+      if (st.clean) p.push('clean=1');
+      if (extra) p.push(extra);
+      return u + (p.length ? '?' + p.join('&') : '');
+    }
+    return (k === 's1' ? 'preview-new.html' : 'preview-new2.html') + (st.tone === 'bronze' ? '?tone=bronze' : '');
+  }
+  function load(k, extra) {
+    ready[k] = false;
+    F[k].src = srcOf(k, extra);
+  }
+  function whenReady(k, fn) { if (ready[k]) fn(); else (waiters[k] = waiters[k] || []).push(fn); }
+  Object.keys(F).forEach(function (k) {
+    F[k].addEventListener('load', function () {
+      ready[k] = true;
+      try { applyTone(k); } catch (e) {}
+      var w = waiters[k] || []; waiters[k] = []; w.forEach(function (fn) { fn(); });
+      if (k === st.d) d.getElementById('load').classList.add('off');
+    });
+  });
+
+  function win(k) { try { return F[k].contentWindow; } catch (e) { return null; } }
+  function doc(k) { try { return F[k].contentDocument; } catch (e) { return null; } }
+
+  /* 지금 보는 섹션과 그 안의 진행 정도 */
+  function where(k) {
+    var w = win(k), dc = doc(k); if (!w || !dc) return null;
+    var line = w.innerHeight * 0.3, best = null, bestIn = null;
+    Object.keys(MAP[k]).forEach(function (key) {
+      var el = dc.querySelector(MAP[k][key]); if (!el) return;
+      var r = el.getBoundingClientRect(); if (!r.height) return;
+      if (r.top <= line) {
+        if (!best || r.top > best.r.top) best = { key: key, r: r };
+        if (r.bottom > line && (!bestIn || r.top > bestIn.r.top)) bestIn = { key: key, r: r };
+      }
+    });
+    var b = bestIn || best; if (!b) return { key: 'hero', f: 0, top: true };
+    return { key: b.key, f: Math.max(0, Math.min(1, (line - b.r.top) / b.r.height)), top: w.scrollY < 20 };
+  }
+  /* 글꼴, 사진이 늦게 들어와 높이가 바뀌어도 잠깐 동안 다시 맞춘다. 그 사이 직접 스크롤하면 멈춘다 */
+  function goTo(k, pos) {
+    var w = win(k), dc = doc(k); if (!w || !dc || !pos) return;
+    var stop = false, off = function () { stop = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) { w.addEventListener(e, off, { once: true, passive: true }); });
+    place(k, pos);
+    [80, 250, 600, 1200].forEach(function (t) { setTimeout(function () { if (!stop && st.d === k) place(k, pos); }, t); });
+    try { dc.fonts.ready.then(function () { if (!stop && st.d === k) place(k, pos); }); } catch (e) {}
+  }
+  function place(k, pos) {
+    var w = win(k), dc = doc(k); if (!w || !dc) return;
+    var y = 0;
+    if (!pos.top) {
+      var el = dc.querySelector(MAP[k][pos.key]);
+      if (el) { var r = el.getBoundingClientRect(); y = r.top + w.scrollY + r.height * pos.f - w.innerHeight * 0.3; }
+    }
+    var h = dc.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = 'auto';
+    w.scrollTo(0, Math.max(0, y));
+    h.style.scrollBehavior = sb;
+  }
+
+  function applyTone(k) {
+    if (k === 'old') return;
+    var dc = doc(k); if (dc) dc.documentElement.setAttribute('data-tone', st.tone);
+  }
+
+  function show(k) {
+    var prev = st.d, pos = (prev !== k && ready[prev]) ? where(prev) : null;
+    st.d = k;
+    var load = d.getElementById('load'); if (!ready[k]) load.classList.remove('off');
+    whenReady(k, function () {
+      if (st.d !== k) return;
+      if (pos) goTo(k, pos);
+      Object.keys(F).forEach(function (x) { F[x].classList.toggle('on', x === k); });
+      try { F[k].contentWindow.focus(); } catch (e) {}
+      load.classList.add('off');
+    });
+    ui(); save();
+  }
+
+  function setTone(t) {
+    if (t === st.tone) return;
+    st.tone = t;
+    applyTone('s1'); applyTone('s2');
+    /* 이전 디자인은 색감마다 파일이 달라 다시 불러오고, 보던 자리를 되찾는다 */
+    if (F.old.src) {
+      var pos = ready.old ? where('old') : null;
+      load('old');
+      if (pos) whenReady('old', function () { setTimeout(function () { goTo('old', pos); }, 60); });
+      if (st.d === 'old') { F.old.classList.add('on'); }
+    }
+    ui(); save();
+  }
+
+  function setLay(v) {
+    st.lay = v;
+    whenReady('old', function () { var b = doc('old').querySelector('.pv-sw-seg [data-lay="' + v + '"]'); if (b) b.click(); });
+    ui(); save();
+  }
+  function toggleClean() {
+    st.clean = !st.clean;
+    whenReady('old', function () { var b = doc('old').getElementById('pv-clean'); if (b) b.click(); });
+    ui(); save();
+  }
+
+  function ui() {
+    d.querySelectorAll('#des button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-d') === st.d ? 'true' : 'false'); });
+    d.querySelectorAll('#tone button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === st.tone ? 'true' : 'false'); });
+    d.querySelectorAll('#lay button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-lay') === st.lay ? 'true' : 'false'); });
+    d.getElementById('clean').setAttribute('aria-pressed', st.clean ? 'true' : 'false');
+    d.getElementById('sub').hidden = st.d !== 'old';
+    d.getElementById('cur').textContent = NAME[st.d] + ', ' + (st.tone === 'bronze' ? '브론즈' : '모노');
+    d.title = '트리니티원 디자인 비교 | ' + NAME[st.d];
+  }
+  function save() {
+    var u = new URL(location.href), p = u.searchParams;
+    p.set('d', st.d);
+    if (st.tone === 'bronze') p.set('tone', 'bronze'); else p.delete('tone');
+    if (st.lay !== 'old') p.set('lay', st.lay); else p.delete('lay');
+    if (st.clean) p.set('clean', '1'); else p.delete('clean');
+    history.replaceState(null, '', u);
+  }
+
+  d.querySelectorAll('#des button').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-d')); }); });
+  d.querySelectorAll('#tone button').forEach(function (b) { b.addEventListener('click', function () { setTone(b.getAttribute('data-t')); }); });
+  d.querySelectorAll('#lay button').forEach(function (b) { b.addEventListener('click', function () { setLay(b.getAttribute('data-lay')); }); });
+  d.getElementById('clean').addEventListener('click', toggleClean);
+  d.getElementById('fold').addEventListener('click', function () {
+    var m = d.getElementById('dk').classList.toggle('min');
+    this.setAttribute('aria-label', m ? '버튼 펼치기' : '버튼 접기');
+  });
+  d.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    if (e.key === '1') show('old'); else if (e.key === '2') show('s1'); else if (e.key === '3') show('s2');
+  });
+
+  /* 보는 디자인을 먼저 불러오고, 나머지는 그 뒤에 */
+  load(st.d);
+  whenReady(st.d, function () {
+    F[st.d].classList.add('on');
+    setTimeout(function () { Object.keys(F).forEach(function (k) { if (!F[k].src) load(k); }); }, 300);
+  });
+  ui(); save();
+})();
+</script>
+</body>
+</html>

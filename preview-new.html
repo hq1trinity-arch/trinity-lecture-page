@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- PREVIEW: 시안1(2026-12-22). 검색 노출 차단, 사이트맵 제외. 참고: Stripe Press(책 표지, 읽는 흐름), Fora(큰 인물 사진), Increase(장부형 숫자, 시간표), Clou(사진 갤러리) -->
 <meta name="robots" content="noindex, nofollow">
+<script>/* 비교 화면(preview-design.html) 안에서는 자체 스위처를 숨기고, 따로 열면 비교 화면으로 보낸다(?solo=1 이면 그대로) */(function(){var q=new URLSearchParams(location.search);if(window.top!==window.self){document.documentElement.classList.add('in-host');return}if(q.get('solo')==='1')return;var t=q.get('tone')==='bronze',u='preview-design.html?d=s1'+(t?'&tone=bronze':'');location.replace(u+location.hash)})();</script>
+<style>html.in-host .pv,html.in-host .pv-sw,html.in-host .pv-banner{display:none!important}</style>
 <title>트리니티원 시안1</title>
 <meta name="description" content="세무사, 회계사, 변호사, 노무사 등 다양한 전문가들이 보험 컨설턴트와 한 팀으로 법인 대표를 만나는 조직입니다">
 <link rel="icon" href="assets/trinity-one-logo.png">
