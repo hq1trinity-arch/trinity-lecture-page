@@ -211,6 +211,20 @@ button{font:inherit;color:inherit}
 .person .nm{font-size:24px;font-weight:800;letter-spacing:-0.04em}
 .person .role{margin-top:4px;font-size:14px;font-weight:700;color:var(--acc)}
 .person .bio{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13.5px;line-height:1.6;color:var(--fg-2)}
+/* 두 단: 대표와 사업단장은 위, 지점장은 아래 작은 가로 카드 */
+.mem-wrap{margin:56px auto 0;max-width:var(--wide);padding:0 var(--gut)}
+.mem-wrap[hidden]{display:none}
+.mem-lb{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:800;color:var(--fg-2);letter-spacing:-0.01em}
+.mem-lb::before,.mem-lb::after{content:"";flex:1;height:1px;background:var(--line)}
+.mems{display:grid;gap:10px;margin-top:22px}
+.mems .person{width:auto;max-width:none;display:grid;grid-template-columns:104px 1fr;scroll-snap-align:none}
+.mems .person .ph{position:relative;aspect-ratio:auto;height:100%;min-height:128px}
+.mems .person .ph img{position:absolute;left:0;top:0;width:100%;height:122%;object-position:50% 0}
+.mems .person .t{padding:16px 18px;align-self:center}
+.mems .person .nm{font-size:20px}
+.mems .person .role{font-size:13px}
+.mems .person .bio{margin-top:10px;padding-top:10px;font-size:13px;line-height:1.55}
+@media (min-width:900px){ .mem-wrap{margin-top:72px} .mems{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px} .mems .person{grid-template-columns:132px 1fr} .mems .person .ph{min-height:160px} }
 .ppl-nav{display:flex;align-items:center;gap:12px;margin:16px auto 0;padding:0 var(--gut);max-width:420px}
 .ppl-nav .bar{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
 .ppl-nav .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--acc)}
@@ -446,6 +460,7 @@ footer .sns svg{width:16px;height:16px}
 .pv-panel .t{font-size:12px;font-weight:800;color:#666}
 .pv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px;padding:3px;border-radius:12px;background:#f2f2f2}
 .pv-seg.two{grid-template-columns:1fr 1fr}
+.pv-seg.three{grid-template-columns:repeat(3,1fr)}
 .pv-seg button,.pv-seg a{display:flex;align-items:center;justify-content:center;height:34px;border:0;border-radius:9px;background:transparent;color:#555;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none}
 .pv-seg [aria-pressed="true"]{background:#111;color:#fff}
 .pv-note{font-size:12px;line-height:1.5;color:#777}
@@ -568,14 +583,15 @@ footer .sns svg{width:16px;height:16px}
   </div>
   <!-- 강경연, 김재민 카드는 2026-10-18 사용자 요청으로 숨김(삭제 아님). 다시 보이려면 hidden 을 지운다 -->
   <ul class="people" id="people">
-    <li class="person rv"><div class="ph"><img src="assets/people/kang-sinwoo.jpg" width="600" height="720" alt="강신우" loading="lazy"></div><div class="t"><p class="nm">강신우</p><p class="role">CFA | 대표</p><p class="bio"><span>트리니티원 대표</span><span>연세대학교 졸업</span><span>CFA Level 3 Candidate</span><span>CFP 자격인증자</span><span>투자자산운용사</span></p></div></li>
-    <li class="person rv"><div class="ph"><img src="assets/people/kim-hongkwon.jpg" width="600" height="720" alt="김홍권" loading="lazy"></div><div class="t"><p class="nm">김홍권</p><p class="role"><span class="nw">회계사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>회계법인베율 상무</span><span>서울대학교 졸업</span><span>前 삼일회계법인 Assurance</span><span>前 삼일회계법인 Tax</span><span>前 안진회계법인 Tax(가업승계)</span></p></div></li>
-    <li class="person rv"><div class="ph"><img src="assets/people/lee-juhyun.jpg" width="600" height="720" alt="이주현" loading="lazy"></div><div class="t"><p class="nm">이주현</p><p class="role"><span class="nw">세무사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>세무법인 엑스퍼트 창원점 대표</span><span>前 세무법인세종 다온지점 대표</span><span>前 창원세무서 세무상담 위원</span><span>저서 「공짜로는 알 수 없는 절세비법(병의원편)」</span><span>저서 「무조건 써먹는 세금상식」</span></p></div></li>
-    <li class="person" data-hid hidden><div class="ph"><img src="assets/people/kang-kyungyeon.jpg" width="600" height="720" alt="강경연" loading="lazy"></div><div class="t"><p class="nm">강경연</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무법인 청년들 대표</span><span>부산지방세무사회 청년세무사 위원</span><span>부산세무사고시회 연구연수부 이사</span></p></div></li>
-    <li class="person rv"><div class="ph"><img src="assets/people/heo-dogon.jpg" width="600" height="720" alt="허도곤" loading="lazy"></div><div class="t"><p class="nm">허도곤</p><p class="role">세무사 | 지점장</p><p class="bio"><span>허도곤세무회계사무소 대표</span><span>국세공무원 16년 근무</span><span>국세청 조사팀장 출신</span></p></div></li>
-    <li class="person" data-hid hidden><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
+    <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/kang-sinwoo.jpg" width="600" height="720" alt="강신우" loading="lazy"></div><div class="t"><p class="nm">강신우</p><p class="role">CFA | 대표</p><p class="bio"><span>트리니티원 대표</span><span>연세대학교 졸업</span><span>CFA Level 3 Candidate</span><span>CFP 자격인증자</span><span>투자자산운용사</span></p></div></li>
+    <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/kim-hongkwon.jpg" width="600" height="720" alt="김홍권" loading="lazy"></div><div class="t"><p class="nm">김홍권</p><p class="role"><span class="nw">회계사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>회계법인베율 상무</span><span>서울대학교 졸업</span><span>前 삼일회계법인 Assurance</span><span>前 삼일회계법인 Tax</span><span>前 안진회계법인 Tax(가업승계)</span></p></div></li>
+    <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/lee-juhyun.jpg" width="600" height="720" alt="이주현" loading="lazy"></div><div class="t"><p class="nm">이주현</p><p class="role"><span class="nw">세무사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>세무법인 엑스퍼트 창원점 대표</span><span>前 세무법인세종 다온지점 대표</span><span>前 창원세무서 세무상담 위원</span><span>저서 「공짜로는 알 수 없는 절세비법(병의원편)」</span><span>저서 「무조건 써먹는 세금상식」</span></p></div></li>
+    <li data-tier="mem" class="person" data-hid hidden><div class="ph"><img src="assets/people/kang-kyungyeon.jpg" width="600" height="720" alt="강경연" loading="lazy"></div><div class="t"><p class="nm">강경연</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무법인 청년들 대표</span><span>부산지방세무사회 청년세무사 위원</span><span>부산세무사고시회 연구연수부 이사</span></p></div></li>
+    <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/heo-dogon.jpg" width="600" height="720" alt="허도곤" loading="lazy"></div><div class="t"><p class="nm">허도곤</p><p class="role">세무사 | 지점장</p><p class="bio"><span>허도곤세무회계사무소 대표</span><span>국세공무원 16년 근무</span><span>국세청 조사팀장 출신</span></p></div></li>
+    <li data-tier="mem" class="person" data-hid hidden><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
   </ul>
   <div class="ppl-nav" aria-hidden="true"><span class="bar"><i id="ppl-bar"></i></span><span class="c" id="ppl-cnt"></span></div>
+  <div class="mem-wrap" id="mem-wrap" hidden><p class="mem-lb">지점장</p><ul class="mems" id="mems"></ul></div>
   <div class="in">
     <div class="stats" id="stats">
       <div class="stat rv"><p class="k">누적 공동 컨설팅</p><p class="v"><span class="n" data-count="700">700</span><span class="u">건 이상</span></p><p class="note">전문직 컨설턴트와 일반 설계사의 공동 케이스 누적</p></div>
@@ -931,6 +947,7 @@ footer .sns svg{width:16px;height:16px}
     <p class="t">색감</p>
     <div class="pv-seg two" role="group" aria-label="색감 고르기"><button type="button" data-tone="mono">모노 블랙</button><button type="button" data-tone="bronze">블랙 + 브론즈</button></div>
     <p class="t">멤버</p>
+    <div class="pv-seg three" role="group" aria-label="멤버 배치"><button type="button" data-tier-mode="auto" aria-pressed="true">자동</button><button type="button" data-tier-mode="one" aria-pressed="false">한 묶음</button><button type="button" data-tier-mode="two" aria-pressed="false">두 단</button></div>
     <div class="pv-seg two" role="group" aria-label="숨긴 멤버 보기"><button type="button" data-hidm="0" aria-pressed="true">지금 공개 인원</button><button type="button" data-hidm="1" aria-pressed="false">숨긴 멤버 포함</button></div>
     <a class="pv-cmp" href="preview-design.html?d=s2">처음 시안2와 비교하기</a>
     <p class="pv-note">시안2를 따로 떼어 다듬는 작업본이에요</p>
@@ -1040,7 +1057,13 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
 
   /* 멤버: 보이는 인원 수로 칸 수를 정하고, 휴대폰은 넘긴 만큼 선이 찬다 */
   var ppl = d.getElementById('people'), pbar = d.getElementById('ppl-bar'), pcnt = d.getElementById('ppl-cnt');
+  var mems = d.getElementById('mems'), memWrap = d.getElementById('mem-wrap'), tierMode = 'auto';
   function pplLayout() {
+    /* 지점장이 2명 이상 보이면 두 단(자동). 미리보기 메뉴에서 한 묶음, 두 단을 고정해 볼 수 있다 */
+    var mv = d.querySelectorAll('.person[data-tier="mem"]:not([hidden])').length;
+    var two = tierMode === 'two' || (tierMode === 'auto' && mv >= 2);
+    each('.person[data-tier="mem"]', function (li) { (two ? mems : ppl).appendChild(li); });
+    memWrap.hidden = !two;
     var n = ppl.querySelectorAll('.person:not([hidden])').length;
     var c = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : 4;
     ppl.style.setProperty('--cols', c); ppl.setAttribute('data-cols', c);
@@ -1053,6 +1076,13 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   ppl.addEventListener('scroll', pplScroll, { passive: true });
   addEventListener('resize', pplScroll);
   pplLayout();
+  each('[data-tier-mode]', function (b) {
+    b.addEventListener('click', function () {
+      tierMode = b.getAttribute('data-tier-mode');
+      each('[data-tier-mode]', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      pplLayout();
+    });
+  });
   /* 미리보기 전용: 숨긴 멤버를 잠깐 보이게 한다(카드는 지우지 않고 hidden만 끄고 켠다) */
   each('[data-hidm]', function (b) {
     b.addEventListener('click', function () {
