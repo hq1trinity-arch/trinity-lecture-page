@@ -152,7 +152,8 @@ button{font:inherit;color:inherit}
 .card{position:sticky;top:84px;border-radius:var(--r);border:1px solid var(--line);padding:30px 24px 32px;display:grid;gap:22px;background:var(--tile);box-shadow:0 -20px 40px -20px rgba(0,0,0,.6)}
 .card:nth-child(2){top:100px;background:var(--tile-2)}
 .card:nth-child(3){top:116px;background:linear-gradient(160deg,var(--tile-2),var(--tile));border-color:var(--acc)}
-.card .no{font-size:14px;font-weight:800;color:var(--acc)}
+.card .no{display:block;font-size:clamp(104px,15vw,232px);font-weight:900;line-height:.8;letter-spacing:-0.07em;color:var(--acc);font-variant-numeric:tabular-nums;margin-left:-0.04em}
+.card h3{margin-top:22px!important}
 .card h3{margin-top:10px;font-size:clamp(28px,3.4vw,46px);font-weight:800;letter-spacing:-0.045em;line-height:1.22}
 .card h3 em{font-style:normal;color:var(--acc)}
 .card .key{font-weight:800;line-height:1.6}
