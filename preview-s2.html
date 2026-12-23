@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="ko" data-tone="mono">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PREVIEW: 시안2 디벨롭(2026-12-23). 비교 화면에서 떼어 낸 시안2 작업본. 검색 노출 차단, 사이트맵 제외
+     원래 시안2(preview-new2.html)는 비교 화면에 그대로 두고, 여기서 다듬는다 -->
+<meta name="robots" content="noindex, nofollow">
+
+<title>트리니티원 시안2 디벨롭</title>
+<meta name="description" content="세무사, 회계사, 변호사, 노무사 등 다양한 전문가들이 보험 컨설턴트와 한 팀으로 법인 대표를 만나는 조직입니다">
+<link rel="icon" href="assets/trinity-one-logo.png">
+<script>(function(){var t=new URLSearchParams(location.search).get('tone');if(t==='bronze')document.documentElement.setAttribute('data-tone','bronze')})();</script>
+<style>
+@font-face{font-family:'Pretendard';src:url('assets/fonts/PretendardVariable.woff2') format('woff2-variations');font-weight:100 900;font-display:swap}
+:root{
+  --bg:#0B0B0E;--bg-2:#121217;--tile:#17171D;--tile-2:#1F1F27;--line:rgba(255,255,255,.09);--line-2:rgba(255,255,255,.16);
+  --fg:#F4F4F6;--fg-2:#B9B9C2;--fg-3:#7D7D88;
+  --acc:#A48BFF;--acc-deep:#4A1BD0;--acc-bg:rgba(164,139,255,.12);--acc-glow:rgba(124,92,255,.22);
+  --light:#F4F4F6;--light-ink:#111114;
+  --kakao:#FEE500;--kakao-ink:#191600;
+  --wide:1240px;--gut:20px;--r:28px;--r-s:18px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-tone="bronze"]{
+  --bg:#0D0C0B;--bg-2:#141311;--tile:#1A1816;--tile-2:#23201D;
+  --fg:#F5F2ED;--fg-2:#BDB6AC;--fg-3:#857D73;
+  --acc:#C8A57A;--acc-deep:#8C6A45;--acc-bg:rgba(200,165,122,.12);--acc-glow:rgba(200,165,122,.16);
+  --light:#F5F2ED;--light-ink:#141210;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:16px;line-height:1.7;letter-spacing:-0.2px;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit}
+.nw{white-space:nowrap}
+.d-br{display:none}
+@media (min-width:900px){ .d-br{display:inline} :root{--gut:40px} body{font-size:17px} }
+.in{width:100%;max-width:var(--wide);margin:0 auto;padding:0 var(--gut)}
+.js .rv{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){ .js .rv{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;font-weight:700;color:var(--fg-2)}
+.pill i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.h2{font-size:clamp(32px,4.8vw,64px);font-weight:800;letter-spacing:-0.045em;line-height:1.15}
+.h2 em{font-style:normal;color:var(--acc)}
+.lead{margin-top:18px;color:var(--fg-2);font-size:clamp(16px,1.5vw,19px)}
+.sec{padding:96px 0}
+.sec-head{text-align:center;display:flex;flex-direction:column;align-items:center}
+.sec-head .pill{margin-bottom:20px}
+@media (min-width:900px){ .sec{padding:150px 0} }
+
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;background:var(--kakao);color:var(--kakao-ink);
+  font-size:17px;font-weight:800;letter-spacing:-0.3px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(254,229,0,.45)}
+.cta svg{width:20px;height:20px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 24px;border-radius:999px;border:1px solid var(--line-2);font-weight:700;text-decoration:none;color:var(--fg)}
+.ghost svg{width:14px;height:14px}
+.ghost:hover{background:rgba(255,255,255,.06)}
+
+/* 위 띠 */
+.top{position:fixed;left:0;right:0;top:0;z-index:40;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.solid{background:rgba(11,11,14,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+:root[data-tone="bronze"] .top.solid{background:rgba(13,12,11,.78)}
+.top .in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.top img{height:24px;width:auto}
+.top .prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--acc);opacity:0;transition:opacity .3s}
+.top.solid .prog{opacity:1}
+.top nav a.on{background:rgba(255,255,255,.09);color:var(--fg)}
+.d-only{display:none}
+@media (min-width:900px){ .d-only{display:inline} }
+.top nav{display:none;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03)}
+.top nav a{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--fg-2);text-decoration:none}
+.top nav a:hover{background:rgba(255,255,255,.07);color:var(--fg)}
+.top .mini{height:38px;padding:0 16px;font-size:14px}
+.top .mini svg{width:16px;height:16px}
+@media (min-width:1000px){ .top nav{display:flex} }
+
+/* 1. 첫 화면: 사진 배경 위 가운데 정렬 + 직역 흐름 */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:120px 0 0}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.5);transform:scale(1.08);animation:zoom 14s var(--ease) forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,rgba(0,0,0,.15),var(--bg) 78%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%)}
+.hero .in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{margin-top:26px;font-weight:800;letter-spacing:-0.05em;line-height:1.08}
+.hero h1 .a{display:block;font-size:clamp(52px,9vw,124px);font-weight:900;letter-spacing:-0.055em}
+.hero h1 .b{display:block;margin-top:14px;font-size:clamp(26px,4vw,52px);color:var(--fg-2)}
+.hero h1 .b em{font-style:normal;color:var(--fg)}
+.hero .id{margin-top:26px;max-width:720px;color:var(--fg-2);font-size:clamp(16px,1.6vw,19px)}
+.hero .act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.hero .now{margin-top:16px;font-size:14px;font-weight:700;color:var(--fg-3)}
+.jobs{position:relative;margin-top:72px;border-top:1px solid var(--line);padding:22px 0 28px}
+.jobs .in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.jobs .lb{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--fg-3)}
+.jobs ul{display:grid;grid-template-columns:repeat(6,auto);justify-content:center}
+.jobs li{padding:0 26px;font-size:16px;font-weight:700;letter-spacing:-0.02em;color:var(--fg-2);white-space:nowrap;text-align:center;border-left:1px solid var(--line-2)}
+.jobs li:first-child{border-left:0}
+@media (max-width:720px){
+  .jobs ul{grid-template-columns:repeat(3,1fr);width:100%;max-width:360px;row-gap:12px}
+  .jobs li{padding:0 8px;font-size:15px}
+  .jobs li:nth-child(3n+1){border-left:0}
+}
+@media (prefers-reduced-motion:reduce){ .hero .bg img{animation:none} }
+
+/* 2. 독백: 메모장 카드에 한 줄씩 적힌다 */
+.note-sec .grid{display:grid;gap:40px;align-items:center}
+.note-sec .strap{color:var(--acc);font-weight:800;font-size:15px}
+.note-sec .h2{margin-top:12px}
+.memo{position:relative;border-radius:var(--r);background:var(--light);color:var(--light-ink);padding:22px 22px 30px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.memo .bar{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(0,0,0,.08);font-size:13px;font-weight:700;color:rgba(0,0,0,.45)}
+.memo .bar span:first-child{display:flex;gap:6px}
+.memo .bar i{width:10px;height:10px;border-radius:50%;background:rgba(0,0,0,.14)}
+.memo ol{margin-top:18px;display:grid;gap:14px}
+.memo li{font-size:clamp(17px,1.7vw,20px);font-weight:600;line-height:1.55;letter-spacing:-0.03em;opacity:.12;transform:translateY(6px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.memo li.on{opacity:1;transform:none}
+.memo li.call{padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.05)}
+.memo li.call small{display:block;font-size:12px;font-weight:800;color:rgba(0,0,0,.45);letter-spacing:0}
+.memo li.call b{display:block;margin-top:4px;font-weight:800}
+.memo li.last{margin-top:8px;font-size:clamp(30px,3.6vw,44px);font-weight:900;letter-spacing:-0.05em;color:var(--acc-deep)}
+.memo .caret{display:inline-block;width:2px;height:1em;margin-left:4px;vertical-align:-2px;background:var(--acc-deep);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (min-width:900px){ .note-sec .grid{grid-template-columns:5fr 6fr;gap:80px} .memo{padding:28px 34px 40px} }
+
+/* 3. 시장 변화: 숫자 타일 묶음 */
+.bento{display:grid;gap:12px;margin-top:48px}
+.tile{position:relative;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);padding:26px 24px 28px;overflow:hidden}
+.tile h3{font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.4}
+.tile p{margin-top:10px;color:var(--fg-2);font-size:15.5px}
+.tile .src{margin-top:14px;font-size:12.5px;color:var(--fg-3);line-height:1.5}
+.tile .big{display:block;font-size:clamp(64px,8vw,112px);font-weight:900;letter-spacing:-0.06em;line-height:1;color:var(--fg)}
+.tile .big small{font-size:.38em;letter-spacing:-0.03em;margin-left:4px;color:var(--acc)}
+.tile.hl{background:linear-gradient(160deg,var(--tile-2),var(--tile));}
+.tile.glow::before{content:"";position:absolute;right:-30%;top:-40%;width:80%;height:120%;background:radial-gradient(closest-side,var(--acc-glow),transparent);pointer-events:none}
+.shift{margin-top:16px;color:var(--fg-3);font-weight:600}
+.shift b{display:block;margin-top:4px;color:var(--fg);font-size:clamp(18px,2vw,22px)}
+@media (min-width:900px){
+  .bento.m{grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(150px,auto);gap:16px;margin-top:72px}
+  .bento.m .t1{grid-column:span 4;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;padding:36px}
+  .bento.m .t2{grid-column:span 2;grid-row:span 2}
+  .bento.m .t3{grid-column:span 3}
+  .bento.m .t4{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between}
+}
+
+/* 4. 가치: 스크롤하면 위로 쌓이는 카드 */
+.stack{margin-top:56px;display:grid;gap:18px}
+.card{position:sticky;top:84px;border-radius:var(--r);border:1px solid var(--line);padding:30px 24px 32px;display:grid;gap:22px;background:var(--tile);box-shadow:0 -20px 40px -20px rgba(0,0,0,.6)}
+.card:nth-child(2){top:100px;background:var(--tile-2)}
+.card:nth-child(3){top:116px;background:linear-gradient(160deg,var(--tile-2),var(--tile));border-color:var(--acc)}
+.card .no{font-size:14px;font-weight:800;color:var(--acc)}
+.card h3{margin-top:10px;font-size:clamp(28px,3.4vw,46px);font-weight:800;letter-spacing:-0.045em;line-height:1.22}
+.card h3 em{font-style:normal;color:var(--acc)}
+.card .key{font-weight:800;line-height:1.6}
+.card .d{margin-top:10px;color:var(--fg-2)}
+.card .art{display:flex;gap:10px;align-items:flex-end;height:90px}
+.card .art span{flex:1;border-radius:14px;background:var(--acc-bg);border:1px solid var(--line)}
+.card .art span.on{background:var(--acc);border-color:transparent}
+@media (min-width:900px){
+  .stack{margin-top:80px;gap:28px}
+  .card{grid-template-columns:6fr 5fr;align-items:end;min-height:420px;padding:48px 52px}
+  .card .art{height:140px;grid-column:2;grid-row:1}
+  .card .txt2{grid-column:2}
+  .card .txt1{grid-row:1 / span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+}
+
+/* 공동 케이스: 연결 그림 */
+.case{margin-top:24px;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);display:grid;overflow:hidden}
+.case .net{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:30px 24px;background:radial-gradient(80% 80% at 50% 100%,var(--acc-bg),transparent)}
+.case .node{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:14px;font-weight:700;color:var(--fg-2)}
+.case .node b{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;border:1px solid var(--line-2);font-size:13px;font-weight:800;color:var(--fg);background:var(--tile-2)}
+.case .node.c{grid-column:1 / -1}
+.case .node.c b{width:78px;height:78px;background:var(--acc);border-color:transparent;color:var(--bg)}
+.case .x{grid-column:1 / -1;text-align:center;color:var(--fg-3);font-size:13px;font-weight:700}
+.case .body{padding:28px 24px 32px}
+.case .tag{color:var(--acc);font-weight:800;font-size:14px}
+.case h3{margin-top:10px;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-0.04em;line-height:1.3}
+.case p{margin-top:12px;color:var(--fg-2)}
+.case .hl{color:var(--fg);font-weight:700}
+.center{display:flex;justify-content:center;margin-top:48px}
+@media (min-width:900px){ .case{grid-template-columns:5fr 6fr;margin-top:28px} .case .net{padding:48px 40px} .case .body{padding:52px 52px;align-self:center} }
+
+/* 5. 멤버: 옆으로 넘기는 카드 */
+.people{display:flex;gap:12px;margin-top:48px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 8px;scrollbar-width:none}
+.people::-webkit-scrollbar{display:none}
+.person{flex:none;width:78%;max-width:300px;scroll-snap-align:center;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);overflow:hidden}
+.person .ph{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(180deg,var(--tile-2),var(--tile))}
+.person .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 0;transition:transform .8s var(--ease)}
+.person:hover .ph img{transform:scale(1.04)}
+.person .t{padding:20px 20px 22px}
+.person .nm{font-size:24px;font-weight:800;letter-spacing:-0.04em}
+.person .role{margin-top:4px;font-size:14px;font-weight:700;color:var(--acc)}
+.person .bio{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13.5px;line-height:1.6;color:var(--fg-2)}
+@media (min-width:900px){
+  .people{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;overflow:visible;padding:0;margin:72px auto 0;max-width:var(--wide);padding:0 var(--gut)}
+  .person{width:auto;max-width:none}
+}
+
+/* 성과 */
+.stats{display:grid;gap:12px;margin-top:20px}
+.stat{border-radius:var(--r);padding:30px 26px;background:var(--tile);border:1px solid var(--line);position:relative;overflow:hidden}
+.stat .k{font-weight:700;color:var(--fg-2)}
+.stat .v{display:flex;align-items:baseline;gap:6px;margin-top:6px;white-space:nowrap}
+.stat .n{font-size:clamp(64px,8vw,116px);font-weight:900;letter-spacing:-0.06em;line-height:1;font-variant-numeric:tabular-nums}
+.stat .u{font-size:clamp(18px,2vw,26px);font-weight:800;color:var(--acc)}
+.stat .note{margin-top:10px;font-size:14px;color:var(--fg-3)}
+.stat::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:1px solid var(--line-2);box-shadow:0 0 0 30px rgba(255,255,255,.015),0 0 0 60px rgba(255,255,255,.01)}
+@media (min-width:900px){ .stats{grid-template-columns:1fr 1fr;gap:16px;margin-top:28px} .stat{padding:44px 44px} }
+
+/* 6. 후기: 직역을 고르면 바뀐다 */
+.rv-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:44px}
+.rv-nav .chip{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:15px;font-weight:800}
+.rv-nav .ctl{display:flex;align-items:center;gap:8px}
+.rv-nav .ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:none;color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rv-nav .ctl button:hover{background:rgba(255,255,255,.06)}
+.rv-nav svg{width:16px;height:16px}
+.rv-nav .cnt{min-width:58px;text-align:center;font-size:14px;font-weight:800;color:var(--fg-3);font-variant-numeric:tabular-nums}
+.voice.in{animation:vin .5s var(--ease)}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.voice{margin-top:16px;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);padding:30px 24px 32px;display:grid;gap:22px}
+.voice[hidden]{display:none}
+.voice .lab{font-size:13px;font-weight:800;color:var(--fg-3)}
+.voice .bf{margin-top:8px;font-size:clamp(18px,2vw,24px);font-weight:700;color:var(--fg-3);letter-spacing:-0.03em;line-height:1.45}
+.voice .af{margin-top:8px;font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-0.045em;line-height:1.3}
+.voice .lab.a{color:var(--acc)}
+.voice .tx{color:var(--fg-2);padding-top:20px;border-top:1px solid var(--line)}
+.voice .bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.voice .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.voice .bar i.run{width:100%;transition:width 7s linear}
+@media (min-width:900px){
+  .rv-nav{margin-top:56px}
+  .voice{grid-template-columns:1fr 1.4fr;column-gap:56px;padding:52px 56px}
+  .voice .tx,.voice .bar{grid-column:1 / -1}
+}
+
+/* 7. 세미나: 사진 타일 묶음 */
+.bento.s{margin-top:48px}
+@media (max-width:899px){ .bento.s{grid-template-columns:1fr 1fr} .bento.s>*{grid-column:span 2} .bento.s .a3,.bento.s .a4{grid-column:span 1;min-height:210px} .bento.s .a4 img{object-position:50% 0} }
+.ph-tile{border-radius:var(--r);overflow:hidden;background:var(--tile);min-height:220px;position:relative}
+.ph-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.ph-tile:hover img{transform:scale(1.04)}
+.intro .big-q{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-0.04em;line-height:1.35}
+.intro p{margin-top:12px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.topics li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--fg)}
+.next-t .k{font-size:13px;font-weight:800;color:var(--acc)}
+.next-t .meta{display:flex;gap:8px;margin-top:12px}
+.next-t .meta span{padding:4px 10px;border-radius:999px;background:var(--acc-bg);font-size:13px;font-weight:700;color:var(--fg-2)}
+.next-t .t{margin-top:14px;font-size:22px;font-weight:800;letter-spacing:-0.03em}
+.next-t .w{margin-top:4px;color:var(--fg-2);font-size:15px}
+.next-t .btn{display:flex;align-items:center;justify-content:center;height:46px;margin-top:18px;border-radius:999px;border:1px dashed var(--line-2);color:var(--fg-3);font-size:14px;font-weight:700;text-decoration:none}
+.act-t{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.act-t .cta,.act-t .ghost{width:100%}
+@media (min-width:900px){
+  .bento.s{grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(120px,auto);gap:16px;margin-top:72px}
+  .bento.s .a1{grid-column:span 7;grid-row:span 3}
+  .bento.s .a2{grid-column:span 5;grid-row:span 3;padding:36px}
+  .bento.s .a3{grid-column:span 4;grid-row:span 2}
+  .bento.s .a4{grid-column:span 3;grid-row:span 2}
+  .bento.s .a5{grid-column:span 5;grid-row:span 2;padding:32px}
+  .bento.s .a6{grid-column:span 8;grid-row:span 2;padding:32px}
+  .bento.s .a7{grid-column:span 4;grid-row:span 2;padding:32px}
+}
+.survey{margin-top:80px}
+.survey .q{display:flex;align-items:center;gap:10px;margin-top:28px;font-size:17px;font-weight:800}
+.survey .q b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--acc-bg);color:var(--acc);font-size:13px}
+.svl{display:flex;gap:10px;margin-top:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.svl::-webkit-scrollbar{display:none}
+.svl li{flex:none;width:78%;scroll-snap-align:start;padding:20px;border-radius:var(--r-s);border:1px solid var(--line);font-size:15px;line-height:1.65;color:var(--fg-2);background:var(--bg-2)}
+@media (min-width:900px){ .svl{display:block;columns:3;column-gap:14px;overflow:visible} .svl li{width:auto;break-inside:avoid;margin-bottom:14px} }
+
+/* 사례 틀 */
+.cases{display:grid;gap:12px;margin-top:48px}
+.cases li{border-radius:var(--r);border:1px dashed var(--line-2);padding:24px}
+.cases .tg{font-size:13px;font-weight:800;color:var(--acc)}
+.cases dl{display:grid;gap:12px;margin-top:14px}
+.cases dt{font-size:12px;font-weight:800;color:var(--fg-3)}
+.sk{display:block;height:11px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:8px}
+.slot{display:inline-block;padding:2px 8px;border-radius:6px;background:#FFF2B3;color:#5A4A00;font-size:13px;font-weight:700}
+@media (min-width:900px){ .cases{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:72px} }
+
+/* 8. 시스템: 스크롤에 따라 차오르는 고도계 */
+.alti{display:grid;gap:40px;margin-top:48px}
+.alti .rail{position:relative;padding-left:34px}
+.alti .rail::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.alti .fill{position:absolute;left:8px;top:6px;width:2px;height:0;background:var(--acc);transition:height .2s linear}
+.lv{position:relative;padding:4px 0 34px}
+.lv:last-child{padding-bottom:0}
+.lv::before{content:"";position:absolute;left:-32px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);transition:border-color .3s,background .3s}
+.lv.on::before{border-color:var(--acc);background:var(--acc)}
+.lv .st{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--fg-3)}
+.lv .nm{display:block;margin-top:6px;font-size:clamp(24px,2.6vw,32px);font-weight:900;letter-spacing:-0.02em}
+.lv .cy{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:var(--acc-bg);font-size:13px;font-weight:700;color:var(--acc)}
+.lv p{margin-top:12px;color:var(--fg-2);max-width:560px}
+.alti .sys{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--fg-3)}
+@media (min-width:900px){ .alti{grid-template-columns:5fr 7fr;gap:80px;margin-top:80px} .alti .side{position:sticky;top:120px;align-self:start} .alti .rail{padding-left:48px} .lv{padding-bottom:64px} .lv::before{left:-46px} }
+.gives{display:grid;gap:12px;margin-top:80px}
+.give{border-radius:var(--r);background:var(--tile);border:1px solid var(--line);overflow:hidden}
+.give .shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff;scrollbar-width:none}
+.give .shots::-webkit-scrollbar{display:none}
+.give .shots img{flex:none;width:100%;height:220px;object-fit:contain;padding:14px;scroll-snap-align:center}
+.give .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+.give .bar b{font-size:17px;font-weight:800}
+.give .arr{display:flex;gap:6px}
+.give .arr button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.give .arr svg{width:13px;height:13px}
+.give-more{display:flex;align-items:center;justify-content:center;min-height:64px;border-radius:var(--r);border:1px dashed var(--line-2);color:var(--fg-2);font-weight:700}
+@media (min-width:900px){ .gives{grid-template-columns:repeat(3,1fr);gap:16px} .give-more{grid-column:1 / -1} }
+
+/* 9. BASE CAMP: 5일 시간표, 모바일은 옆으로 넘긴다 */
+.tt{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;margin-top:48px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.tt::-webkit-scrollbar{display:none}
+.day{scroll-snap-align:start;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);padding:24px 22px 26px}
+.day .d{display:inline-flex;height:28px;align-items:center;padding:0 12px;border-radius:999px;background:var(--acc-bg);color:var(--acc);font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.day .t{margin-top:14px;min-height:2.7em;font-size:20px;font-weight:800;letter-spacing:-0.035em;line-height:1.35}
+.day ol{margin-top:16px;display:grid;gap:8px}
+.day li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14.5px;font-weight:700;line-height:1.45}
+.day li b{flex:none;width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:var(--acc-bg);color:var(--acc);font-size:11.5px}
+.tt-hint{margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:var(--fg-3)}
+@media (min-width:900px){ .tt{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;gap:14px;margin-top:72px} .day{padding:24px 18px 22px} .tt-hint{display:none} }
+
+/* 10. 합류 과정 */
+.steps{margin-top:48px;display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;padding:20px;border-radius:var(--r-s);background:var(--tile);border:1px solid var(--line);counter-increment:s}
+.step::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:900;font-size:18px}
+.step.goal{border-style:dashed;background:none}
+.step.goal::before{background:none;border:1.5px dashed var(--fg-3);color:var(--fg-3)}
+.step .s{font-size:19px;font-weight:800;letter-spacing:-0.03em;padding-top:8px}
+.step .s small{margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);font-size:12px;color:var(--fg-3);vertical-align:2px}
+.step p{margin-top:6px;font-size:15px;color:var(--fg-2)}
+.def{margin-top:22px;color:var(--fg-2);font-size:15px}
+.def b{color:var(--fg)}
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(5,1fr);gap:14px;margin-top:72px}
+  .step{grid-template-columns:1fr;padding:26px 22px 30px;min-height:230px;align-content:start}
+}
+.letters{display:grid;gap:12px;margin-top:80px}
+.letters .h{font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-0.045em;line-height:1.25}
+.letter{border-radius:var(--r);background:var(--light);color:var(--light-ink);padding:26px 24px 28px}
+.letter .from{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--acc-deep)}
+.letter .from i{width:28px;height:28px;border-radius:50%;background:var(--acc-deep);opacity:.18}
+.letter p{margin-top:12px;color:rgba(0,0,0,.7)}
+@media (min-width:900px){ .letters{grid-template-columns:4fr 4fr 4fr;gap:16px;margin-top:110px;align-items:start} .letter{padding:32px} }
+
+/* 11. Q&A */
+.qa{max-width:880px;margin:48px auto 0;display:grid;gap:10px}
+.qitem{border-radius:var(--r-s);background:var(--tile);border:1px solid var(--line);transition:border-color .2s}
+.qitem.open{border-color:var(--line-2)}
+.qq{display:grid;grid-template-columns:1fr 28px;gap:14px;align-items:center;width:100%;padding:20px 22px;background:none;border:0;text-align:left;cursor:pointer}
+.qq .t{font-size:clamp(17px,1.6vw,19px);font-weight:700;letter-spacing:-0.03em;line-height:1.45}
+.qq .ic{position:relative;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06)}
+.qq .ic::before,.qq .ic::after{content:"";position:absolute;left:8px;top:13px;width:12px;height:2px;background:var(--fg);transition:transform .3s var(--ease)}
+.qq .ic::after{transform:rotate(90deg)}
+.qq[aria-expanded="true"] .ic::after{transform:rotate(0)}
+.qa-a{padding:0 22px 22px;color:var(--fg-2)}
+.qa-a[hidden]{display:none}
+.draft{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;background:#FFF2B3;color:#5A4A00;font-size:12px;font-weight:700;vertical-align:2px}
+@media (min-width:900px){ .qa{margin-top:72px} }
+
+/* 12. 마무리: 인용 + 행동 */
+.fin{position:relative;overflow:hidden;padding:110px 0 130px;text-align:center}
+.fin .bg{position:absolute;inset:0}
+.fin .bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.35)}
+.fin .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(0,0,0,.25) 30%,rgba(0,0,0,.25) 60%,var(--bg))}
+.fin .in{position:relative}
+.fin blockquote{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-0.03em;line-height:1.5;color:var(--fg-2)}
+.fin figcaption{margin-top:10px;font-size:13px;color:var(--fg-3)}
+.fin h2{margin-top:72px;font-size:clamp(36px,6vw,84px);font-weight:900;letter-spacing:-0.055em;line-height:1.12}
+.fin .lead{margin-left:auto;margin-right:auto}
+.pick{margin:48px auto 0;max-width:820px;padding:28px 22px;border-radius:var(--r);background:rgba(20,20,26,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line)}
+:root[data-tone="bronze"] .pick{background:rgba(26,24,22,.72)}
+.pick .q{font-size:22px;font-weight:800}
+.pick .note{margin-top:6px;font-size:14px;color:var(--fg-3)}
+.pick ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+.pick a{display:flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-weight:800;transition:background .2s,color .2s}
+.pick a:hover{background:var(--fg);color:var(--bg)}
+.fin .cta{margin-top:36px}
+@media (min-width:900px){ .fin{padding:170px 0 190px} .fin h2{margin-top:110px} }
+
+footer{border-top:1px solid var(--line);padding:48px 0 120px;font-size:14px;color:var(--fg-3)}
+footer .in{display:grid;gap:22px}
+footer img{height:26px;width:auto}
+footer .rows{display:grid;gap:4px}
+footer .brand{color:var(--fg);font-weight:700}
+footer a{text-decoration:none}
+footer .legal{display:flex;gap:16px}
+footer .legal button{background:none;border:0;padding:0;color:var(--fg-3);cursor:pointer;font-size:13px}
+footer .sns{display:flex;gap:10px}
+footer .sns a{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line-2);border-radius:50%}
+footer .sns svg{width:16px;height:16px}
+@media (min-width:900px){ footer{padding:64px 0 72px} footer .in{grid-template-columns:1fr auto;align-items:start} }
+
+.sbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(23,23,29,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);transform:translateY(140%);transition:transform .35s var(--ease)}
+.sbar.on{transform:none}
+.sbar .cta{flex:1;height:48px;font-size:16px}
+.sbar .tel{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08)}
+.sbar .tel svg{width:20px;height:20px}
+@media (min-width:900px){ .sbar{display:none} }
+.toast{position:fixed;left:50%;bottom:96px;z-index:60;transform:translate(-50%,20px);opacity:0;padding:14px 18px;border-radius:14px;background:var(--fg);color:var(--bg);font-size:14px;line-height:1.5;white-space:pre-line;text-align:center;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+.legal-dlg{width:min(720px,calc(100% - 24px));max-height:min(82vh,820px);padding:0;border:0;border-radius:18px;color:#111}
+.legal-dlg::backdrop{background:rgba(0,0,0,.6)}
+.legal-dlg .dlg-in{display:flex;flex-direction:column;max-height:inherit}
+.legal-dlg .dlg-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid #eee}
+.legal-dlg .dlg-head h2{font-size:19px}
+.legal-dlg .dlg-x{width:36px;height:36px;border:0;background:none;cursor:pointer}
+.legal-dlg .dlg-x svg{width:18px;height:18px}
+.legal-dlg .dlg-body{overflow:auto;padding:18px 22px 26px;font-size:14px;line-height:1.75;color:#333}
+.legal-dlg .dlg-body h3{margin-top:18px;font-size:15px}
+.legal-dlg .dlg-body ol{list-style:decimal;padding-left:20px;margin-top:6px}
+.legal-dlg .dlg-body p{margin-top:6px}
+
+/* 시안 전용 스위처 */
+.pv{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:50}
+@media (min-width:900px){ .pv{left:20px;bottom:20px} }
+.pv-btn{height:40px;padding:0 14px;border:0;border-radius:999px;background:#FFD84E;color:#191600;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.45)}
+.pv-panel{position:absolute;left:0;bottom:48px;width:270px;padding:14px;border-radius:16px;background:#fff;color:#111;border:1px solid #e5e5e5;box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
+.pv-panel[hidden]{display:none}
+.pv-panel .t{font-size:12px;font-weight:800;color:#666}
+.pv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px;padding:3px;border-radius:12px;background:#f2f2f2}
+.pv-seg.two{grid-template-columns:1fr 1fr}
+.pv-seg button,.pv-seg a{display:flex;align-items:center;justify-content:center;height:34px;border:0;border-radius:9px;background:transparent;color:#555;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none}
+.pv-seg [aria-pressed="true"]{background:#111;color:#fff}
+.pv-note{font-size:12px;line-height:1.5;color:#777}
+.pv-cmp{display:flex;align-items:center;justify-content:center;height:38px;margin-bottom:10px;border-radius:10px;background:#111;color:#fff;font-size:13px;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="top" id="top-bar">
+  <div class="in">
+    <a href="#top" aria-label="맨 위로"><img src="assets/logo-horizontal-light.png" alt="TRINITY ONE" width="640" height="150"></a>
+    <nav aria-label="이 페이지 안 이동"><a href="#w-value">가치</a><a href="#w-team">멤버</a><a href="#w-seminar">세미나</a><a href="#w-summit">시스템</a><a href="#w-join">합류</a><a href="#w-qa">Q&amp;A</a></nav>
+    <a class="cta mini" href="#" data-cta="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>상담</a>
+  </div>
+  <span class="prog" id="prog" aria-hidden="true"></span>
+</header>
+
+<main id="top">
+<!-- 1. 첫 화면 -->
+<section class="hero" id="w-hero">
+  <div class="bg" aria-hidden="true"><img src="assets/photos/seminar-7.jpg" width="1177" height="967" alt=""></div>
+  <div class="in">
+    <span class="pill rv"><i></i>The Only Strategy for the 0.1%</span>
+    <h1 class="rv"><span class="a">트리니티원</span><span class="b"><span class="nw">전문가들이 모여</span> <span class="nw"><em>금융영업의 판</em>을 바꾸다</span></span></h1>
+    <p class="id rv"><span class="nw">세무사, 회계사, 변호사, 노무사 등</span> <span class="nw">다양한 전문가들이</span> <span class="nw">보험 컨설턴트와 한 팀으로</span><br><span class="nw">기업, 대표, 그리고 자산가의</span> <span class="nw">절세부터 승계까지</span> <span class="nw">고객에게 맞는 해법을 제시합니다</span></p>
+    <div class="act rv">
+      <a class="cta" href="#" data-cta="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>트리니티원 멤버십 알아보기</a>
+      <a class="ghost" href="#w-team">멤버 보기</a>
+    </div>
+    <p class="now rv">이제, 당신의 전문성을 트리니티원에서</p>
+  </div>
+  <div class="jobs"><div class="in"><p class="lb">함께하는 전문가</p><ul><li>세무사</li><li>회계사</li><li>변호사</li><li>노무사</li><li>변리사</li><li>보험 컨설턴트</li></ul></div></div>
+</section>
+
+<!-- 2. 독백 -->
+<section class="sec note-sec" aria-labelledby="note-h">
+  <div class="in grid">
+    <div>
+      <p class="strap rv">지금이 전문직의 골든타임</p>
+      <h2 id="note-h" class="h2 rv"><span class="nw">사무실 불을 끄기 전</span><br><span class="nw">이런 생각</span> <span class="nw">해 본 적 없나요?</span></h2>
+    </div>
+    <div class="memo rv" id="memo">
+      <div class="bar"><span><i></i><i></i><i></i></span><span>퇴근 전 메모</span></div>
+      <ol>
+        <li>기장료는 몇 년째 그대로다<br>아니, 솔직히 더 떨어졌다</li>
+        <li><span class="nw">이제는 AI로 기장을 싸게 해 준다는</span> <span class="nw">광고까지 나온다</span></li>
+        <li class="call"><small><span class="nw">몇 년을 함께한 거래처 대표님이</span> <span class="nw">전화를 주셨다</span></small><b><span class="nw">“세무사님은 왜 이런 컨설팅은</span> <span class="nw">안 해 주세요?”</span></b></li>
+        <li><span class="nw">내 거래처를 지키려면</span><br><span class="nw">컨설팅과 금융상품을</span> <span class="nw">제대로 알아야 한다</span></li>
+        <li class="last">이대로는 안 되겠다<span class="caret" aria-hidden="true"></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 시장 변화 -->
+<section class="sec" aria-labelledby="mk-h" style="padding-top:0">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>이제는 판이 바뀌었습니다</span>
+      <h2 id="mk-h" class="h2 rv">전문직의 위기 속<br><em>새로운 기회</em>가 온다</h2>
+      <p class="shift rv"><span class="nw">자격증 인플레이션, AI와 자동화,</span> <span class="nw">그리고 온라인으로 격화되는 무한경쟁</span></p>
+    </div>
+    <div class="bento m">
+      <article class="tile t1 hl glow rv"><div><h3>해마다 늘어나는 세무사</h3><p>세무사 시험은 매년 최소 700명을 합격시키고, 새로 개업하는 사무소가 늘면서 기장 수임은 <span class="nw">가격 경쟁으로</span> <span class="nw">흐르는 중</span></p></div><div><span class="big">700<small>명</small></span><p class="src">출처: 국세청 세무사자격심의위원회 최소합격인원 결정<span class="nw">(2025, 2026년 시험)</span></p></div></article>
+      <article class="tile t2 rv"><h3><span class="nw">AI가 가져가는</span><br class="d-only"> <span class="nw">기장과 신고</span></h3><p>장부 정리와 단순 신고는 자동화 서비스가 빠르게 대신하는 영역, 숫자를 맞추는 일만으로는 거래처가 비용을 낼 이유가 줄어드는 흐름</p></article>
+      <article class="tile t3 rv"><h3>전문가형 설계사의 등장</h3><p>단순 금융상품이 아닌 법인 절세, 상속 영역을 <span class="nw">두루 검토하는 설계사 증가</span><br>세무와 법률 전문가가 한 팀으로 붙는 <b class="nw">패밀리오피스형 자문</b>이 늘어나는 것도 같은 흐름</p></article>
+      <article class="tile t4 glow rv"><div><h3>커지는 자산가 시장</h3><p>순자산 3,000만 달러 이상 서울의 초고액 자산가는 <span class="nw">1년 사이</span></p></div><div><span class="big">36.3<small>% 증가</small></span><p class="src">출처: 알트라타(Altrata), World Ultra Wealth Report 2026(2025년 기준)</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 가치 -->
+<section class="sec" id="w-value" aria-labelledby="val-h" style="background:var(--bg-2)">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>트리니티원의 가치</span>
+      <h2 id="val-h" class="h2 rv">당신의 전문성에<br><em>보다 큰 비즈니스</em>를</h2>
+      <p class="lead rv">고객과 쌓아온 신뢰와 전문성에,<br><span class="nw">트리니티원의 영업 역량과</span> <span class="nw">파트너 네트워크를 더합니다</span></p>
+    </div>
+    <div class="stack">
+      <article class="card">
+        <div class="txt1"><span class="no">01</span><h3>기존 고객에게<br><em>다채로운 제안</em>을</h3></div>
+        <div class="art" aria-hidden="true"><span style="height:40%"></span><span style="height:55%"></span><span style="height:70%"></span><span class="on" style="height:100%"></span></div>
+        <div class="txt2"><p class="key">가업승계, 가족법인, 투자조합, <span class="nw">사내근로복지기금 + @</span></p><p class="d">세무기장, 노무자문, 법률자문을 넘어,<br><span class="nw">고객에게 제안할 수 있는 대안이</span> <span class="nw">더욱 다양해집니다</span></p></div>
+      </article>
+      <article class="card">
+        <div class="txt1"><span class="no">02</span><h3>전문성은 새로운<br><em>수익</em>으로</h3></div>
+        <div class="art" aria-hidden="true"><span style="height:60%"></span><span class="on" style="height:100%"></span></div>
+        <div class="txt2"><p class="key">전문직 본업 소득에 더해,<br><span class="nw">내 전문성을 활용한</span> <span class="nw">추가 수익의 기회까지</span></p><p class="d">본업과 트리니티원에서 얻는 수익,<br><span class="nw">두 축을 통해</span> <span class="nw">어제보다 여유로운 라이프를</span></p></div>
+      </article>
+      <article class="card">
+        <div class="txt1"><span class="no">03</span><h3>내가 만날 <em>시장</em>은<br>더 넓게</h3></div>
+        <div class="art" aria-hidden="true"><span style="height:35%"></span><span style="height:35%"></span><span class="on" style="height:100%"></span><span class="on" style="height:100%"></span><span class="on" style="height:100%"></span></div>
+        <div class="txt2"><p class="key">기존 거래처를 넘어<br>법인 대표와 자산가 시장으로</p><p class="d">보험 컨설턴트가 쌓아온 고객 기반에<br>내 전문성을 더합니다</p></div>
+      </article>
+    </div>
+    <article class="case rv">
+      <div class="net" aria-hidden="true">
+        <div class="node"><b>전문직</b>세무사, 노무사</div>
+        <div class="node"><b>컨설턴트</b>보험설계사</div>
+        <p class="x">한 팀으로</p>
+        <div class="node c"><b>고객</b>병원장</div>
+      </div>
+      <div class="body">
+        <p class="tag">공동 컨설팅 케이스</p>
+        <h3>병원 운영부터<br>병원장님의 상속 준비까지</h3>
+        <p><span class="nw">보험설계사가 관리하던 병원장 고객에</span> <span class="nw">세무사와 노무사가 합류</span></p>
+        <p class="hl"><span class="nw">사내근로복지기금과 가족법인,</span> <span class="nw">나아가 상속 재원 마련까지</span> <span class="nw">함께 입체적으로 검토한</span> <span class="nw">공동 컨설팅</span></p>
+      </div>
+    </article>
+    <div class="center"><a class="cta rv" href="#" data-cta="value"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>트리니티원 멤버십 알아보기</a></div>
+  </div>
+</section>
+
+<!-- 5. 멤버와 성과 -->
+<section class="sec" id="w-team" aria-labelledby="team-h">
+  <div class="in sec-head">
+    <span class="pill rv"><i></i>구성원과 성과</span>
+    <h2 id="team-h" class="h2 rv">트리니티원의 주요 멤버</h2>
+    <p class="lead rv">각 분야의 <span class="nw">전문가들이 한 팀으로,</span><br><span class="nw">당신의 전문성이</span> <span class="nw">더 큰 기회로 이어지도록</span></p>
+  </div>
+  <!-- 강경연, 김재민 카드는 2026-10-18 사용자 요청으로 숨김(삭제 아님). 다시 보이려면 hidden 을 지운다 -->
+  <ul class="people">
+    <li class="person rv"><div class="ph"><img src="assets/people/kang-sinwoo.jpg" width="600" height="720" alt="강신우" loading="lazy"></div><div class="t"><p class="nm">강신우</p><p class="role">CFA | 대표</p><p class="bio"><span>트리니티원 대표</span><span>연세대학교 졸업</span><span>CFA Level 3 Candidate</span><span>CFP 자격인증자</span><span>투자자산운용사</span></p></div></li>
+    <li class="person rv"><div class="ph"><img src="assets/people/kim-hongkwon.jpg" width="600" height="720" alt="김홍권" loading="lazy"></div><div class="t"><p class="nm">김홍권</p><p class="role"><span class="nw">회계사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>회계법인베율 상무</span><span>서울대학교 졸업</span><span>前 삼일회계법인 Assurance</span><span>前 삼일회계법인 Tax</span><span>前 안진회계법인 Tax(가업승계)</span></p></div></li>
+    <li class="person rv"><div class="ph"><img src="assets/people/lee-juhyun.jpg" width="600" height="720" alt="이주현" loading="lazy"></div><div class="t"><p class="nm">이주현</p><p class="role"><span class="nw">세무사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>세무법인 엑스퍼트 창원점 대표</span><span>前 세무법인세종 다온지점 대표</span><span>前 창원세무서 세무상담 위원</span><span>저서 「공짜로는 알 수 없는 절세비법(병의원편)」</span><span>저서 「무조건 써먹는 세금상식」</span></p></div></li>
+    <li class="person" hidden><div class="ph"><img src="assets/people/kang-kyungyeon.jpg" width="600" height="720" alt="강경연" loading="lazy"></div><div class="t"><p class="nm">강경연</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무법인 청년들 대표</span><span>부산지방세무사회 청년세무사 위원</span><span>부산세무사고시회 연구연수부 이사</span></p></div></li>
+    <li class="person rv"><div class="ph"><img src="assets/people/heo-dogon.jpg" width="600" height="720" alt="허도곤" loading="lazy"></div><div class="t"><p class="nm">허도곤</p><p class="role">세무사 | 지점장</p><p class="bio"><span>허도곤세무회계사무소 대표</span><span>국세공무원 16년 근무</span><span>국세청 조사팀장 출신</span></p></div></li>
+    <li class="person" hidden><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
+  </ul>
+  <div class="in">
+    <div class="stats" id="stats">
+      <div class="stat rv"><p class="k">누적 공동 컨설팅</p><p class="v"><span class="n" data-count="700">700</span><span class="u">건 이상</span></p><p class="note">전문직 컨설턴트와 일반 설계사의 공동 케이스 누적</p></div>
+      <div class="stat rv"><p class="k">최고 월납보험료</p><p class="v"><span class="n" data-count="20000">20,000</span><span class="u">만 원 이상</span></p><p class="note">수백만원, 수천만원의 고액 계약 다수</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 후기 -->
+<section class="sec" aria-labelledby="rev-h" style="background:var(--bg-2)">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>멤버의 이야기</span>
+      <h2 id="rev-h" class="h2 rv">트리니티원과 함께 한 후기</h2>
+    </div>
+    <div class="rv-nav"><p class="who"><span class="chip" id="rv-who" aria-live="polite">세무사 FA</span></p><div class="ctl"><button type="button" id="rv-prev" aria-label="이전 후기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M15 5l-7 7 7 7"/></svg></button><span class="cnt" id="rv-cnt">01 / 05</span><button type="button" id="rv-next" aria-label="다음 후기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="voices" id="voices">
+    <div class="voice" id="rv1" data-who="세무사 FA"><div><p class="lab">합류 전</p><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 <span class="nw">늘 불안했어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“이제는 가결산 자료 들고 <span class="nw">제가 먼저 찾아가요”</span></p></div><p class="tx">대표님이 “기장하면서 왜 이런 얘기는 <span class="nw">안 해주셨어요?”</span> 하시면 정말 아찔하잖아요, 그래서 요즘은 제가 먼저 이것저것 챙겨서 말씀드리는데 기장만 맡기시던 대표님들이 이제 다른 것도 물어보세요</p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv2" data-who="노무사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“노무사는 문제가 터지고 나서야 <span class="nw">찾으셨어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“지금은 회계사, 세무사님과 미리 <span class="nw">원장님을 만나요”</span></p></div><p class="tx">4대보험이 너무 부담스러운 원장님이 계셨는데, 세무는 세무사님이, 인사노무는 제가 맡았어요, 혼자 갔으면 제 분야 얘기밖에 <span class="nw">못 했을 텐데</span>, 같이 가니 원장님 질문이 끝이 없더라고요</p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv3" data-who="세무사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“거래처 늘리는 것 말고는 답이 없는 <span class="nw">줄 알았어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“지금은 본업 말고 <span class="nw">소득이 하나 더 있어요”</span></p></div><p class="tx">그 소득으로 사무실에 사람을 한 명 더 뽑았고 가족이랑 보내는 시간도 늘었어요, 여유가 생기니까 본업도 덜 쫓기면서 해요</p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv4" data-who="회계사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“회계사는 회계감사만 하는 줄 아는 <span class="nw">대표님이 많았어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“요즘은 ‘회계사님이 이런 것도 하세요?’ <span class="nw">소리를 들어요”</span></p></div><p class="tx">트리니티원에서 배운 컨설팅 기법으로 가업승계나 법인전환 얘기를 먼저 꺼내니 대표님 반응이 확실히 다르고, 소개도 많이 시켜주세요</p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv5" data-who="변호사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“변호사는 일이 터진 다음에 찾는 <span class="nw">사람이었죠”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“이제는 일이 생기기 전에 <span class="nw">대표님을 만나요”</span></p></div><p class="tx">가업승계나 상속 얘기로 미리 뵈니까 대화가 완전히 달라져서, 자녀분 얘기나 회사를 어떻게 넘겨줄지 같은 고민을 대표님이 먼저 꺼내세요</p><div class="bar"><i></i></div></div></div>
+  </div>
+</section>
+
+<!-- 7. 세미나 -->
+<section class="sec" id="w-seminar" aria-labelledby="sem-h">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>세미나</span>
+      <h2 id="sem-h" class="h2 rv">트리니티원의 세미나</h2>
+    </div>
+    <div class="bento s">
+      <figure class="ph-tile a1 rv"><img src="assets/photos/seminar-r08-800.jpg" width="800" height="597" alt="세미나 강의장 전경" loading="lazy"></figure>
+      <div class="tile a2 intro rv"><p class="big-q"><span class="nw">쟁점을 아는 것과</span> <span class="nw">고객 앞에서</span> <span class="nw">풀어내는 것은 다릅니다</span></p><p><span class="nw">가업승계, 가족법인, 사내근로복지기금부터</span> <span class="nw">법인전환과 퇴직금 컨설팅까지</span></p><p>트리니티원 세미나에서는 주요 쟁점은 물론, <span class="nw">실제 상담에서</span> <span class="nw">어떻게 설명하고 풀어가는지</span> <span class="nw">실무 노하우를 나눕니다</span></p><p><span class="nw">기업 대표와 컨설턴트,</span> <span class="nw">세무사와 회계사를 대상으로</span> <span class="nw">강의하는 전문가들이 함께합니다</span><br><span class="nw">트리니티원에서 이들은</span> <span class="nw">함께 고민하고</span> <span class="nw">경험을 나누는 동료가 됩니다</span></p></div>
+      <figure class="ph-tile a3 rv"><img src="assets/photos/seminar-4w-800.jpg" width="800" height="600" alt="강단에서 강의하는 강사" loading="lazy"></figure>
+      <figure class="ph-tile a4 rv"><img src="assets/photos/poster-1125-800.jpg" width="800" height="1131" alt="중소기업 핵심 절세설계와 전략 강의 포스터" loading="lazy" style="object-position:50% 20%"></figure>
+      <div class="tile a5 next-t rv" id="w-next"><p class="k">다가오는 강의</p><div class="meta"><span>날짜 미정</span><span>장소 미정</span></div><p class="t">다음 강의를 준비하고 있어요</p><p class="w">일정이 정해지면 이곳에 안내합니다</p><a class="btn" href="#" aria-disabled="true" tabindex="-1">강의 페이지 준비 중</a></div>
+      <div class="tile a6 rv"><h3>주요 세미나 주제</h3><ul class="topics"><li>가업상속공제</li><li>가업승계증여특례</li><li>법인전환</li><li>사내근로복지기금</li><li>의료 자회사 설립</li><li>자기주식</li><li>병의원 절세</li><li>벤처투자 소득공제</li><li>투자조합</li><li>가족법인</li><li>세무조사</li><li>회계감사</li><li>투자유치</li></ul></div>
+      <div class="tile a7 act-t rv"><a class="cta" href="#" data-cta="seminar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>트리니티원 멤버십 알아보기</a><a class="ghost" href="https://trinityone.co.kr/class-1125/" target="_blank" rel="noopener">주요 세미나 내용 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+    </div>
+    <div class="survey">
+      <span class="pill rv"><i></i>세미나 수강 설문에서</span>
+      <p class="q rv"><b>Q</b>강의 중 가장 유익했던 내용</p>
+      <ul class="svl">
+        <li>개인투자조합 소득공제 절세방법에 대해서 구체적으로 알 수 있었고, AI를 활용한 실무 적용 사례들도 실질적으로 정말 크게 도움이 될 것 같습니다</li>
+        <li>절차와 필요서류를 자세히 열거해주셔서 좋았고, 단순 이론이 아니라 실무에 바로 쓸 수 있게 얘기해주셔서 감사했습니다</li>
+        <li>AI는 너무 신기했다, 나도 열심히 쓴다고 쓰는데 사실 솔직히 드는 생각은 회계사님이 넘사라 똑똑하신 분이 AI 쓰는 방법이나 활용하는 걸 발끝이라도 따라가야겠다 라는 거다</li>
+        <li>실무적인 디테일한 접근법과 사례 위주의 내용이 넘 좋았고, 시간이 더 길었으면 좋겠어요!</li>
+        <li>법인 컨설팅 내용도 유익하고, 이를 보험과 연결하는 방식도 잘 알려줘서 유익했습니다</li>
+        <li>실무적인 문제점이나 이슈사항을 콕 찝어주셔서 너무 좋았어요</li>
+      </ul>
+      <p class="q rv"><b>Q</b><span>이 강의를 주변에 추천한다면 <span class="nw">어떻게 소개하시겠어요?</span></span></p>
+      <ul class="svl">
+        <li>최근 트렌드에 맞는 강의라고 추천하겠다, 컨설팅을 고민하는 전문직이라면 꼭 들어야 할 강의</li>
+        <li>본업 성장에 큰 도움이 되고, 기존의 세무사들이 모르는 새로운 컨설팅을 익힐 수 있으니 꼭 들으라고 할거에요</li>
+        <li>혼자서 맨땅에 헤딩해야하는 내용들을 하루안에 틀을 잡을 수 있게 도와주는 강의라고 소개하고 싶어요!</li>
+        <li>돈 왕창 벌 수 있는 강의, 주변 세무사, 회계사님에게 소개해드리고 싶어요</li>
+        <li>새로운 인사이트를 얻을 수 있는 최고의 강의라고 소개하겠습니다</li>
+        <li>한 단계 더 성장할 수 있는 강의라고 소개할 것 같습니다</li>
+        <li>자기발전을 할 수 있는 엄청난 기회</li>
+        <li>더 높은 세상을 경험해보고 싶니?</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 사례 틀: 원고를 받으면 채운다. 금액, 고객사 이름은 쓰지 않는다 -->
+<section class="sec" aria-labelledby="cs-h" style="background:var(--bg-2)">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>컨설팅 사례</span>
+      <h2 id="cs-h" class="h2 rv">한 팀으로 풀어낸 컨설팅 사례</h2>
+      <p class="lead rv">전문직과 컨설턴트가 함께 대표님을 만난 실제 사례</p>
+    </div>
+    <ul class="cases">
+      <li class="rv"><p class="tg">직역 1</p><dl><div><dt>상황</dt><dd><span class="slot">원고를 받으면 채워요</span></dd></div><div><dt>해법</dt><dd><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></dd></div><div><dt>결과</dt><dd><span class="sk" style="width:80%"></span></dd></div></dl></li>
+      <li class="rv"><p class="tg">직역 2</p><dl><div><dt>상황</dt><dd><span class="slot">원고를 받으면 채워요</span></dd></div><div><dt>해법</dt><dd><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></dd></div><div><dt>결과</dt><dd><span class="sk" style="width:80%"></span></dd></div></dl></li>
+      <li class="rv"><p class="tg">직역 3</p><dl><div><dt>상황</dt><dd><span class="slot">원고를 받으면 채워요</span></dd></div><div><dt>해법</dt><dd><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></dd></div><div><dt>결과</dt><dd><span class="sk" style="width:80%"></span></dd></div></dl></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. 시스템 -->
+<section class="sec" id="w-summit" aria-labelledby="sm-h">
+  <div class="in">
+    <div class="alti">
+      <div class="side">
+        <span class="pill rv"><i></i>멤버십 교육</span>
+        <h2 id="sm-h" class="h2 rv" style="margin-top:20px">트리니티원의<br><em>검증된 시스템</em></h2>
+        <p class="lead rv">정상을 향한,<br>트리니티원 멤버십 전용 4단계 커리큘럼</p>
+        <p class="sys rv" style="margin-top:22px">TRINITY ONE SUMMIT SYSTEM</p>
+      </div>
+      <div class="rail" id="rail">
+        <span class="fill" id="fill" aria-hidden="true"></span>
+        <div class="lv"><span class="st">STEP 01</span><b class="nm">BASE CAMP</b><span class="cy">신입 입과 과정</span><p>법인 컨설팅 주제와 상품, 세일즈를 익히고 <span class="nw">고객 제안을 정리해</span> <span class="nw">롤플레이로 실전 감각을 키웁니다</span></p></div>
+        <div class="lv"><span class="st">STEP 02</span><b class="nm">MONTHLY ASCENT</b><span class="cy">월 정기 실전 팔로업 과정</span><p>현장에서 마주한 케이스를 바탕으로 <span class="nw">상품 설계와</span> <span class="nw">고객별 세일즈 전략을 공유합니다</span></p></div>
+        <div class="lv"><span class="st">STEP 03</span><b class="nm">ALTITUDE COURSE</b><span class="cy">분기별 심화 과정</span><p>세법 개정과 시장 변화를 짚고, <span class="nw">주제별 케이스 스터디로</span> <span class="nw">컨설팅의 깊이를 더합니다</span></p></div>
+        <div class="lv"><span class="st">STEP 04</span><b class="nm">SUMMIT CLASS</b><span class="cy">반기별 집중 과정</span><p>상담 화법과 스피치, 프레젠테이션으로 <span class="nw">제안은 더 정교하게,</span> <span class="nw">설득은 더 날카롭게</span></p></div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:110px"><h3 class="h2 rv" style="font-size:clamp(26px,3vw,40px)">멤버십과 함께 제공되는 것</h3></div>
+    <ul class="gives" style="margin-top:36px">
+      <li class="give rv"><div class="shots" tabindex="0" aria-label="다양한 영업 컨셉의 PPT 이미지, 옆으로 넘겨 보기"><img src="assets/benefits/lecture-1.jpg" alt="영업 컨셉 PPT 예시 1" loading="lazy"><img src="assets/benefits/lecture-2.jpg" alt="영업 컨셉 PPT 예시 2" loading="lazy"><img src="assets/benefits/lecture-3.jpg" alt="영업 컨셉 PPT 예시 3" loading="lazy"><img src="assets/benefits/lecture-4.jpg" alt="영업 컨셉 PPT 예시 4" loading="lazy"></div><div class="bar"><b>다양한 영업 컨셉의 PPT</b><span class="arr"><button type="button" data-d="-1" aria-label="이전 이미지"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="다음 이미지"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg></button></span></div></li>
+      <li class="give rv"><div class="shots" tabindex="0" aria-label="케이스별 스크립트 이미지, 옆으로 넘겨 보기"><img src="assets/benefits/script-1.jpg" alt="케이스별 스크립트 예시 1" loading="lazy"><img src="assets/benefits/script-2.jpg" alt="케이스별 스크립트 예시 2" loading="lazy"><img src="assets/benefits/script-3.jpg" alt="케이스별 스크립트 예시 3" loading="lazy"></div><div class="bar"><b>케이스별 스크립트</b><span class="arr"><button type="button" data-d="-1" aria-label="이전 이미지"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="다음 이미지"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg></button></span></div></li>
+      <li class="give rv"><div class="shots" tabindex="0" aria-label="고객 분석 프로그램 이미지, 옆으로 넘겨 보기"><img src="assets/benefits/program-1.jpg" alt="고객 분석 프로그램 화면 예시 1" loading="lazy"><img src="assets/benefits/program-2.jpg" alt="고객 분석 프로그램 화면 예시 2" loading="lazy"><img src="assets/benefits/program-3.jpg" alt="고객 분석 프로그램 화면 예시 3" loading="lazy"><img src="assets/benefits/program-4.jpg" alt="고객 분석 프로그램 화면 예시 4" loading="lazy"><img src="assets/benefits/program-5.jpg" alt="고객 분석 프로그램 화면 예시 5" loading="lazy"></div><div class="bar"><b>고객 분석 프로그램</b><span class="arr"><button type="button" data-d="-1" aria-label="이전 이미지"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-d="1" aria-label="다음 이미지"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg></button></span></div></li>
+      <li class="give-more rv">그 외 다양한 혜택</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9. BASE CAMP -->
+<section class="sec" aria-labelledby="bc-h" style="background:var(--bg-2)">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>5-DAYS 집중과정</span>
+      <h2 id="bc-h" class="h2 rv">BASE CAMP의 여정</h2>
+    </div>
+    <div class="tt rv" tabindex="0" aria-label="5일 일정, 옆으로 넘겨 보기">
+        <div class="day"><p class="d">DAY 1</p><p class="t">대담한 여정의 시작</p><ol><li><b>1</b><span>전문직과 보험의 현재와 미래</span></li><li><b>2</b><span>인카금융서비스 200% 활용</span></li><li><b>3</b><span>영업의 기술</span></li><li><b>4</b><span>전문직 선배와의 이야기</span></li></ol></div>
+        <div class="day"><p class="d">DAY 2</p><p class="t">법인컨설팅<br>스테디셀러</p><ol><li><b>1</b><span>정관과 퇴직금</span></li><li><b>2</b><span>개인사업자 법인전환</span></li><li><b>3</b><span>경영인정기보험</span></li></ol></div>
+        <div class="day"><p class="d">DAY 3</p><p class="t">법인컨설팅<br>리미티드 에디션</p><ol><li><b>1</b><span>자기주식 절세전략</span></li><li><b>2</b><span>특정법인 절세전략</span></li><li><b>3</b><span>종신보험</span></li></ol></div>
+        <div class="day"><p class="d">DAY 4</p><p class="t">법인컨설팅<br>컴플리트 에디션</p><ol><li><b>1</b><span>가업승계 3대 특례</span></li><li><b>2</b><span>승계의 열쇠</span></li><li><b>3</b><span>법인컨설팅 총정리</span></li></ol></div>
+        <div class="day"><p class="d">DAY 5</p><p class="t">병의원 컨설팅</p><ol><li><b>1</b><span>사근복과 MSO</span></li><li><b>2</b><span>직무발명보상금과 <span class="nw">벤처투자소득공제</span></span></li><li><b>3</b><span>수료식</span></li></ol></div>
+      </div>
+      <p class="tt-hint">옆으로 넘겨 5일 일정을 보세요</p>
+  </div>
+</section>
+
+<!-- 10. 합류 과정 -->
+<section class="sec" id="w-join" aria-labelledby="jn-h">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>합류 프로세스</span>
+      <h2 id="jn-h" class="h2 rv">과거엔 혼자 뛰던 자리<br><em>이제는 팀과 함께</em> 현장으로</h2>
+      <p class="def rv"><b>멤버십</b>은 <span class="nw">트리니티원 지사에 위촉 형태로</span> <span class="nw">합류하는 방식입니다</span></p>
+    </div>
+    <ol class="steps" aria-label="합류 과정 다섯 단계">
+      <li class="step rv"><div><p class="s">커피챗</p><p>카톡 문의시 <span class="nw">8시간 내 피드백</span><br><span class="nw">세무사, 회계사 등</span> <span class="nw">전문직 출신 선배와의 커피챗</span></p></div></li>
+      <li class="step rv"><div><p class="s">사업설명회</p></div></li>
+      <li class="step rv"><div><p class="s">온보딩 5 Days</p></div></li>
+      <li class="step rv"><div><p class="s">현장 동행</p><p><span class="nw">필요시 실제 고객을 만나는 자리에</span> <span class="nw">전문직 선배가 동행</span></p></div></li>
+      <li class="step goal rv"><div><p class="s">첫 계약<small>활동 목표</small></p></div></li>
+    </ol>
+    <div class="letters">
+      <p class="h rv">아무도 혼자<br>실패하게 두지 않습니다</p>
+      <div class="letter rv"><p class="from"><i></i>트리니티원 멤버의 후기</p><p>오늘 트리니티원 대표님, 단장님과 함께 거래처 미팅을 다녀왔어요, 처음 해 보는 조인웍이라 긴장을 많이 했는데 <span class="nw">두 분께서</span> 미팅을 잘 이끌어 주셔서 조만간 좋은 결과가 있으리라 기대하고 있습니다</p><p>특히 거래처 앞에서 제 역할과 역량을 돋보이게 소개해 주셔서 거래처와의 관계도 한층 좋아진 것 같아요, 이번을 시작으로 <span class="nw">두 분께</span> 많이 배워서 저도 더 보탬이 되고 싶습니다</p></div>
+      <div class="letter rv"><p class="from"><i></i>트리니티원 멤버의 후기</p><p>오늘 대표님, 단장님과 함께 조인웍을 진행했어요, 중간에 우여곡절이 있어 시간이 좀 걸렸지만 <span class="nw">두 분이</span> 이끌어 주신 덕분에 9부 능선은 넘은 느낌입니다</p><p>두 분의 상담 스킬과 고객사 대표님을 대하는 방식에서 또 많이 배운 하루였습니다</p></div>
+    </div>
+    <div class="center"><a class="cta rv" href="#" data-cta="process"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>트리니티원 멤버십 알아보기</a></div>
+  </div>
+</section>
+
+<!-- 11. Q&A -->
+<section class="sec" id="w-qa" aria-labelledby="qa-h" style="background:var(--bg-2)">
+  <div class="in">
+    <div class="sec-head">
+      <span class="pill rv"><i></i>Q&amp;A</span>
+      <h2 id="qa-h" class="h2 rv">트리니티원 <span class="nw">멤버십에 대한 궁금증</span></h2>
+    </div>
+    <div class="qa">
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb1" id="qbq1"><span class="t">트리니티원은 어떤 조직인가요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb1" role="region" aria-labelledby="qbq1" hidden><p>트리니티원은 인카금융서비스 소속의 법인, 자산가 시장 전문 보험컨설팅 조직입니다<br>법인 대표와 자산가의 경영과 승계 과정에서의 이슈를 전문직과 보험 컨설턴트가 함께 검토하고, 고객 맞춤형 솔루션을 제안합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb2" id="qbq2"><span class="t">전문 지식은 있지만, <span class="nw">영업 경험은 많지 않습니다</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb2" role="region" aria-labelledby="qbq2" hidden><p>전문적인 판단을 고객이 이해할 수 있는 제안으로 전달하는 과정도 중요합니다<br>트리니티원은 상담 화법부터 제안서 구성, 프레젠테이션까지 실전에 필요한 역량을 키울 수 있도록 지원합니다<br>실제 고객을 만나는 자리에도 필요시 전문직 선배가 동행해 제안 설명과 질문 대응을 함께합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb3" id="qbq3"><span class="t">기존 고객에게 보험을 제안하기는 조심스러운데요</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb3" role="region" aria-labelledby="qbq3" hidden><p>오래 쌓아온 신뢰가 있으니 더 신중할 수밖에 없죠<br>그래서 고객에게 보험이 왜 필요한지부터 살펴봅니다<br>경영자의 갑작스러운 부재에 대비하거나 상속세 납부 재원을 준비하는 등, 고객이 미처 챙기지 못한 문제에 보험을 활용할 수 있습니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb4" id="qbq4"><span class="t">제 거래처에만 제안하나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb4" role="region" aria-labelledby="qbq4" hidden><p>기존 거래처뿐 아니라 보험 컨설턴트가 관리하는 고객 중 내 전문성이 필요한 공동 컨설팅에도 참여합니다<br>동료가 쌓아온 고객 관계에 나의 전문 지식을 더해 법인 대표와 자산가의 과제를 함께 해결합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb5" id="qbq5"><span class="t">본업이 있는데, 교육과 활동에 <span class="nw">얼마나 시간을</span> <span class="nw">써야 하나요?</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb5" role="region" aria-labelledby="qbq5" hidden><p>처음에는 5일간의 트레이닝 과정을 통해 법인 컨설팅과 보험상품, 고객 제안의 기초를 익힙니다<br>이후에는 정기 교육과 케이스 공유, 현장 동행으로 실무 경험을 쌓아 나갑니다<br>실제 일정과 참여 범위, 본업 병행 시 고려할 사항은 커피챗에서 자세히 안내합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb6" id="qbq6"><span class="t">세무사, 회계사가 아닌 전문직도 멤버십에 들어갈 수 있나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb6" role="region" aria-labelledby="qbq6" hidden><p>네, 함께할 수 있습니다<br>직역마다 법인 대표와 자산가에게 건넬 수 있는 이야기가 다르기 때문이죠<br>노무사는 사내근로복지기금 같은 컨설팅을, 변리사는 벤처투자와 투자조합을 활용한 컨설팅을, 변호사는 유언대용신탁 같은 차세대 승계 모델을 맡습니다<br>여기에 세무사, 회계사와 협업해 기존 거래처에 새로운 자문을 제안할 수도 있습니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb7" id="qbq7"><span class="t">직원으로 채용되는 건가요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb7" role="region" aria-labelledby="qbq7" hidden><p>아니요, 트리니티원 지사에 위촉 형태로 합류합니다<br>근로계약을 맺는 직원 채용과는 다르며, 자세한 조건은 커피챗에서 안내합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb8" id="qbq8"><span class="t">수익은 어떤 구조인가요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb8" role="region" aria-labelledby="qbq8" hidden><p>수수료는 인카금융서비스 기준을 따르고, 자세한 내용은 커피챗과 사업설명회에서 직접 설명드립니다<br><span class="slot">확인 필요: 페이지에 어디까지 적을지</span></p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb9" id="qbq9"><span class="t">어떤 분과는 잘 맞지 않나요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb9" role="region" aria-labelledby="qbq9" hidden><p><span class="slot">확인 필요: 맞지 않는 분의 기준</span></p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb10" id="qbq10"><span class="t">합류까지 얼마나 걸리나요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb10" role="region" aria-labelledby="qbq10" hidden><p>커피챗, 사업설명회, 5일 온보딩, 현장 동행 순서로 진행합니다<br><span class="slot">확인 필요: 전체 기간</span></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12. 마무리 -->
+<section class="fin" aria-labelledby="fin-h">
+  <div class="bg" aria-hidden="true"><img src="assets/site/photo-quote.jpg" width="1400" height="560" alt="" loading="lazy"></div>
+  <div class="in">
+    <figure class="rv"><blockquote>“나는 퍽이 있었던 <span class="nw">곳이 아니라,</span><br><span class="nw">앞으로 갈 곳으로 움직인다”</span></blockquote><figcaption>웨인 그레츠키, 아이스하키 선수</figcaption></figure>
+    <h2 id="fin-h" class="rv">다음으로 함께할 전문가<br>바로 당신입니다</h2>
+    <p class="lead rv"><span class="nw">혼자 고민하던 일,</span> <span class="nw">이제 트리니티원 동료들과 함께 풀어가세요</span><br>트리니티원과 함께 하는 어제와 다른 내일</p>
+    <div class="pick rv">
+      <p class="q">어떤 전문직이신가요?</p>
+      <p class="note">누르면 인사말이 복사되고 카톡 상담창이 열려요<br>채팅창에 붙여넣기만 하세요</p>
+      <ul><li><a href="#" data-job="세무사">세무사</a></li><li><a href="#" data-job="회계사">회계사</a></li><li><a href="#" data-job="변호사">변호사</a></li><li><a href="#" data-job="노무사">노무사</a></li><li><a href="#" data-job="변리사">변리사</a></li><li><a href="#" data-job="그 외 전문직">그 외 전문직</a></li></ul>
+    </div>
+    <a class="cta rv" href="#" data-cta="closing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>트리니티원 멤버십 알아보기</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <img src="assets/logo-horizontal-light.png" alt="TRINITY ONE" width="640" height="150" loading="lazy">
+      <div class="rows" style="margin-top:18px"><p class="brand">인카금융서비스(주) 트리니티원 사업단</p><p><a href="tel:0221380797">02-2138-0797</a></p><p>서울특별시 강남구 테헤란로77길 11-15 12F</p></div>
+      <p class="legal" style="margin-top:18px"><button type="button" data-dlg-open="dlg-terms">이용약관</button><button type="button" data-dlg-open="dlg-privacy">개인정보처리방침</button><button type="button" data-dlg-open="dlg-legal">법적고지</button></p>
+    </div>
+    <div class="sns">
+      <a href="https://blog.naver.com/trinityone_" target="_blank" rel="noopener" aria-label="트리니티원 네이버 블로그"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h5.2l5.6 8.1V4H20v16h-5.2L9.2 11.9V20H4z"/></svg></a>
+      <a href="https://www.instagram.com/trinity_one_official/" target="_blank" rel="noopener" aria-label="트리니티원 인스타그램"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="sbar" id="sbar">
+  <a class="cta" href="#" data-cta="sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>멤버십 알아보기</a>
+  <a class="tel" href="tel:0221380797" aria-label="대표번호 02-2138-0797로 전화"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="legal-dlg" id="dlg-terms" aria-labelledby="dlg-terms-t">
+  <div class="dlg-in">
+    <div class="dlg-head"><h2 id="dlg-terms-t">이용약관</h2><button class="dlg-x" type="button" data-dlg-close aria-label="이용약관 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-body" tabindex="0">
+      <h3>제1조 (목적)</h3>
+      <p>이 약관은 인카금융서비스(주) 트리니티원 사업단(이하 「사업단」)이 운영하는 이 페이지를 이용하는 조건과 절차, 이용자와 사업단의 권리와 의무를 정합니다.</p>
+      <h3>제2조 (용어)</h3>
+      <ol>
+        <li>「페이지」 는 사업단이 전문직 위촉 안내를 위해 게시한 이 웹페이지를 말합니다.</li>
+        <li>「이용자」 는 페이지에 접속해 내용을 보거나 상담을 문의하는 분을 말합니다.</li>
+        <li>「상담」 은 이용자가 카카오톡 채널로 문의하고 사업단이 답하는 안내를 말합니다.</li>
+      </ol>
+      <h3>제3조 (약관의 효력과 변경)</h3>
+      <ol>
+        <li>이 약관은 페이지에 게시한 때부터 효력이 생깁니다.</li>
+        <li>사업단은 관련 법령을 어기지 않는 범위에서 약관을 바꿀 수 있으며, 바꿀 때에는 시행일과 바뀐 내용을 시행 전에 페이지에 알립니다.</li>
+      </ol>
+      <h3>제4조 (제공하는 것)</h3>
+      <ol>
+        <li>트리니티원 멤버십과 위촉 절차에 관한 정보</li>
+        <li>카카오톡 채널을 이용한 상담 문의 접수와 답변</li>
+      </ol>
+      <p>페이지의 정보는 안내용입니다. 위촉 조건과 세부 사항은 상담과 위촉 과정에서 따로 안내합니다.</p>
+      <h3>제5조 (개인정보 보호)</h3>
+      <p>상담 과정에서 받는 개인정보는 페이지에 따로 게시한 개인정보처리방침에 따라 처리합니다.</p>
+      <h3>제6조 (이용자의 의무)</h3>
+      <p>이용자는 다음 행위를 해서는 안 됩니다.</p>
+      <ol>
+        <li>다른 사람의 정보를 도용해 상담을 문의하는 행위</li>
+        <li>페이지의 정보를 사업단의 동의 없이 바꾸거나 영리 목적으로 쓰는 행위</li>
+        <li>페이지 운영을 방해하는 행위</li>
+      </ol>
+      <h3>제7조 (저작권)</h3>
+      <p>페이지의 글, 사진, 도안, 로고의 권리는 사업단 또는 정당한 권리자에게 있습니다. 이용자는 사업단의 사전 동의 없이 이를 복제, 배포, 전송하거나 2차 저작물로 만들 수 없습니다.</p>
+      <h3>제8조 (분쟁 해결과 준거법)</h3>
+      <ol>
+        <li>사업단과 이용자 사이에 분쟁이 생기면 서로 성실히 협의해 해결합니다.</li>
+        <li>협의로 해결되지 않는 분쟁에는 대한민국 법을 적용하며, 관할 법원은 민사소송법에 따라 정합니다.</li>
+      </ol>
+      <h3>부칙</h3>
+      <p>이 약관은 <span class="slot" data-slot="LEGAL_EFFECTIVE_DATE">(시행일 추후 기재)</span>부터 시행합니다.</p>
+    </div>
+    <div class="dlg-foot"><button class="dlg-close" type="button" data-dlg-close>닫기</button></div>
+  </div>
+</dialog>
+
+<dialog class="legal-dlg" id="dlg-privacy" aria-labelledby="dlg-privacy-t">
+  <div class="dlg-in">
+    <div class="dlg-head"><h2 id="dlg-privacy-t">개인정보처리방침</h2><button class="dlg-x" type="button" data-dlg-close aria-label="개인정보처리방침 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-body" tabindex="0">
+      <p>인카금융서비스(주) 트리니티원 사업단(이하 「사업단」)은 개인정보 보호법에 따라 이용자의 개인정보를 보호하고, 개인정보와 관련한 고충을 빠르게 처리하기 위해 이 방침을 둡니다.</p>
+      <h3>1. 처리하는 개인정보와 수집 방법</h3>
+      <p>이 페이지에는 개인정보를 입력하는 양식이 없습니다. 이용자가 카카오톡 채널로 상담을 문의할 때 직접 알려 주시는 다음 항목만 받습니다.</p>
+      <ul>
+        <li>이름, 연락처, 직역(세무사, 회계사 등), 문의 내용</li>
+      </ul>
+      <h3>2. 처리 목적</h3>
+      <ul>
+        <li>상담 문의에 대한 답변</li>
+        <li>트리니티원 멤버십과 위촉 절차 안내</li>
+      </ul>
+      <p>위 목적 밖으로는 쓰지 않습니다. 목적이 바뀌면 개인정보 보호법 제18조에 따라 따로 동의를 받습니다. 위촉 절차로 넘어가면 위촉에 필요한 개인정보는 위촉 절차에서 별도로 동의를 받아 처리합니다.</p>
+      <h3>3. 보유 기간과 파기</h3>
+      <ul>
+        <li>상담이 끝나면 지체 없이 파기합니다.</li>
+        <li>다른 법령이 보존을 정한 경우에는 그 기간 동안 따로 보관한 뒤 파기합니다.</li>
+        <li>전자 파일은 복구할 수 없는 방법으로 지우고, 종이 문서는 분쇄하거나 소각합니다.</li>
+      </ul>
+      <h3>4. 제3자 제공</h3>
+      <p>이용자의 개인정보를 제3자에게 제공하지 않습니다. 다만 이용자가 동의한 경우와 법령에 특별한 규정이 있는 경우에는 개인정보 보호법 제17조와 제18조가 정한 범위에서 제공할 수 있습니다.</p>
+      <h3>5. 처리 위탁</h3>
+      <p>상담은 카카오톡 채널 서비스(주식회사 카카오 제공)로 이루어지며, 상담 대화는 그 서비스에 저장됩니다. 그 서비스 안의 처리는 제공자의 개인정보처리방침을 따릅니다. 위탁 관계가 새로 생기거나 바뀌면 개인정보 보호법 제26조에 따라 이 방침으로 알립니다.</p>
+      <h3>6. 자동 수집 장치</h3>
+      <!-- [SLOT: TRACKING_NOTICE] GA4 · 메타 픽셀 ID 를 넣기 전에 이 항목을 설치 사실 · 목적 · 거부 방법으로 바꾼다(README 0절 4) -->
+      <p>이 페이지는 현재 방문 기록을 외부 분석 도구로 보내지 않습니다. 분석 도구를 붙이게 되면 설치 사실과 거부 방법을 이 방침에 먼저 적습니다.</p>
+      <h3>7. 이용자의 권리와 행사 방법</h3>
+      <ul>
+        <li>이용자는 언제든지 자신의 개인정보 열람, 정정과 삭제, 처리정지를 요구하실 수 있습니다(개인정보 보호법 제35조부터 제37조까지).</li>
+        <li>요구는 카카오톡 채널 대화나 대표번호 02-2138-0797, 이메일 hq1.trinity@gmail.com로 하시면 되고, 사업단은 지체 없이 조치합니다.</li>
+        <li>법정대리인이나 위임을 받은 분을 통해서도 요구하실 수 있습니다.</li>
+      </ul>
+      <h3>8. 안전성 확보 조치</h3>
+      <ul>
+        <li>상담 기록을 볼 수 있는 사람을 상담 담당자로 한정합니다.</li>
+        <li>상담에 쓰는 기기에 잠금과 보안 프로그램을 둡니다.</li>
+        <li>보유 기간이 끝난 기록은 위 3번에 따라 파기합니다.</li>
+      </ul>
+      <h3>9. 개인정보 보호책임자</h3>
+      <ul>
+        <li>성명 · 직위: <span class="slot" data-slot="LEGAL_PRIVACY_OFFICER">(추후 기재)</span></li>
+        <li>연락처: <span class="slot" data-slot="LEGAL_PRIVACY_CONTACT">(추후 기재)</span></li>
+      </ul>
+      <h3>10. 권익침해 구제</h3>
+      <p>개인정보 침해로 상담이나 구제가 필요하시면 아래 기관에 문의하실 수 있습니다.</p>
+      <ul>
+        <li>개인정보분쟁조정위원회 1833-6972</li>
+        <li>개인정보침해신고센터 118</li>
+        <li>대검찰청 사이버수사 02-3480-3573</li>
+        <li>경찰청 사이버수사 182</li>
+      </ul>
+      <h3>11. 방침의 변경</h3>
+      <p>이 방침을 바꾸면 시행 전에 페이지로 알립니다. 이 방침은 <span class="slot" data-slot="LEGAL_EFFECTIVE_DATE">(시행일 추후 기재)</span>부터 시행합니다.</p>
+    </div>
+    <div class="dlg-foot"><button class="dlg-close" type="button" data-dlg-close>닫기</button></div>
+  </div>
+</dialog>
+
+<dialog class="legal-dlg" id="dlg-legal" aria-labelledby="dlg-legal-t">
+  <div class="dlg-in">
+    <div class="dlg-head"><h2 id="dlg-legal-t">법적고지</h2><button class="dlg-x" type="button" data-dlg-close aria-label="법적고지 닫기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="dlg-body" tabindex="0">
+      <h3>1. 페이지의 성격</h3>
+      <!-- P22(41절 4 · U43) 푸터 초안 3문장을 여기로 옮김(문장 그대로). 규제 재검수 필수(README 0절 17) -->
+      <p>이 페이지는 인카금융서비스(주) 트리니티원 사업단의 전문직 위촉 안내 자료이며, 특정 보험상품의 권유나 광고가 아닙니다. 보험상품에 가입하실 때에는 상품설명서와 약관을 반드시 확인하시기 바랍니다. 위촉 조건은 커피챗과 위촉 과정에서 안내해 드립니다.</p>
+      <h3>2. 정보의 정확성</h3>
+      <p>페이지의 내용은 작성 시점을 기준으로 한 안내이며, 제도나 조건이 바뀌면 달라질 수 있습니다. 사업단은 내용을 정확하게 유지하려고 노력하지만, 페이지 정보만으로 내린 판단의 결과까지 책임지지는 않습니다. 개별 조건은 상담에서 확인해 주십시오.</p>
+      <h3>3. 저작권과 상표</h3>
+      <p>페이지의 글, 사진, 도안과 TRINITY ONE 로고의 권리는 사업단 또는 정당한 권리자에게 있으며, 사전 동의 없이 복제, 배포, 변경할 수 없습니다. 페이지에 인용한 외부 통계의 권리는 출처에 적은 원저작자에게 있습니다.</p>
+      <h3>4. 외부 링크</h3>
+      <p>페이지에는 카카오톡 채널, 세미나 소개 페이지처럼 외부 사이트로 이어지는 링크가 있습니다. 외부 사이트의 내용과 개인정보 처리는 그 운영자의 방침을 따르며, 사업단은 외부 사이트의 내용을 책임지지 않습니다.</p>
+      <h3>5. 표기 정보</h3>
+      <ul>
+        <li>인카금융서비스(주) 트리니티원 사업단</li>
+        <li>대표번호 02-2138-0797</li>
+        <li>서울특별시 강남구 테헤란로77길 11-15 12F</li>
+        <li>대표자: 강신우</li>
+        <li>사업자등록번호: <span class="slot" data-slot="LEGAL_BIZ_NO">(추후 기재)</span></li>
+        <li>보험대리점 등록번호: <span class="slot" data-slot="LEGAL_AGENCY_NO">(추후 기재)</span></li>
+        <li>이메일: hq1.trinity@gmail.com</li>
+      </ul>
+      <h3>6. 준거법</h3>
+      <p>이 고지와 페이지 이용에는 대한민국 법을 적용합니다.</p>
+    </div>
+    <div class="dlg-foot"><button class="dlg-close" type="button" data-dlg-close>닫기</button></div>
+  </div>
+</dialog>
+
+<!-- 시안 전용 스위처 -->
+<div class="pv" id="pv">
+  <div class="pv-panel" id="pv-panel" hidden>
+    <p class="t">색감</p>
+    <div class="pv-seg two" role="group" aria-label="색감 고르기"><button type="button" data-tone="mono">모노 블랙</button><button type="button" data-tone="bronze">블랙 + 브론즈</button></div>
+    <a class="pv-cmp" href="preview-design.html?d=s2">처음 시안2와 비교하기</a>
+    <p class="pv-note">시안2를 따로 떼어 다듬는 작업본이에요</p>
+  </div>
+  <button class="pv-btn" type="button" id="pv-btn" aria-expanded="false" aria-controls="pv-panel">시안2 디벨롭 | 색감</button>
+</div>
+
+<script>
+var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
+(function () {
+  var d = document, root = d.documentElement, each = function (s, f) { Array.prototype.forEach.call(d.querySelectorAll(s), f); };
+  root.classList.add('js');
+  var motionOn = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  each('.cta', function (a) { a.href = KAKAO_CHANNEL_URL; a.target = '_blank'; a.rel = 'noopener'; });
+
+  var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  each('.rv', function (el) {
+    var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    if (/tile|person|stat|step|give|letter|ph-tile/.test(el.className)) el.style.transitionDelay = (Math.min(i, 4) * 0.07) + 's';
+    io.observe(el);
+  });
+
+  /* 위 띠: 첫 화면을 지나면 배경 */
+  var bar = d.getElementById('top-bar');
+  var prog = d.getElementById('prog'), navs = d.querySelectorAll('.top nav a'), secs = Array.prototype.map.call(navs, function (a) { return d.querySelector(a.getAttribute('href')); });
+  function onScroll() {
+    bar.classList.toggle('solid', scrollY > 40); alti();
+    var h = root.scrollHeight - innerHeight; prog.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+    var cur = -1; secs.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+    Array.prototype.forEach.call(navs, function (a, i) { a.classList.toggle('on', i === cur); });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+
+  /* 직역 흐름: 한 벌 복제 */
+
+  /* 메모: 화면에 들어오면 한 줄씩 적힌다 */
+  var memo = d.getElementById('memo'), mls = memo.querySelectorAll('li');
+  if (!motionOn) each('#memo li', function (li) { li.classList.add('on'); });
+  else new IntersectionObserver(function (en, o) {
+    if (!en[0].isIntersecting) return; o.disconnect();
+    Array.prototype.forEach.call(mls, function (li, i) { setTimeout(function () { li.classList.add('on'); }, 350 + i * 750); });
+  }, { threshold: 0.35 }).observe(memo);
+
+  /* 숫자 올라가기 */
+  var nio = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return; nio.unobserve(e.target);
+      if (!motionOn) return;
+      var el = e.target, to = +el.getAttribute('data-count'), t0 = null;
+      function step(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('ko-KR'); if (p < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+  each('#stats .n', function (n) { nio.observe(n); });
+
+  /* 후기: 7초마다 다음 사람으로, 직접 넘기면 멈춘다. 휴대폰은 옆으로 밀어도 넘어간다 */
+  var vs = d.querySelectorAll('#voices .voice'), vi = 0, vstop = false, vt = null;
+  function showV(n, user) {
+    if (user) { vstop = true; clearInterval(vt); }
+    vi = (n + vs.length) % vs.length;
+    Array.prototype.forEach.call(vs, function (v, k) { v.hidden = k !== vi; v.classList.toggle('in', k === vi); });
+    d.getElementById('rv-who').textContent = vs[vi].getAttribute('data-who');
+    d.getElementById('rv-cnt').textContent = ('0' + (vi + 1)).slice(-2) + ' / ' + ('0' + vs.length).slice(-2);
+    each('.voice .bar i', function (x) { x.classList.remove('run'); });
+    if (vstop || !motionOn) return;
+    var i = vs[vi].querySelector('.bar i'); void i.offsetWidth; i.classList.add('run');
+  }
+  d.getElementById('rv-prev').addEventListener('click', function () { showV(vi - 1, true); });
+  d.getElementById('rv-next').addEventListener('click', function () { showV(vi + 1, true); });
+  var tx0 = null, vbox = d.getElementById('voices');
+  vbox.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
+  vbox.addEventListener('touchend', function (e) { if (tx0 === null) return; var dx = e.changedTouches[0].clientX - tx0; tx0 = null; if (Math.abs(dx) > 50) showV(vi + (dx < 0 ? 1 : -1), true); }, { passive: true });
+  new IntersectionObserver(function (en) {
+    clearInterval(vt);
+    if (en[0].isIntersecting && motionOn && !vstop) { showV(vi); vt = setInterval(function () { showV(vi + 1); }, 7000); }
+  }, { threshold: 0.3 }).observe(vbox);
+
+  /* 고도계: 스크롤만큼 선이 차오른다 */
+  var rail = d.getElementById('rail'), fill = d.getElementById('fill'), lvs = rail.querySelectorAll('.lv');
+  function alti() {
+    var r = rail.getBoundingClientRect(), mid = innerHeight * 0.6, h = Math.max(0, Math.min(r.height - 12, mid - r.top));
+    fill.style.height = h + 'px';
+    Array.prototype.forEach.call(lvs, function (lv) { lv.classList.toggle('on', lv.getBoundingClientRect().top + 14 < mid); });
+  }
+  alti();
+
+  each('.give', function (g) { var s = g.querySelector('.shots'); g.querySelectorAll('.arr button').forEach(function (b) { b.addEventListener('click', function () { s.scrollBy({ left: +b.getAttribute('data-d') * s.clientWidth, behavior: 'smooth' }); }); }); });
+
+  each('.qq', function (b) { b.addEventListener('click', function () { var a = d.getElementById(b.getAttribute('aria-controls')), open = a.hidden; a.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.closest('.qitem').classList.toggle('open', open); }); });
+
+  function toast(m) { var t = d.getElementById('toast'); t.textContent = m; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('is-on'); }, 3200); }
+  function copy(txt) {
+    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(function () {}); return; } } catch (e) {}
+    try { var ta = d.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; d.body.appendChild(ta); ta.select(); d.execCommand('copy'); d.body.removeChild(ta); } catch (e) {}
+  }
+  each('[data-job]', function (a) {
+    a.href = KAKAO_CHANNEL_URL; a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function () { var j = a.getAttribute('data-job'); copy('안녕하세요, ' + (j === '그 외 전문직' ? '전문직' : j) + '입니다\n트리니티원 멤버십 커피챗을 신청하고 싶어요'); toast('인사말을 복사했어요\n카톡 채팅창에 붙여넣어 주세요'); });
+  });
+
+  var sb = d.getElementById('sbar');
+  new IntersectionObserver(function (en) { sb.classList.toggle('on', !en[0].isIntersecting); }, { threshold: 0 }).observe(d.querySelector('.hero'));
+
+  each('[data-dlg-open]', function (b) { b.addEventListener('click', function () { var g = d.getElementById(b.getAttribute('data-dlg-open')); if (g && g.showModal) g.showModal(); }); });
+  each('[data-dlg-close]', function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
+  each('dialog.legal-dlg', function (g) { g.addEventListener('click', function (e) { if (e.target === g) g.close(); }); });
+
+  var pb = d.getElementById('pv-btn'), pp = d.getElementById('pv-panel');
+  pb.addEventListener('click', function () { var o = pp.hidden; pp.hidden = !o; pb.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  function syncTone() {
+    var t = root.getAttribute('data-tone'), q = t === 'bronze' ? '?tone=bronze' : '';
+    each('.pv-seg [data-tone]', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tone') === t ? 'true' : 'false'); });
+    each('.pv-cmp', function (a) { a.href = 'preview-design.html?d=s2' + (t === 'bronze' ? '&tone=bronze' : ''); });
+    each('.pv-seg [data-go]', function (a) { var g = a.getAttribute('data-go'); a.href = g === 'old' ? (t === 'bronze' ? 'preview-bronze.html' : 'preview-mono.html') : (g === 's1' ? 'preview-new.html' : g === 's2' ? 'preview-new2.html' : 'preview-new3.html') + q; });
+  }
+  each('.pv-seg [data-tone]', function (b) { b.addEventListener('click', function () { var t = b.getAttribute('data-tone'); root.setAttribute('data-tone', t); syncTone(); var u = new URL(location.href); if (t === 'bronze') u.searchParams.set('tone', 'bronze'); else u.searchParams.delete('tone'); history.replaceState(null, '', u); }); });
+  syncTone();
+})();
+</script>
+</body>
+</html>
