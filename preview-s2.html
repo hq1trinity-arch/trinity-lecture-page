@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 
 <title>트리니티원 시안2 디벨롭</title>
-<meta name="description" content="세무사, 회계사, 변호사, 노무사 등 다양한 전문가들이 보험 컨설턴트와 한 팀으로 법인 대표를 만나는 조직입니다">
+<meta name="description" content="세무사, 회계사, 변호사, 노무사 등 다양한 전문가들이 금융 전문가와 한 팀으로 법인 대표를 만나는 조직입니다">
 <link rel="icon" href="assets/trinity-one-logo.png">
 <script>(function(){var t=new URLSearchParams(location.search).get('tone');if(t==='bronze')document.documentElement.setAttribute('data-tone','bronze')})();</script>
 <style>
@@ -133,6 +133,7 @@ button{font:inherit;color:inherit}
 .bento{display:grid;gap:12px;margin-top:48px}
 .tile{position:relative;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);padding:26px 24px 28px;overflow:hidden}
 .tile h3{font-size:20px;font-weight:800;letter-spacing:-0.03em;line-height:1.4}
+.tile h3.one{white-space:nowrap;font-size:min(20px,5.1vw)}
 .tile p{margin-top:10px;color:var(--fg-2);font-size:15.5px}
 .tile .src{margin-top:14px;font-size:12.5px;color:var(--fg-3);line-height:1.5}
 .tile .big{display:block;font-size:clamp(64px,8vw,112px);font-weight:900;letter-spacing:-0.06em;line-height:1;color:var(--fg)}
@@ -232,40 +233,41 @@ button{font:inherit;color:inherit}
 @media (min-width:900px){ .case{grid-template-columns:5fr 6fr;margin-top:28px} .case .net{padding:26px 40px} .case .body{padding:52px 52px;align-self:center} }
 
 /* 5. 멤버: 옆으로 넘기는 카드 */
-.people{display:flex;gap:12px;margin-top:48px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 8px;scrollbar-width:none}
-.people::-webkit-scrollbar{display:none}
-.person{flex:none;width:78%;max-width:300px;scroll-snap-align:center;border-radius:var(--r);background:var(--tile);border:1px solid var(--line);overflow:hidden}
-.person .ph{aspect-ratio:1/1;overflow:hidden;background:linear-gradient(180deg,var(--tile-2),var(--tile))}
-.person .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 0;transition:transform .8s var(--ease)}
-.person:hover .ph img{transform:scale(1.04)}
-.person .t{padding:20px 20px 22px}
-.person .nm{font-size:24px;font-weight:800;letter-spacing:-0.04em}
-.person .role{margin-top:4px;font-size:14px;font-weight:700;color:var(--acc)}
-.person .bio{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:2px;font-size:13.5px;line-height:1.6;color:var(--fg-2)}
-/* 두 단: 대표와 사업단장은 위, 지점장은 아래 작은 가로 카드 */
+/* 멤버(2026-12-24): 시안3 방식, 흑백 사진 위에 이름, 직함, 약력을 쌓는 편집형 격자 */
+.people,.mems{--cols:2;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:32px 14px;margin:48px auto 0;max-width:var(--wide);padding:0 var(--gut)}
+.mems{margin-top:22px;padding:0}
+.person{min-width:0}
+.person .ph{position:relative;aspect-ratio:10/9;overflow:hidden;border-radius:var(--r-s);background:var(--tile)}
+.person .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:grayscale(1);transition:filter .5s var(--ease),transform .6s var(--ease)}
+.person:hover .ph img{filter:none;transform:scale(1.03)}
+/* 허도곤 원본은 아래 배경이 검게 바뀌는 줄이 있어 위 기준으로 확대해 가린다 */
+.person .ph img.crop-b{transform:scale(1.2);transform-origin:50% 0}
+.person:hover .ph img.crop-b{transform:scale(1.23)}
+.person .ph-empty{display:flex;align-items:center;justify-content:center;border:1px dashed var(--line-2);background:repeating-linear-gradient(135deg,var(--tile),var(--tile) 10px,var(--tile-2) 10px,var(--tile-2) 20px)}
+.person .ph-empty span{font-size:13px;font-weight:700;color:var(--fg-3)}
+.person .nm{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-2);font-size:clamp(21px,2.2vw,28px);font-weight:900;letter-spacing:-0.04em;line-height:1.3}
+.person .role{margin-top:2px;font-size:13.5px;font-weight:800;color:var(--acc);line-height:1.45}
+.person .bio{margin-top:10px;display:grid;gap:3px;font-size:13px;line-height:1.5;color:var(--fg-2)}
+/* 휴대폰 2칸에서 인원이 홀수면 첫 사람을 가로로 넓게 둔다 */
+@media (max-width:899px){
+  .person.wide{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+  .person.wide .nm{margin-top:0}
+}
 .mem-wrap{margin:56px auto 0;max-width:var(--wide);padding:0 var(--gut)}
 .mem-wrap[hidden]{display:none}
 .mem-lb{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:800;color:var(--fg-2);letter-spacing:-0.01em}
 .mem-lb::before,.mem-lb::after{content:"";flex:1;height:1px;background:var(--line)}
-.mems{display:grid;gap:10px;margin-top:22px}
-.mems .person{width:auto;max-width:none;display:grid;grid-template-columns:104px 1fr;scroll-snap-align:none}
-.mems .person .ph{position:relative;aspect-ratio:auto;height:100%;min-height:128px}
-.mems .person .ph img{position:absolute;left:0;top:0;width:100%;height:122%;object-position:50% 0}
-.mems .person .t{padding:16px 18px;align-self:center}
-.mems .person .nm{font-size:20px}
-.mems .person .role{font-size:13px}
-.mems .person .bio{margin-top:10px;padding-top:10px;font-size:13px;line-height:1.55}
-@media (min-width:900px){ .mem-wrap{margin-top:72px} .mems{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px} .mems .person{grid-template-columns:132px 1fr} .mems .person .ph{min-height:160px} }
-.ppl-nav{display:flex;align-items:center;gap:12px;margin:16px auto 0;padding:0 var(--gut);max-width:420px}
-.ppl-nav .bar{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.ppl-nav .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--acc)}
-.ppl-nav .c{flex:none;font-size:13px;font-weight:800;color:var(--fg-3);font-variant-numeric:tabular-nums}
+@media (min-width:900px){
+  .people,.mems{gap:44px 28px}
+  .people{margin-top:72px}
+  .people[data-cols="3"],.mem-wrap{max-width:1120px}
+  .mems{--cols:3;margin-top:32px}
+  .mem-wrap{margin-top:80px}
+  .person .bio{font-size:14.5px}
+  .person .role{font-size:14.5px}
+}
 @media (min-width:900px){
   /* 인원 수에 맞춰 칸 수를 고른다(4명 4칸, 5~6명 3칸, 7~8명 4칸, 9명 3칸, 10명 이상 4칸). 마지막 줄은 가운데 */
-  .people{--cols:4;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;overflow:visible;margin:72px auto 0;max-width:var(--wide);padding:0 var(--gut)}
-  .person{width:calc((100% - 16px * (var(--cols) - 1)) / var(--cols));max-width:340px}
-  .people[data-cols="3"]{max-width:1100px}
-  .ppl-nav{display:none}
 }
 
 /* 성과 */
@@ -307,7 +309,20 @@ button{font:inherit;color:inherit}
 
 /* 7. 세미나: 사진 타일 묶음 */
 .bento.s{margin-top:48px}
-@media (max-width:899px){ .bento.s{grid-template-columns:1fr 1fr} .bento.s>*{grid-column:span 2} .bento.s .a3,.bento.s .a4{grid-column:span 1;min-height:210px} .bento.s .a4 img{object-position:50% 0} }
+/* 휴대폰(2026-12-24): 사진 3장을 위에 한 덩어리로 모으고(큰 사진 1 + 작은 사진 2), 글 칸은 그 아래에 둔다 */
+@media (max-width:899px){
+  .bento.s{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+  .bento.s>*{grid-column:1 / -1}
+  .bento.s .a1{grid-column:1;grid-row:1 / span 2;order:0;min-height:0}
+  .bento.s .a3{grid-column:2;grid-row:1;order:0;min-height:0;aspect-ratio:1/1}
+  .bento.s .a4{grid-column:2;grid-row:2;order:0;min-height:0;aspect-ratio:1/1}
+  .bento.s .a2{order:1;margin-top:6px}
+  .bento.s .a5{order:2} .bento.s .a6{order:3}
+}
+.ph-tile img{object-position:50% 30%}
+.ph-tile[data-pool="tall"] img{object-position:50% 12%}
+.ph-tile img.nx{opacity:0;transition:opacity 1.1s var(--ease)}
+.ph-tile img.nx.in{opacity:1}
 .ph-tile{border-radius:var(--r);overflow:hidden;background:var(--tile);min-height:220px;position:relative}
 .ph-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .ph-tile:hover img{transform:scale(1.04)}
@@ -542,14 +557,14 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <span class="pill rv"><i></i>The Only Strategy for the 0.1%</span>
     <h1 class="rv"><span class="a" lang="en">TRINITY ONE</span><span class="b"><span class="nw">전문가들이 모여</span> <span class="nw"><em>금융영업의 판</em>을 바꾸다</span></span></h1>
-    <p class="id rv"><span class="nw">세무사, 회계사, 변호사, 노무사 등</span> <span class="nw">다양한 전문가들이</span> <span class="nw">보험 컨설턴트와 한 팀으로</span><br><span class="nw">기업, 대표, 그리고 자산가의</span> <span class="nw">절세부터 승계까지</span> <span class="nw">고객에게 맞는 해법을 제시합니다</span></p>
+    <p class="id rv"><span class="nw">세무사, 회계사, 변호사, 노무사 등</span> <span class="nw">다양한 전문가들이</span> <span class="nw">금융 전문가와 한 팀으로</span><br><span class="nw">기업, 대표, 그리고 자산가의</span> <span class="nw">절세부터 승계까지</span> <span class="nw">고객에게 맞는 해법을 제시합니다</span></p>
     <div class="act rv">
       <a class="cta" href="#" data-cta="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡으로 커피챗 신청하기</a>
       <a class="ghost" href="#w-team">멤버 보기</a>
     </div>
     <p class="now rv">이제, 당신의 전문성을 트리니티원에서</p>
   </div>
-  <div class="jobs"><div class="in"><p class="lb">함께하는 전문가</p><ul><li>세무사</li><li>회계사</li><li>변호사</li><li>노무사</li><li>변리사</li><li>보험 컨설턴트</li></ul></div></div>
+  <div class="jobs"><div class="in"><p class="lb">함께하는 전문가</p><ul><li>세무사</li><li>회계사</li><li>변호사</li><li>노무사</li><li>변리사</li><li>금융 전문가</li></ul></div></div>
 </section>
 
 <!-- 2. 독백 -->
@@ -581,8 +596,8 @@ footer .sns svg{width:16px;height:16px}
       <p class="shift rv"><span class="nw">자격증 인플레이션, AI와 자동화,</span> <span class="nw">그리고 온라인으로 격화되는 무한경쟁</span></p>
     </div>
     <div class="bento m">
-      <article class="tile t1 hl glow rv"><div><h3>해마다 늘어나는 세무사</h3><p>세무사 시험은 매년 최소 700명을 합격시키고, 새로 개업하는 사무소가 늘면서 기장 수임은 <span class="nw">가격 경쟁으로</span> <span class="nw">흐르는 중</span></p></div><div><span class="big">700<small>명</small></span><p class="src">출처: 국세청 세무사자격심의위원회 최소합격인원 결정<span class="nw">(2025, 2026년 시험)</span></p></div></article>
-      <article class="tile t2 rv"><h3><span class="nw">AI가 가져가는</span><br class="d-only"> <span class="nw">기장과 신고</span></h3><p>장부 정리와 단순 신고는 자동화 서비스가 빠르게 대신하는 영역, 숫자를 맞추는 일만으로는 거래처가 비용을 낼 이유가 줄어드는 흐름</p></article>
+      <article class="tile t1 hl glow rv"><div><h3>해마다 늘어나는 전문직</h3><p>세무사 시험은 매년 최소 700명을 합격시키고, 새로 개업하는 사무소가 늘면서 기장 수임은 <span class="nw">가격 경쟁으로</span> <span class="nw">흐르는 중</span></p></div><div><span class="big">700<small>명</small></span><p class="src">출처: 국세청 세무사자격심의위원회 최소합격인원 결정<span class="nw">(2025, 2026년 시험)</span></p></div></article>
+      <article class="tile t2 rv"><h3 class="one">AI가 가져가는 본업과 전문성</h3><p>장부 정리와 단순 신고는 자동화 서비스가 빠르게 대신하는 영역, 숫자를 맞추는 일만으로는 거래처가 비용을 낼 이유가 줄어드는 흐름</p></article>
       <article class="tile t3 rv"><h3>전문가형 설계사의 등장</h3><p>단순 금융상품이 아닌 법인 절세, 상속 영역을 <span class="nw">두루 검토하는 설계사 증가</span><br>세무와 법률 전문가가 한 팀으로 붙는 <b class="nw">패밀리오피스형 자문</b>이 늘어나는 것도 같은 흐름</p></article>
       <article class="tile t4 glow rv"><div><h3>커지는 자산가 시장</h3><p>순자산 3,000만 달러 이상 서울의 초고액 자산가는 <span class="nw">1년 사이</span></p></div><div><span class="big">36.3<small>% 증가</small></span><p class="src">출처: 알트라타(Altrata), World Ultra Wealth Report 2026(2025년 기준)</p></div></article>
     </div>
@@ -611,13 +626,13 @@ footer .sns svg{width:16px;height:16px}
       <article class="card">
         <div class="txt1"><span class="no">03</span><h3>내가 만날 <em>시장</em>은<br>더 넓게</h3></div>
         <div class="art a-nest" aria-hidden="true"><div class="n3"><div class="n2"><div class="n1">기존 거래처</div><span>법인 대표</span></div><span>자산가</span></div></div>
-        <div class="txt2"><p class="key">기존 거래처를 넘어<br>법인 대표와 자산가 시장으로</p><p class="d">보험 컨설턴트가 쌓아온 고객 기반에<br>내 전문성을 더합니다</p></div>
+        <div class="txt2"><p class="key">기존 거래처를 넘어<br>법인 대표와 자산가 시장으로</p><p class="d">금융 전문가가 쌓아온 고객 기반에<br>내 전문성을 더합니다</p></div>
       </article>
     </div>
     <article class="case rv">
       <div class="net" aria-hidden="true">
-        <div class="node"><b>전문직</b>세무사, 노무사</div>
-        <div class="node"><b>컨설턴트</b>보험설계사</div>
+        <div class="node"><b>전문직</b>전문 자문</div>
+        <div class="node"><b>컨설턴트</b>재무 설계</div>
         <p class="x">한 팀으로</p>
         <div class="node c"><b>고객</b>병원장</div>
       </div>
@@ -638,16 +653,16 @@ footer .sns svg{width:16px;height:16px}
     <h2 id="team-h" class="h2 rv">트리니티원의 주요 멤버</h2>
     <p class="lead rv">각 분야의 <span class="nw">전문가들이 한 팀으로,</span><br><span class="nw">당신의 전문성이</span> <span class="nw">더 큰 기회로 이어지도록</span></p>
   </div>
-  <!-- 강경연, 김재민 카드는 2026-10-18 사용자 요청으로 숨김(삭제 아님). 다시 보이려면 hidden 을 지운다 -->
+  <!-- 강경연 카드는 숨김(삭제 아님). 김재민은 2026-12-24 사용자 요청으로 다시 보이게 함. 황산하는 자료 받기 전 자리만 둔다 -->
   <ul class="people" id="people">
     <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/kang-sinwoo.jpg" width="600" height="720" alt="강신우" loading="lazy"></div><div class="t"><p class="nm">강신우</p><p class="role">CFA | 대표</p><p class="bio"><span>트리니티원 대표</span><span>연세대학교 졸업</span><span>CFA Level 3 Candidate</span><span>CFP 자격인증자</span><span>투자자산운용사</span></p></div></li>
     <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/kim-hongkwon.jpg" width="600" height="720" alt="김홍권" loading="lazy"></div><div class="t"><p class="nm">김홍권</p><p class="role"><span class="nw">회계사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>회계법인베율 상무</span><span>서울대학교 졸업</span><span>前 삼일회계법인 Assurance</span><span>前 삼일회계법인 Tax</span><span>前 안진회계법인 Tax(가업승계)</span></p></div></li>
     <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/lee-juhyun.jpg" width="600" height="720" alt="이주현" loading="lazy"></div><div class="t"><p class="nm">이주현</p><p class="role"><span class="nw">세무사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>세무법인 엑스퍼트 창원점 대표</span><span>前 세무법인세종 다온지점 대표</span><span>前 창원세무서 세무상담 위원</span><span>저서 「공짜로는 알 수 없는 절세비법(병의원편)」</span><span>저서 「무조건 써먹는 세금상식」</span></p></div></li>
     <li data-tier="mem" class="person" data-hid hidden><div class="ph"><img src="assets/people/kang-kyungyeon.jpg" width="600" height="720" alt="강경연" loading="lazy"></div><div class="t"><p class="nm">강경연</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무법인 청년들 대표</span><span>부산지방세무사회 청년세무사 위원</span><span>부산세무사고시회 연구연수부 이사</span></p></div></li>
-    <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/heo-dogon.jpg" width="600" height="720" alt="허도곤" loading="lazy"></div><div class="t"><p class="nm">허도곤</p><p class="role">세무사 | 지점장</p><p class="bio"><span>허도곤세무회계사무소 대표</span><span>국세공무원 16년 근무</span><span>국세청 조사팀장 출신</span></p></div></li>
-    <li data-tier="mem" class="person" data-hid hidden><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
+    <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/heo-dogon.jpg" width="600" height="720" alt="허도곤" loading="lazy" class="crop-b"></div><div class="t"><p class="nm">허도곤</p><p class="role">세무사 | 지점장</p><p class="bio"><span>허도곤세무회계사무소 대표</span><span>국세공무원 16년 근무</span><span>국세청 조사팀장 출신</span></p></div></li>
+    <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
+    <li data-tier="mem" class="person rv" data-slot="PERSON_HWANG"><div class="ph ph-empty"><span>사진 준비 중</span></div><div class="t"><p class="nm">황산하</p><p class="role">직함 확인 중</p><p class="bio"><span>약력 자료 준비 중</span></p></div></li>
   </ul>
-  <div class="ppl-nav" aria-hidden="true"><span class="bar"><i id="ppl-bar"></i></span><span class="c" id="ppl-cnt"></span></div>
   <div class="mem-wrap" id="mem-wrap" hidden><p class="mem-lb">지점장</p><ul class="mems" id="mems"></ul></div>
   <div class="in">
     <div class="stats" id="stats">
@@ -682,10 +697,10 @@ footer .sns svg{width:16px;height:16px}
       <h2 id="sem-h" class="h2 rv">트리니티원의 세미나</h2>
     </div>
     <div class="bento s">
-      <figure class="ph-tile a1 rv"><img src="assets/photos/seminar-r08-800.jpg" width="800" height="597" alt="세미나 강의장 전경" loading="lazy"></figure>
+      <figure class="ph-tile a1 rv" data-pool="wide"><img src="assets/photos/seminar-r08-800.jpg" width="800" height="597" alt="트리니티원 세미나 현장" loading="lazy"></figure>
       <div class="tile a2 intro rv"><p class="big-q"><span class="nw">쟁점을 아는 것과</span> <span class="nw">고객 앞에서</span> <span class="nw">풀어내는 것은 다릅니다</span></p><p><span class="nw">가업승계, 가족법인, 사내근로복지기금부터</span> <span class="nw">법인전환과 퇴직금 컨설팅까지</span></p><p>트리니티원 세미나에서는 주요 쟁점은 물론, <span class="nw">실제 상담에서</span> <span class="nw">어떻게 설명하고 풀어가는지</span> <span class="nw">실무 노하우를 나눕니다</span></p><p><span class="nw">기업 대표와 컨설턴트,</span> <span class="nw">세무사와 회계사를 대상으로</span> <span class="nw">강의하는 전문가들이 함께합니다</span><br><span class="nw">트리니티원에서 이들은</span> <span class="nw">함께 고민하고</span> <span class="nw">경험을 나누는 동료가 됩니다</span></p></div>
-      <figure class="ph-tile a3 rv"><img src="assets/photos/seminar-4w-800.jpg" width="800" height="600" alt="강단에서 강의하는 강사" loading="lazy"></figure>
-      <figure class="ph-tile a4 rv"><img src="assets/photos/poster-1125-800.jpg" width="800" height="1131" alt="중소기업 핵심 절세설계와 전략 강의 포스터" loading="lazy" style="object-position:50% 20%"></figure>
+      <figure class="ph-tile a3 rv" data-pool="wide"><img src="assets/photos/seminar-4w-800.jpg" width="800" height="600" alt="트리니티원 세미나 현장" loading="lazy"></figure>
+      <figure class="ph-tile a4 rv" data-pool="tall"><img src="assets/photos/poster-1125-800.jpg" width="800" height="1131" alt="트리니티원 세미나 포스터" loading="lazy"></figure>
       <div class="tile a5 next-t rv" id="w-next"><p class="k">다가오는 강의</p><div class="meta"><span>날짜 미정</span><span>장소 미정</span></div><p class="t">다음 강의를 준비하고 있어요</p><p class="w">일정이 정해지면 이곳에 안내합니다</p><a class="btn" href="#" aria-disabled="true" tabindex="-1">강의 페이지 준비 중</a></div>
       <div class="tile a6 rv"><h3>주요 세미나 주제</h3><ul class="topics"><li>가업상속공제</li><li>가업승계증여특례</li><li>법인전환</li><li>사내근로복지기금</li><li>의료 자회사 설립</li><li>자기주식</li><li>병의원 절세</li><li>벤처투자 소득공제</li><li>투자조합</li><li>가족법인</li><li>세무조사</li><li>회계감사</li><li>투자유치</li></ul><a class="ghost sm-link" href="https://trinityone.co.kr/class-1125/" target="_blank" rel="noopener">주요 세미나 내용 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M7 17L17 7M9 7h8v8"/></svg></a></div>
     </div>
@@ -808,10 +823,10 @@ footer .sns svg{width:16px;height:16px}
       <h2 id="qa-h" class="h2 rv">트리니티원 <span class="nw">멤버십에 대한 궁금증</span></h2>
     </div>
     <div class="qa">
-      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb1" id="qbq1"><span class="t">트리니티원은 어떤 조직인가요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb1" role="region" aria-labelledby="qbq1" hidden><p>트리니티원은 인카금융서비스 소속의 법인, 자산가 시장 전문 보험컨설팅 조직입니다<br>법인 대표와 자산가의 경영과 승계 과정에서의 이슈를 전문직과 보험 컨설턴트가 함께 검토하고, 고객 맞춤형 솔루션을 제안합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb1" id="qbq1"><span class="t">트리니티원은 어떤 조직인가요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb1" role="region" aria-labelledby="qbq1" hidden><p>트리니티원은 인카금융서비스 소속의 법인, 자산가 시장 전문 보험컨설팅 조직입니다<br>법인 대표와 자산가의 경영과 승계 과정에서의 이슈를 전문직과 금융 전문가가 함께 검토하고, 고객 맞춤형 솔루션을 제안합니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb2" id="qbq2"><span class="t">전문 지식은 있지만, <span class="nw">영업 경험은 많지 않습니다</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb2" role="region" aria-labelledby="qbq2" hidden><p>전문적인 판단을 고객이 이해할 수 있는 제안으로 전달하는 과정도 중요합니다<br>트리니티원은 상담 화법부터 제안서 구성, 프레젠테이션까지 실전에 필요한 역량을 키울 수 있도록 지원합니다<br>실제 고객을 만나는 자리에도 필요시 전문직 선배가 동행해 제안 설명과 질문 대응을 함께합니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb3" id="qbq3"><span class="t">기존 고객에게 보험을 제안하기는 조심스러운데요</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb3" role="region" aria-labelledby="qbq3" hidden><p>오래 쌓아온 신뢰가 있으니 더 신중할 수밖에 없죠<br>그래서 고객에게 보험이 왜 필요한지부터 살펴봅니다<br>경영자의 갑작스러운 부재에 대비하거나 상속세 납부 재원을 준비하는 등, 고객이 미처 챙기지 못한 문제에 보험을 활용할 수 있습니다</p></div></div>
-      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb4" id="qbq4"><span class="t">제 거래처에만 제안하나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb4" role="region" aria-labelledby="qbq4" hidden><p>기존 거래처뿐 아니라 보험 컨설턴트가 관리하는 고객 중 내 전문성이 필요한 공동 컨설팅에도 참여합니다<br>동료가 쌓아온 고객 관계에 나의 전문 지식을 더해 법인 대표와 자산가의 과제를 함께 해결합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb4" id="qbq4"><span class="t">제 거래처에만 제안하나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb4" role="region" aria-labelledby="qbq4" hidden><p>기존 거래처뿐 아니라 금융 전문가가 관리하는 고객 중 내 전문성이 필요한 공동 컨설팅에도 참여합니다<br>동료가 쌓아온 고객 관계에 나의 전문 지식을 더해 법인 대표와 자산가의 과제를 함께 해결합니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb5" id="qbq5"><span class="t">본업이 있는데, 교육과 활동에 <span class="nw">얼마나 시간을</span> <span class="nw">써야 하나요?</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb5" role="region" aria-labelledby="qbq5" hidden><p>처음에는 5일간의 트레이닝 과정을 통해 법인 컨설팅과 보험상품, 고객 제안의 기초를 익힙니다<br>이후에는 정기 교육과 케이스 공유, 현장 동행으로 실무 경험을 쌓아 나갑니다<br>실제 일정과 참여 범위, 본업 병행 시 고려할 사항은 커피챗에서 자세히 안내합니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb6" id="qbq6"><span class="t">세무사, 회계사가 아닌 전문직도 멤버십에 들어갈 수 있나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb6" role="region" aria-labelledby="qbq6" hidden><p>네, 함께할 수 있습니다<br>직역마다 법인 대표와 자산가에게 건넬 수 있는 이야기가 다르기 때문이죠<br>노무사는 사내근로복지기금 같은 컨설팅을, 변리사는 벤처투자와 투자조합을 활용한 컨설팅을, 변호사는 유언대용신탁 같은 차세대 승계 모델을 맡습니다<br>여기에 세무사, 회계사와 협업해 기존 거래처에 새로운 자문을 제안할 수도 있습니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb7" id="qbq7"><span class="t">직원으로 채용되는 건가요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb7" role="region" aria-labelledby="qbq7" hidden><p>아니요, 트리니티원 지사에 위촉 형태로 합류합니다<br>근로계약을 맺는 직원 채용과는 다르며, 자세한 조건은 커피챗에서 안내합니다</p></div></div>
@@ -1107,6 +1122,27 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
 
   each('.qq', function (b) { b.addEventListener('click', function () { var a = d.getElementById(b.getAttribute('aria-controls')), open = a.hidden; a.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.closest('.qitem').classList.toggle('open', open); }); });
 
+  /* 세미나 사진: 들어올 때마다 섞어서 고르고, 화면에 보이는 동안 한 칸씩 천천히 바꾼다 */
+  (function () {
+    var POOL = { wide: [['seminar-8',800,441],['seminar-7',800,657],['seminar-4w',800,600],['seminar-6',800,676],['seminar-lecture',800,400],['seminar-r01',800,597],['seminar-r05',800,597],['seminar-r06',800,597],['seminar-r07',800,597],['seminar-r08',800,597],['seminar-r09',800,597]], tall: [['launch-poster',800,957],['poster-0728',800,1131],['poster-0908',800,1129],['poster-1013',800,1200],['poster-1125',800,1131],['poster-1201',800,1131],['seminar-r02',800,1067],['seminar-r03',800,1067],['seminar-r04',800,1067],['seminar-r10',800,1069],['seminar-r11',800,1069]] };
+    function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    var q = { wide: shuf(POOL.wide), tall: shuf(POOL.tall) }, tiles = d.querySelectorAll('.ph-tile[data-pool]');
+    function next(k) { if (!q[k].length) q[k] = shuf(POOL[k]); return q[k].shift(); }
+    function set(img, it) { img.src = 'assets/photos/' + it[0] + '-800.jpg'; img.width = it[1]; img.height = it[2]; }
+    function used() { return Array.prototype.map.call(tiles, function (t) { var im = t.querySelector('img:last-child'); return im.getAttribute('src'); }); }
+    Array.prototype.forEach.call(tiles, function (t) { set(t.querySelector('img'), next(t.getAttribute('data-pool'))); });
+    if (!motionOn) return;
+    var turn = 0, timer = null;
+    function swap() {
+      var t = tiles[turn++ % tiles.length], k = t.getAttribute('data-pool'), it, u = used(), guard = 0;
+      do { it = next(k); } while (u.indexOf('assets/photos/' + it[0] + '-800.jpg') > -1 && ++guard < 5);
+      var old = t.querySelector('img'), nw = old.cloneNode(); nw.className = 'nx'; nw.loading = 'eager';
+      nw.onload = function () { t.appendChild(nw); requestAnimationFrame(function () { requestAnimationFrame(function () { nw.classList.add('in'); }); }); setTimeout(function () { old.remove(); nw.className = ''; }, 1200); };
+      set(nw, it);
+    }
+    new IntersectionObserver(function (en) { clearInterval(timer); if (en[0].isIntersecting) timer = setInterval(swap, 3200); }, { threshold: 0.2 }).observe(d.querySelector('.bento.s'));
+  })();
+
   var sb = d.getElementById('sbar');
   /* 하단 바: 첫 화면과 마무리처럼 같은 버튼이 이미 보이는 곳에서는 숨긴다 */
   var heroIn = true, finIn = false;
@@ -1118,26 +1154,19 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   each('[data-dlg-close]', function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
   each('dialog.legal-dlg', function (g) { g.addEventListener('click', function (e) { if (e.target === g) g.close(); }); });
 
-  /* 멤버: 보이는 인원 수로 칸 수를 정하고, 휴대폰은 넘긴 만큼 선이 찬다 */
-  var ppl = d.getElementById('people'), pbar = d.getElementById('ppl-bar'), pcnt = d.getElementById('ppl-cnt');
-  var mems = d.getElementById('mems'), memWrap = d.getElementById('mem-wrap');
+  /* 멤버: 지점장이 2명 이상 보이면 대표와 사업단장 위, 지점장 아래로 나눈다(두 단 확정, 2026-12-24) */
+  var ppl = d.getElementById('people'), mems = d.getElementById('mems'), memWrap = d.getElementById('mem-wrap');
+  function vis(ul) { return Array.prototype.filter.call(ul.querySelectorAll('.person'), function (li) { return !li.hidden; }); }
   function pplLayout() {
-    /* 두 단 배치 확정(2026-12-24): 지점장이 2명 이상 보이면 대표와 사업단장 위, 지점장 아래로 나눈다 */
-    var mv = d.querySelectorAll('.person[data-tier="mem"]:not([hidden])').length;
-    var two = mv >= 2;
+    var two = d.querySelectorAll('.person[data-tier="mem"]:not([hidden])').length >= 2;
     each('.person[data-tier="mem"]', function (li) { (two ? mems : ppl).appendChild(li); });
     memWrap.hidden = !two;
-    var n = ppl.querySelectorAll('.person:not([hidden])').length;
-    var c = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : 4;
-    ppl.style.setProperty('--cols', c); ppl.setAttribute('data-cols', c);
-    pcnt.textContent = n + '명'; pplScroll();
+    var n = vis(ppl).length, c = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : 4;
+    ppl.setAttribute('data-cols', c);
+    if (matchMedia('(min-width:900px)').matches) ppl.style.setProperty('--cols', c); else ppl.style.removeProperty('--cols');
+    [ppl, mems].forEach(function (ul) { var v = vis(ul); v.forEach(function (li, i) { li.classList.toggle('wide', i === 0 && v.length % 2 === 1); }); });
   }
-  function pplScroll() {
-    var m = ppl.scrollWidth - ppl.clientWidth;
-    pbar.style.width = (m > 0 ? Math.max(ppl.clientWidth / ppl.scrollWidth, ppl.scrollLeft / m) * 100 : 100) + '%';
-  }
-  ppl.addEventListener('scroll', pplScroll, { passive: true });
-  addEventListener('resize', pplScroll);
+  addEventListener('resize', pplLayout);
   pplLayout();
   /* 미리보기 전용: 숨긴 멤버를 잠깐 보이게 한다(카드는 지우지 않고 hidden만 끄고 켠다) */
   each('[data-hidm]', function (b) {
