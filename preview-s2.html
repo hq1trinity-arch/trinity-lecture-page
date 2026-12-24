@@ -441,13 +441,42 @@ button{font:inherit;color:inherit}
 .fin figcaption{margin-top:10px;font-size:13px;color:var(--fg-3)}
 .fin h2{margin-top:52px;font-size:clamp(36px,6vw,84px);font-weight:900;letter-spacing:-0.055em;line-height:1.12}
 .fin .lead{margin-left:auto;margin-right:auto}
-/* 마무리(2026-12-24): 카톡 창구가 하나라 직군 고르기를 빼고 신청 버튼과 전화만 둔다 */
-.fin-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
-.fin-act .cta{height:64px;padding:0 36px;font-size:18px}
-.fin-act .ghost{height:64px;padding:0 28px;font-size:17px;background:rgba(11,11,14,.4)}
-.fin-act .ghost svg{width:16px;height:16px}
-.fin-note{margin-top:16px;font-size:14px;color:var(--fg-2)}
-@media (max-width:560px){ .fin-act{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto} }
+/* 마무리(2026-12-24): 전화보다 메신저로 먼저 묻는다는 점에 맞춰 커피챗 카드 하나로 모은다 */
+.chat{margin:48px auto 0;max-width:1040px;display:grid;text-align:left;border-radius:var(--r);overflow:hidden;background:rgba(20,20,26,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line-2)}
+:root[data-tone="bronze"] .chat{background:rgba(26,24,22,.82)}
+.chat-l,.chat-r,.chat-b{padding:28px 22px}
+.chat .k{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--acc)}
+.chat .k i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.chat .hd{margin-top:12px;font-size:clamp(28px,3.4vw,40px);font-weight:900;letter-spacing:-0.05em;line-height:1.22}
+.chat .pts{margin-top:22px;display:grid;gap:10px}
+.chat .pts li{position:relative;padding-left:30px;font-size:16px;line-height:1.5;color:var(--fg-2);letter-spacing:-0.03em}
+.chat .pts li::before{content:"";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:var(--acc-bg)}
+.chat .pts li::after{content:"";position:absolute;left:4px;top:6px;width:12px;height:12px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.5 2.4L10 3.3' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.5 2.4L10 3.3' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chat .pts b{color:var(--fg);font-weight:800}
+.chat-r{background:rgba(255,255,255,.035);border-top:1px solid var(--line)}
+.chat .cl{font-size:13px;font-weight:700;color:var(--fg-3);text-align:center}
+.chat .bub{margin-top:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.chat .bub li{max-width:100%;padding:11px 16px;border-radius:18px 18px 4px 18px;background:var(--kakao);color:var(--kakao-ink);font-size:15px;font-weight:700;letter-spacing:-0.03em;line-height:1.4;white-space:nowrap}
+.chat .typing{display:flex;gap:5px;width:max-content;margin-top:12px;padding:12px 16px;border-radius:18px 18px 18px 4px;background:var(--tile-2)}
+.chat .typing i{width:6px;height:6px;border-radius:50%;background:var(--fg-3);animation:dot 1.2s infinite}
+.chat .typing i:nth-child(2){animation-delay:.2s}.chat .typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chat-b{border-top:1px solid var(--line);text-align:center}
+.chat-b .cta{width:100%;height:64px;font-size:18px}
+.chat-b .note{margin-top:12px;font-size:14px;color:var(--fg-2)}
+/* 화면에 들어오면 질문이 하나씩 올라온다 */
+.js .chat .bub li,.js .chat .typing{opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.js .chat.on .bub li,.js .chat.on .typing{opacity:1;transform:none}
+.chat .bub li:nth-child(1){transition-delay:.3s}.chat .bub li:nth-child(2){transition-delay:.75s}.chat .bub li:nth-child(3){transition-delay:1.2s}.chat .bub li:nth-child(4){transition-delay:1.65s}.chat .typing{transition-delay:2.1s}
+@media (prefers-reduced-motion:reduce){ .js .chat .bub li,.js .chat .typing{opacity:1;transform:none;transition:none} .chat .typing i{animation:none} }
+@media (min-width:900px){
+  .chat{grid-template-columns:1fr 1fr;margin-top:60px}
+  .chat-l{padding:44px 44px 0}
+  .chat-r{grid-column:2;grid-row:1 / span 2;border-top:0;border-left:1px solid var(--line);padding:40px 40px;display:flex;flex-direction:column;justify-content:center}
+  .chat-b{grid-column:1;grid-row:2;border-top:0;padding:28px 44px 44px;text-align:left;align-self:end}
+  .chat .pts li{font-size:17px} .chat .pts li::before{top:3px} .chat .pts li::after{top:7px}
+  .chat .bub li{font-size:16px;padding:12px 18px}
+}
 @media (min-width:900px){ .fin{padding:140px 0 150px} .fin h2{margin-top:72px} }
 
 footer{border-top:1px solid var(--line);padding:48px 0 120px;font-size:14px;color:var(--fg-3)}
@@ -803,11 +832,26 @@ footer .sns svg{width:16px;height:16px}
     <figure class="rv"><blockquote>“나는 퍽이 있었던 <span class="nw">곳이 아니라,</span><br><span class="nw">앞으로 갈 곳으로 움직인다”</span></blockquote><figcaption>웨인 그레츠키, 아이스하키 선수</figcaption></figure>
     <h2 id="fin-h" class="rv">다음으로 함께할 전문가<br>바로 당신입니다</h2>
     <p class="lead rv"><span class="nw">혼자 고민하던 일,</span> <span class="nw">이제 트리니티원 동료들과 함께 풀어가세요</span><br>트리니티원과 함께 하는 어제와 다른 내일</p>
-    <div class="fin-act rv">
-      <a class="cta" href="#" data-cta="closing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>커피챗 신청하기</a>
-      <a class="ghost" href="tel:0221380797"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>02-2138-0797</a>
+    <div class="chat rv">
+      <div class="chat-l">
+        <p class="k"><i></i>COFFEE CHAT</p>
+        <p class="hd">궁금한 것부터<br>카톡으로 물어보세요</p>
+        <ul class="pts">
+          <li><b>8시간 안에</b> 답을 드려요</li>
+          <li><b>전문직 출신 선배</b>와 커피챗</li>
+          <li>충분히 듣고 <b>결정은 그다음에</b></li>
+        </ul>
+      </div>
+      <div class="chat-r" aria-label="커피챗에서 많이 묻는 질문">
+        <p class="cl">이런 질문부터 시작해요</p>
+        <ul class="bub"><li>본업과 병행할 수 있을까요?</li><li>영업 경험이 없어도 되나요?</li><li>거래처에 제안하기 조심스러워요</li><li>세무사, 회계사가 아니어도 되나요?</li></ul>
+        <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
+      </div>
+      <div class="chat-b">
+        <a class="cta" href="#" data-cta="closing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡으로 커피챗 신청하기</a>
+        <p class="note">질문만 남기셔도 괜찮아요</p>
+      </div>
     </div>
-    <p class="fin-note rv">카카오톡 채팅으로 편하게 문의해 주세요</p>
   </div>
 </section>
 </main>
