@@ -309,15 +309,17 @@ button{font:inherit;color:inherit}
 
 /* 7. 세미나: 사진 타일 묶음 */
 .bento.s{margin-top:48px}
-/* 휴대폰(2026-12-24): 사진 3장을 위에 한 덩어리로 모으고(큰 사진 1 + 작은 사진 2), 글 칸은 그 아래에 둔다 */
+/* 휴대폰(2026-12-24): 사진은 자르지 않고 전체를 보여준다. 남는 칸은 같은 사진을 흐리게 깔아 채운다 */
 @media (max-width:899px){
-  .bento.s{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+  .bento.s{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   .bento.s>*{grid-column:1 / -1}
-  .bento.s .a1{grid-column:1;grid-row:1 / span 2;order:0;min-height:0}
-  .bento.s .a3{grid-column:2;grid-row:1;order:0;min-height:0;aspect-ratio:1/1}
-  .bento.s .a4{grid-column:2;grid-row:2;order:0;min-height:0;aspect-ratio:1/1}
+  .bento.s .a1{order:0;min-height:0;aspect-ratio:4/3}
+  .bento.s .a3,.bento.s .a4{grid-column:span 1;order:0;min-height:0;aspect-ratio:4/5}
   .bento.s .a2{order:1;margin-top:6px}
   .bento.s .a5{order:2} .bento.s .a6{order:3}
+  .ph-tile::before{content:"";position:absolute;inset:-12%;background:var(--bg) center/cover no-repeat;filter:blur(18px) brightness(.45);transform:scale(1.1)}
+  .bento.s .ph-tile img{object-fit:contain!important;object-position:50% 50%!important}
+  .ph-tile:hover img{transform:none}
 }
 .ph-tile img{object-position:50% 30%}
 .ph-tile[data-pool="tall"] img{object-position:50% 12%}
@@ -1129,15 +1131,16 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
     var q = { wide: shuf(POOL.wide), tall: shuf(POOL.tall) }, tiles = d.querySelectorAll('.ph-tile[data-pool]');
     function next(k) { if (!q[k].length) q[k] = shuf(POOL[k]); return q[k].shift(); }
     function set(img, it) { img.src = 'assets/photos/' + it[0] + '-800.jpg'; img.width = it[1]; img.height = it[2]; }
+    function bg(t, it) { t.style.setProperty('--bg', "url('assets/photos/" + it[0] + "-480.jpg')"); }
     function used() { return Array.prototype.map.call(tiles, function (t) { var im = t.querySelector('img:last-child'); return im.getAttribute('src'); }); }
-    Array.prototype.forEach.call(tiles, function (t) { set(t.querySelector('img'), next(t.getAttribute('data-pool'))); });
+    Array.prototype.forEach.call(tiles, function (t) { var it = next(t.getAttribute('data-pool')); set(t.querySelector('img'), it); bg(t, it); });
     if (!motionOn) return;
     var turn = 0, timer = null;
     function swap() {
       var t = tiles[turn++ % tiles.length], k = t.getAttribute('data-pool'), it, u = used(), guard = 0;
       do { it = next(k); } while (u.indexOf('assets/photos/' + it[0] + '-800.jpg') > -1 && ++guard < 5);
       var old = t.querySelector('img'), nw = old.cloneNode(); nw.className = 'nx'; nw.loading = 'eager';
-      nw.onload = function () { t.appendChild(nw); requestAnimationFrame(function () { requestAnimationFrame(function () { nw.classList.add('in'); }); }); setTimeout(function () { old.remove(); nw.className = ''; }, 1200); };
+      nw.onload = function () { t.appendChild(nw); requestAnimationFrame(function () { requestAnimationFrame(function () { nw.classList.add('in'); }); }); setTimeout(function () { old.remove(); nw.className = ''; bg(t, it); }, 1200); };
       set(nw, it);
     }
     new IntersectionObserver(function (en) { clearInterval(timer); if (en[0].isIntersecting) timer = setInterval(swap, 3200); }, { threshold: 0.2 }).observe(d.querySelector('.bento.s'));
