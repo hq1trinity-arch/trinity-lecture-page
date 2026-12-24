@@ -462,7 +462,6 @@ footer .sns svg{width:16px;height:16px}
 .pv-panel .t{font-size:12px;font-weight:800;color:#666}
 .pv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0 14px;padding:3px;border-radius:12px;background:#f2f2f2}
 .pv-seg.two{grid-template-columns:1fr 1fr}
-.pv-seg.three{grid-template-columns:repeat(3,1fr)}
 .pv-seg button,.pv-seg a{display:flex;align-items:center;justify-content:center;height:34px;border:0;border-radius:9px;background:transparent;color:#555;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none}
 .pv-seg [aria-pressed="true"]{background:#111;color:#fff}
 .pv-note{font-size:12px;line-height:1.5;color:#777}
@@ -949,7 +948,6 @@ footer .sns svg{width:16px;height:16px}
     <p class="t">색감</p>
     <div class="pv-seg two" role="group" aria-label="색감 고르기"><button type="button" data-tone="mono">모노 블랙</button><button type="button" data-tone="bronze">블랙 + 브론즈</button></div>
     <p class="t">멤버</p>
-    <div class="pv-seg three" role="group" aria-label="멤버 배치"><button type="button" data-tier-mode="auto" aria-pressed="true">자동</button><button type="button" data-tier-mode="one" aria-pressed="false">한 묶음</button><button type="button" data-tier-mode="two" aria-pressed="false">두 단</button></div>
     <div class="pv-seg two" role="group" aria-label="숨긴 멤버 보기"><button type="button" data-hidm="0" aria-pressed="true">지금 공개 인원</button><button type="button" data-hidm="1" aria-pressed="false">숨긴 멤버 포함</button></div>
     <a class="pv-cmp" href="preview-design.html?d=s2">처음 시안2와 비교하기</a>
     <p class="pv-note">시안2를 따로 떼어 다듬는 작업본이에요</p>
@@ -1059,11 +1057,11 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
 
   /* 멤버: 보이는 인원 수로 칸 수를 정하고, 휴대폰은 넘긴 만큼 선이 찬다 */
   var ppl = d.getElementById('people'), pbar = d.getElementById('ppl-bar'), pcnt = d.getElementById('ppl-cnt');
-  var mems = d.getElementById('mems'), memWrap = d.getElementById('mem-wrap'), tierMode = 'auto';
+  var mems = d.getElementById('mems'), memWrap = d.getElementById('mem-wrap');
   function pplLayout() {
-    /* 지점장이 2명 이상 보이면 두 단(자동). 미리보기 메뉴에서 한 묶음, 두 단을 고정해 볼 수 있다 */
+    /* 두 단 배치 확정(2026-12-24): 지점장이 2명 이상 보이면 대표와 사업단장 위, 지점장 아래로 나눈다 */
     var mv = d.querySelectorAll('.person[data-tier="mem"]:not([hidden])').length;
-    var two = tierMode === 'two' || (tierMode === 'auto' && mv >= 2);
+    var two = mv >= 2;
     each('.person[data-tier="mem"]', function (li) { (two ? mems : ppl).appendChild(li); });
     memWrap.hidden = !two;
     var n = ppl.querySelectorAll('.person:not([hidden])').length;
@@ -1078,13 +1076,6 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   ppl.addEventListener('scroll', pplScroll, { passive: true });
   addEventListener('resize', pplScroll);
   pplLayout();
-  each('[data-tier-mode]', function (b) {
-    b.addEventListener('click', function () {
-      tierMode = b.getAttribute('data-tier-mode');
-      each('[data-tier-mode]', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      pplLayout();
-    });
-  });
   /* 미리보기 전용: 숨긴 멤버를 잠깐 보이게 한다(카드는 지우지 않고 hidden만 끄고 켠다) */
   each('[data-hidm]', function (b) {
     b.addEventListener('click', function () {
