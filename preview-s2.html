@@ -90,6 +90,8 @@ button{font:inherit;color:inherit}
 .hero .in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
 .hero h1{margin-top:26px;font-weight:800;letter-spacing:-0.05em;line-height:1.08}
 .hero h1 .a{display:block;font-size:clamp(52px,9vw,124px);font-weight:900;letter-spacing:-0.055em}
+/* 영문 표기(2026-12-24): 대문자라 자간을 덜 좁히고 한 줄 유지 */
+.hero h1 .a[lang="en"]{font-size:clamp(44px,13vw,116px);letter-spacing:-0.03em;white-space:nowrap}
 .hero h1 .b{display:block;margin-top:14px;font-size:clamp(26px,4vw,52px);color:var(--fg-2)}
 .hero h1 .b em{font-style:normal;color:var(--fg)}
 .hero .id{margin-top:26px;max-width:720px;color:var(--fg-2);font-size:clamp(16px,1.6vw,19px)}
@@ -483,7 +485,7 @@ footer .sns svg{width:16px;height:16px}
   <div class="bg" aria-hidden="true"><img src="assets/photos/seminar-7.jpg" width="1177" height="967" alt=""></div>
   <div class="in">
     <span class="pill rv"><i></i>The Only Strategy for the 0.1%</span>
-    <h1 class="rv"><span class="a">트리니티원</span><span class="b"><span class="nw">전문가들이 모여</span> <span class="nw"><em>금융영업의 판</em>을 바꾸다</span></span></h1>
+    <h1 class="rv"><span class="a" lang="en">TRINITY ONE</span><span class="b"><span class="nw">전문가들이 모여</span> <span class="nw"><em>금융영업의 판</em>을 바꾸다</span></span></h1>
     <p class="id rv"><span class="nw">세무사, 회계사, 변호사, 노무사 등</span> <span class="nw">다양한 전문가들이</span> <span class="nw">보험 컨설턴트와 한 팀으로</span><br><span class="nw">기업, 대표, 그리고 자산가의</span> <span class="nw">절세부터 승계까지</span> <span class="nw">고객에게 맞는 해법을 제시합니다</span></p>
     <div class="act rv">
       <a class="cta" href="#" data-cta="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>트리니티원 멤버십 알아보기</a>
