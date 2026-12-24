@@ -441,32 +441,13 @@ button{font:inherit;color:inherit}
 .fin figcaption{margin-top:10px;font-size:13px;color:var(--fg-3)}
 .fin h2{margin-top:52px;font-size:clamp(36px,6vw,84px);font-weight:900;letter-spacing:-0.055em;line-height:1.12}
 .fin .lead{margin-left:auto;margin-right:auto}
-/* 마무리(2026-12-24): 직군 고르기 → 인사말 확인 → 신청을 한 판에서 잇는다 */
-.fin #fin-job{transition:color .3s}
-.fin #fin-job.on{color:var(--acc)}
-.pick{margin:44px auto 0;max-width:1040px;border-radius:var(--r);overflow:hidden;background:rgba(20,20,26,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line-2)}
-:root[data-tone="bronze"] .pick{background:rgba(26,24,22,.8)}
-.pk-l,.pk-r{padding:28px 20px}
-.pk-r{border-top:1px solid var(--line);background:rgba(255,255,255,.03)}
-.pick .q{font-size:22px;font-weight:800;letter-spacing:-0.03em}
-.pick ul{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
-.pick button{width:100%;height:60px;padding:0 4px;border-radius:16px;border:1px solid var(--line-2);background:none;font-size:16px;font-weight:800;letter-spacing:-0.03em;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.pick button:hover{border-color:var(--acc)}
-.pick button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
-.pick button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.pick .msg{position:relative;padding:18px 20px;border-radius:18px 18px 4px 18px;background:var(--fg);color:var(--light-ink);text-align:left;font-size:16px;font-weight:600;line-height:1.6;letter-spacing:-0.03em}
-.pick .msg b{display:inline-block;min-width:3.4em;padding:0 .3em;text-align:center;font-weight:800;line-height:1.35;color:rgba(17,17,20,.55);border-bottom:2px dashed rgba(17,17,20,.35)}
-.pick .msg b.on{min-width:0;padding:0;color:var(--acc-deep);border-bottom-style:solid;border-color:var(--acc-deep)}
-.pick .note{margin-top:12px;font-size:14px;color:var(--fg-2)}
-.fin .pick .cta{width:100%;margin-top:16px;padding:0 16px}
-@media (min-width:900px){
-  .pick{display:grid;grid-template-columns:1fr 1fr;margin-top:56px}
-  .pk-l,.pk-r{padding:36px;display:flex;flex-direction:column}
-  .pk-r{border-top:0;border-left:1px solid var(--line);justify-content:space-between}
-  .pick .q{text-align:left}
-  .pick button{height:76px;font-size:18px;border-radius:18px}
-  .pick .msg{font-size:17px}
-}
+/* 마무리(2026-12-24): 카톡 창구가 하나라 직군 고르기를 빼고 신청 버튼과 전화만 둔다 */
+.fin-act{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:44px}
+.fin-act .cta{height:64px;padding:0 36px;font-size:18px}
+.fin-act .ghost{height:64px;padding:0 28px;font-size:17px;background:rgba(11,11,14,.4)}
+.fin-act .ghost svg{width:16px;height:16px}
+.fin-note{margin-top:16px;font-size:14px;color:var(--fg-2)}
+@media (max-width:560px){ .fin-act{flex-direction:column;align-items:stretch;max-width:340px;margin-left:auto;margin-right:auto} }
 @media (min-width:900px){ .fin{padding:140px 0 150px} .fin h2{margin-top:72px} }
 
 footer{border-top:1px solid var(--line);padding:48px 0 120px;font-size:14px;color:var(--fg-3)}
@@ -488,8 +469,6 @@ footer .sns svg{width:16px;height:16px}
 .sbar .tel{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08)}
 .sbar .tel svg{width:20px;height:20px}
 @media (min-width:900px){ .sbar{display:none} }
-.toast{position:fixed;left:50%;bottom:96px;z-index:60;transform:translate(-50%,20px);opacity:0;padding:14px 18px;border-radius:14px;background:var(--fg);color:var(--bg);font-size:14px;line-height:1.5;white-space:pre-line;text-align:center;pointer-events:none;transition:opacity .25s,transform .25s}
-.toast.is-on{opacity:1;transform:translate(-50%,0)}
 .legal-dlg{width:min(720px,calc(100% - 24px));max-height:min(82vh,820px);padding:0;border:0;border-radius:18px;color:#111}
 .legal-dlg::backdrop{background:rgba(0,0,0,.6)}
 .legal-dlg .dlg-in{display:flex;flex-direction:column;max-height:inherit}
@@ -822,19 +801,13 @@ footer .sns svg{width:16px;height:16px}
   <div class="bg" aria-hidden="true"><img src="assets/site/photo-quote.jpg" width="1400" height="560" alt="" loading="lazy"></div>
   <div class="in">
     <figure class="rv"><blockquote>“나는 퍽이 있었던 <span class="nw">곳이 아니라,</span><br><span class="nw">앞으로 갈 곳으로 움직인다”</span></blockquote><figcaption>웨인 그레츠키, 아이스하키 선수</figcaption></figure>
-    <h2 id="fin-h" class="rv">다음으로 함께할 <span id="fin-job">전문가</span><br>바로 당신입니다</h2>
+    <h2 id="fin-h" class="rv">다음으로 함께할 전문가<br>바로 당신입니다</h2>
     <p class="lead rv"><span class="nw">혼자 고민하던 일,</span> <span class="nw">이제 트리니티원 동료들과 함께 풀어가세요</span><br>트리니티원과 함께 하는 어제와 다른 내일</p>
-    <div class="pick rv">
-      <div class="pk-l">
-        <p class="q">어떤 전문직이신가요?</p>
-        <ul role="group" aria-label="직군 고르기"><li><button type="button" data-job="세무사" aria-pressed="false">세무사</button></li><li><button type="button" data-job="회계사" aria-pressed="false">회계사</button></li><li><button type="button" data-job="변호사" aria-pressed="false">변호사</button></li><li><button type="button" data-job="노무사" aria-pressed="false">노무사</button></li><li><button type="button" data-job="변리사" aria-pressed="false">변리사</button></li><li><button type="button" data-job="그 외 전문직" aria-pressed="false">그 외 전문직</button></li></ul>
-      </div>
-      <div class="pk-r">
-        <p class="msg" aria-live="polite">안녕하세요, <b id="msg-job">직군</b>입니다<br><span class="nw">트리니티원 멤버십 커피챗을</span> <span class="nw">신청하고 싶어요</span></p>
-        <a class="cta" id="fin-cta" href="#" data-cta="closing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span id="fin-lb">트리니티원 멤버십 알아보기</span></a>
-        <p class="note" id="fin-note">직군을 고르면 인사말이 완성돼요</p>
-      </div>
+    <div class="fin-act rv">
+      <a class="cta" href="#" data-cta="closing"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>커피챗 신청하기</a>
+      <a class="ghost" href="tel:0221380797"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>02-2138-0797</a>
     </div>
+    <p class="fin-note rv">카카오톡 채팅으로 편하게 문의해 주세요</p>
   </div>
 </section>
 </main>
@@ -857,7 +830,6 @@ footer .sns svg{width:16px;height:16px}
   <a class="cta" href="#" data-cta="sticky"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>멤버십 알아보기</a>
   <a class="tel" href="tel:0221380797" aria-label="대표번호 02-2138-0797로 전화"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog class="legal-dlg" id="dlg-terms" aria-labelledby="dlg-terms-t">
   <div class="dlg-in">
@@ -1093,30 +1065,6 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   each('.give', function (g) { var s = g.querySelector('.shots'); g.querySelectorAll('.arr button').forEach(function (b) { b.addEventListener('click', function () { s.scrollBy({ left: +b.getAttribute('data-d') * s.clientWidth, behavior: 'smooth' }); }); }); });
 
   each('.qq', function (b) { b.addEventListener('click', function () { var a = d.getElementById(b.getAttribute('aria-controls')), open = a.hidden; a.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.closest('.qitem').classList.toggle('open', open); }); });
-
-  function toast(m) { var t = d.getElementById('toast'); t.textContent = m; t.classList.add('is-on'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove('is-on'); }, 3200); }
-  function copy(txt) {
-    try { if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).catch(function () {}); return; } } catch (e) {}
-    try { var ta = d.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; d.body.appendChild(ta); ta.select(); d.execCommand('copy'); d.body.removeChild(ta); } catch (e) {}
-  }
-  /* 마무리: 직군을 고르면 제목, 인사말, 버튼 문구가 함께 바뀌고, 신청 버튼을 누를 때 인사말을 복사한다 */
-  var job = '';
-  each('[data-job]', function (b) {
-    b.addEventListener('click', function () {
-      job = b.getAttribute('data-job'); var etc = job === '그 외 전문직', nm = etc ? '전문직' : job;
-      each('[data-job]', function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      var h = d.getElementById('fin-job'), m = d.getElementById('msg-job');
-      h.textContent = etc ? '전문가' : job; h.classList.add('on');
-      m.textContent = nm; m.classList.add('on');
-      d.getElementById('fin-lb').textContent = '커피챗 신청하기';
-      d.getElementById('fin-note').textContent = '누르면 인사말이 복사돼요, 채팅창에 붙여넣어 주세요';
-    });
-  });
-  d.getElementById('fin-cta').addEventListener('click', function () {
-    if (!job) return;
-    copy('안녕하세요, ' + (job === '그 외 전문직' ? '전문직' : job) + '입니다\n트리니티원 멤버십 커피챗을 신청하고 싶어요');
-    toast('인사말을 복사했어요\n카톡 채팅창에 붙여넣어 주세요');
-  });
 
   var sb = d.getElementById('sbar');
   new IntersectionObserver(function (en) { sb.classList.toggle('on', !en[0].isIntersecting); }, { threshold: 0 }).observe(d.querySelector('.hero'));
