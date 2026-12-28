@@ -48,6 +48,8 @@ button{font:inherit;color:inherit}
 .pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);font-size:13px;font-weight:700;color:var(--fg-2)}
 .pill i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .h2{font-size:clamp(32px,4.8vw,64px);font-weight:800;letter-spacing:-0.045em;line-height:1.15}
+/* 380px 이하: 섹션 제목이 한 줄에 1~4% 넘쳐 마지막 단어만 떨어지던 것을 막는다(32 → 30px, 약 6%) */
+@media (max-width:380px){.h2{font-size:30px}}
 .h2 em{font-style:normal;color:var(--acc)}
 .lead{margin-top:18px;color:var(--fg-2);font-size:clamp(16px,1.5vw,19px)}
 .sec{padding:96px 0}
@@ -327,6 +329,11 @@ button{font:inherit;color:inherit}
 .ph-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .ph-tile:hover img{transform:scale(1.04)}
 .intro .big-q{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-0.04em;line-height:1.35}
+/* 둘째 줄 "고객 앞에서 풀어내는 것은 다릅니다"를 한 줄로: 칸 폭에 맞춰 글자를 조금 줄인다(375px 기준 약 9%). 360px 이하는 줄이면 10%를 넘어 원래 크기로 두 줄 나눔 */
+.intro{container-type:inline-size}
+.intro .big-q{font-size:min(clamp(24px,2.6vw,32px),calc(100cqi / 13.1))}
+.intro .big-q .bq2{white-space:nowrap}
+@media (max-width:374px){.intro .big-q{font-size:24px}.intro .big-q .bq2{white-space:normal}}
 .intro p{margin-top:12px}
 .topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .topics li{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--fg)}
@@ -578,7 +585,7 @@ footer .sns svg{width:16px;height:16px}
       <ol>
         <li>기장료는 몇 년째 그대로다<br>아니, 솔직히 더 떨어졌다</li>
         <li><span class="nw">이제는 AI로 기장을 싸게 해 준다는</span> <span class="nw">광고까지 나온다</span></li>
-        <li class="call"><small><span class="nw">몇 년을 함께한 거래처 대표님이</span> <span class="nw">전화를 주셨다</span></small><b><span class="nw">“세무사님은 왜 이런 컨설팅은</span> <span class="nw">안 해 주세요?”</span></b></li>
+        <li class="call"><small><span class="nw">몇 년을 함께한 거래처 대표님이</span> <span class="nw">전화를 주셨다</span></small><b><span class="nw">“세무사님은</span> <span class="nw">왜 이런 컨설팅은 안 해 주세요?”</span></b></li>
         <li><span class="nw">내 거래처를 지키려면</span><br><span class="nw">컨설팅과 금융상품을</span> <span class="nw">제대로 알아야 한다</span></li>
         <li class="last">이대로는 안 되겠다<span class="caret" aria-hidden="true"></span></li>
       </ol>
@@ -595,10 +602,10 @@ footer .sns svg{width:16px;height:16px}
       <p class="shift rv"><span class="nw">자격증 인플레이션, AI와 자동화,</span> <span class="nw">그리고 온라인으로 격화되는 무한경쟁</span></p>
     </div>
     <div class="bento m">
-      <article class="tile t1 hl glow rv"><div><h3>해마다 늘어나는 전문직</h3><p>세무사 시험은 매년 최소 700명을 합격시키고, 새로 개업하는 사무소가 늘면서 기장 수임은 <span class="nw">가격 경쟁으로</span> <span class="nw">흐르는 중</span></p></div><div><span class="big">700<small>명</small></span><p class="src">출처: 국세청 세무사자격심의위원회 최소합격인원 결정<span class="nw">(2025, 2026년 시험)</span></p></div></article>
-      <article class="tile t2 rv"><h3 class="one">AI가 가져가는 본업과 전문성</h3><p>장부 정리와 단순 신고는 자동화 서비스가 빠르게 대신하는 영역, 숫자를 맞추는 일만으로는 거래처가 비용을 낼 이유가 줄어드는 흐름</p></article>
-      <article class="tile t3 rv"><h3>전문가형 설계사의 등장</h3><p>단순 금융상품이 아닌 법인 절세, 상속 영역을 <span class="nw">두루 검토하는 설계사 증가</span><br>세무와 법률 전문가가 한 팀으로 붙는 <b class="nw">패밀리오피스형 자문</b>이 늘어나는 것도 같은 흐름</p></article>
-      <article class="tile t4 glow rv"><div><h3>커지는 자산가 시장</h3><p>순자산 3,000만 달러 이상 서울의 초고액 자산가는 <span class="nw">1년 사이</span></p></div><div><span class="big">36.3<small>% 증가</small></span><p class="src">출처: 알트라타(Altrata), World Ultra Wealth Report 2026(2025년 기준)</p></div></article>
+      <article class="tile t1 hl glow rv"><div><h3>해마다 늘어나는 전문직</h3><p><span class="nw">세무사 시험은</span> <span class="nw">매년 최소 700명을 합격시키고,</span> <span class="nw">새로 개업하는 사무소가 늘면서</span> <span class="nw">기장 수임은</span> <span class="nw">가격 경쟁으로</span> <span class="nw">흐르는 중</span></p></div><div><span class="big">700<small>명</small></span><p class="src">출처: 국세청 세무사자격심의위원회 최소합격인원 결정<span class="nw">(2025, 2026년 시험)</span></p></div></article>
+      <article class="tile t2 rv"><h3 class="one">AI가 가져가는 본업과 전문성</h3><p><span class="nw">장부 정리와 단순 신고는</span> <span class="nw">자동화 서비스가</span> <span class="nw">빠르게 대신하는 영역,</span> <span class="nw">숫자를 맞추는 일만으로는</span> <span class="nw">거래처가</span> <span class="nw">비용을 낼 이유가</span> <span class="nw">줄어드는 흐름</span></p></article>
+      <article class="tile t3 rv"><h3>전문가형 설계사의 등장</h3><p>단순 금융상품이 아닌 법인 절세, 상속 영역을 <span class="nw">두루 검토하는 설계사 증가</span><br><span class="nw">세무와 법률 전문가가</span> <span class="nw">한 팀으로 붙는</span> <span class="nw"><b>패밀리오피스형 자문</b>이</span> <span class="nw">늘어나는 것도 같은 흐름</span></p></article>
+      <article class="tile t4 glow rv"><div><h3>커지는 자산가 시장</h3><p><span class="nw">순자산 3,000만 달러 이상</span> <span class="nw">서울의 초고액 자산가는</span> <span class="nw">1년 사이</span></p></div><div><span class="big">36.3<small>% 증가</small></span><p class="src"><span class="nw">출처: 알트라타(Altrata),</span> <span class="nw">World Ultra Wealth Report 2026</span><wbr><span class="nw">(2025년 기준)</span></p></div></article>
     </div>
   </div>
 </section>
@@ -618,7 +625,7 @@ footer .sns svg{width:16px;height:16px}
         <div class="txt2"><p class="key"><span class="nw">고객에게 제안할 수 있는 대안이</span> <span class="nw">더욱 다양해집니다</span></p></div>
       </article>
       <article class="card">
-        <div class="txt1"><span class="no">02</span><h3>전문성은 새로운<br><em>수익</em>으로</h3></div>
+        <div class="txt1"><span class="no">02</span><h3>전문성은<br>새로운 <em>수익</em>으로</h3></div>
         <div class="art a-two" aria-hidden="true"><div class="bk"><small>본업에서</small><b>소득</b></div><i>+</i><div class="bk on"><small>트리니티원에서</small><b>추가 수익</b></div></div>
         <div class="txt2"><p class="key">전문직 본업 소득에 더해,<br><span class="nw">내 전문성을 활용한</span> <span class="nw">추가 수익의 기회까지</span></p><p class="d">본업과 트리니티원에서 얻는 수익,<br><span class="nw">두 축을 통해</span> <span class="nw">어제보다 여유로운 라이프를</span></p></div>
       </article>
@@ -639,7 +646,7 @@ footer .sns svg{width:16px;height:16px}
         <p class="tag">공동 컨설팅 케이스</p>
         <h3>병원 운영부터<br>병원장님의 상속 준비까지</h3>
         <p><span class="nw">금융 전문가가 관리하던 병원장 고객에</span> <span class="nw">세무사와 노무사가 합류</span></p>
-        <p class="hl"><span class="nw">사내근로복지기금과 가족법인,</span> <span class="nw">나아가 상속 재원 마련까지</span> <span class="nw">함께 입체적으로 검토한</span> <span class="nw">공동 컨설팅</span></p>
+        <p class="hl"><span class="nw">사내근로복지기금과 가족법인,</span> <span class="nw">나아가 상속 재원 마련까지</span> <span class="nw">함께 입체적으로 검토한 공동 컨설팅</span></p>
       </div>
     </article>
   </div>
@@ -656,7 +663,7 @@ footer .sns svg{width:16px;height:16px}
   <ul class="people" id="people">
     <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/kang-sinwoo.jpg" width="600" height="720" alt="강신우" loading="lazy"></div><div class="t"><p class="nm">강신우</p><p class="role">CFA | 대표</p><p class="bio"><span>트리니티원 대표</span><span>연세대학교 졸업</span><span>CFA Level 3 Candidate</span><span>CFP 자격인증자</span><span>투자자산운용사</span></p></div></li>
     <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/kim-hongkwon.jpg" width="600" height="720" alt="김홍권" loading="lazy"></div><div class="t"><p class="nm">김홍권</p><p class="role"><span class="nw">회계사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>회계법인베율 상무</span><span>서울대학교 졸업</span><span>前 삼일회계법인 Assurance</span><span>前 삼일회계법인 Tax</span><span>前 안진회계법인 Tax(가업승계)</span></p></div></li>
-    <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/lee-juhyun.jpg" width="600" height="720" alt="이주현" loading="lazy"></div><div class="t"><p class="nm">이주현</p><p class="role"><span class="nw">세무사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>세무법인 엑스퍼트 창원점 대표</span><span>前 세무법인세종 다온지점 대표</span><span>前 창원세무서 세무상담 위원</span><span>저서 「공짜로는 알 수 없는 절세비법(병의원편)」</span><span>저서 「무조건 써먹는 세금상식」</span></p></div></li>
+    <li data-tier="lead" class="person rv"><div class="ph"><img src="assets/people/lee-juhyun.jpg" width="600" height="720" alt="이주현" loading="lazy"></div><div class="t"><p class="nm">이주현</p><p class="role"><span class="nw">세무사 | 사업단장</span> <span class="nw">(총괄)</span></p><p class="bio"><span>세무법인 엑스퍼트 창원점 대표</span><span>前 세무법인세종 <span class="nw">다온지점 대표</span></span><span>前 창원세무서 세무상담 위원</span><span>저서 「공짜로는 알 수 없는 절세비법(병의원편)」</span><span>저서 「무조건 써먹는 세금상식」</span></p></div></li>
     <li data-tier="mem" class="person" data-hid hidden><div class="ph"><img src="assets/people/kang-kyungyeon.jpg" width="600" height="720" alt="강경연" loading="lazy"></div><div class="t"><p class="nm">강경연</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무법인 청년들 대표</span><span>부산지방세무사회 청년세무사 위원</span><span>부산세무사고시회 연구연수부 이사</span></p></div></li>
     <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/heo-dogon-v3.jpg" width="600" height="720" alt="허도곤" loading="lazy"></div><div class="t"><p class="nm">허도곤</p><p class="role">세무사 | 지점장</p><p class="bio"><span>허도곤세무회계사무소 대표</span><span>국세공무원 16년 근무</span><span>국세청 조사팀장 출신</span></p></div></li>
     <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
@@ -680,11 +687,11 @@ footer .sns svg{width:16px;height:16px}
     </div>
     <div class="rv-nav"><p class="who"><span class="chip" id="rv-who" aria-live="polite">세무사 FA</span></p><div class="ctl"><button type="button" id="rv-prev" aria-label="이전 후기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M15 5l-7 7 7 7"/></svg></button><span class="cnt" id="rv-cnt">01 / 05</span><button type="button" id="rv-next" aria-label="다음 후기"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="voices" id="voices">
-    <div class="voice" id="rv1" data-who="세무사 FA"><div><p class="lab">합류 전</p><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 <span class="nw">늘 불안했어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“이제는 가결산 자료 들고 <span class="nw">제가 먼저 찾아가요”</span></p></div><p class="tx">대표님이 “기장하면서 왜 이런 얘기는 <span class="nw">안 해주셨어요?”</span> 하시면 정말 아찔하잖아요, 그래서 요즘은 제가 먼저 이것저것 챙겨서 말씀드리는데 기장만 맡기시던 대표님들이 이제 다른 것도 물어보세요</p><div class="bar"><i></i></div></div>
-    <div class="voice" id="rv2" data-who="노무사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“노무사는 문제가 터지고 나서야 <span class="nw">찾으셨어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“지금은 회계사, 세무사님과 미리 <span class="nw">원장님을 만나요”</span></p></div><p class="tx">4대보험이 너무 부담스러운 원장님이 계셨는데, 세무는 세무사님이, 인사노무는 제가 맡았어요, 혼자 갔으면 제 분야 얘기밖에 <span class="nw">못 했을 텐데</span>, 같이 가니 원장님 질문이 끝이 없더라고요</p><div class="bar"><i></i></div></div>
-    <div class="voice" id="rv3" data-who="세무사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“거래처 늘리는 것 말고는 답이 없는 <span class="nw">줄 알았어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“지금은 본업 말고 <span class="nw">소득이 하나 더 있어요”</span></p></div><p class="tx">그 소득으로 사무실에 사람을 한 명 더 뽑았고 가족이랑 보내는 시간도 늘었어요, 여유가 생기니까 본업도 덜 쫓기면서 해요</p><div class="bar"><i></i></div></div>
-    <div class="voice" id="rv4" data-who="회계사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“회계사는 회계감사만 하는 줄 아는 <span class="nw">대표님이 많았어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“요즘은 ‘회계사님이 이런 것도 하세요?’ <span class="nw">소리를 들어요”</span></p></div><p class="tx">트리니티원에서 배운 컨설팅 기법으로 가업승계나 법인전환 얘기를 먼저 꺼내니 대표님 반응이 확실히 다르고, 소개도 많이 시켜주세요</p><div class="bar"><i></i></div></div>
-    <div class="voice" id="rv5" data-who="변호사 FA" hidden><div><p class="lab">합류 전</p><p class="bf">“변호사는 일이 터진 다음에 찾는 <span class="nw">사람이었죠”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“이제는 일이 생기기 전에 <span class="nw">대표님을 만나요”</span></p></div><p class="tx">가업승계나 상속 얘기로 미리 뵈니까 대화가 완전히 달라져서, 자녀분 얘기나 회사를 어떻게 넘겨줄지 같은 고민을 대표님이 먼저 꺼내세요</p><div class="bar"><i></i></div></div></div>
+    <div class="voice" id="rv1" data-who="세무사 FA"><div><p class="lab">합류 전</p><p class="bf">“제 거래처에 누가 먼저 제안할까 봐 <span class="nw">늘 불안했어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af">“이제는 가결산 자료 들고 <span class="nw">제가 먼저 찾아가요”</span></p></div><p class="tx"><span class="nw">대표님이</span> <span class="nw">“기장하면서</span> <span class="nw">왜 이런 얘기는 안 해주셨어요?”</span> <span class="nw">하시면</span> <span class="nw">정말 아찔하잖아요,</span> <span class="nw">그래서 요즘은</span> <span class="nw">제가 먼저 이것저것 챙겨서</span> <span class="nw">말씀드리는데</span> <span class="nw">기장만 맡기시던 대표님들이</span> <span class="nw">이제 다른 것도 물어보세요</span></p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv2" data-who="노무사 FA" hidden><div><p class="lab">합류 전</p><p class="bf"><span class="nw">“노무사는</span> <span class="nw">문제가 터지고 나서야 찾으셨어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af"><span class="nw">“지금은</span> <span class="nw">회계사, 세무사님과</span> <span class="nw">미리 원장님을 만나요”</span></p></div><p class="tx"><span class="nw">4대보험이 너무 부담스러운</span> <span class="nw">원장님이 계셨는데,</span> <span class="nw">세무는 세무사님이,</span> <span class="nw">인사노무는 제가 맡았어요,</span> <span class="nw">혼자 갔으면</span> <span class="nw">제 분야 얘기밖에 못 했을 텐데,</span> <span class="nw">같이 가니</span> <span class="nw">원장님 질문이 끝이 없더라고요</span></p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv3" data-who="세무사 FA" hidden><div><p class="lab">합류 전</p><p class="bf"><span class="nw">“거래처 늘리는 것 말고는</span> <span class="nw">답이 없는 줄 알았어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af"><span class="nw">“지금은 본업 말고</span> <span class="nw">소득이 하나 더 있어요”</span></p></div><p class="tx"><span class="nw">그 소득으로</span> <span class="nw">사무실에 사람을 한 명 더 뽑았고</span> <span class="nw">가족이랑 보내는 시간도 늘었어요,</span> <span class="nw">여유가 생기니까</span> <span class="nw">본업도 덜 쫓기면서 해요</span></p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv4" data-who="회계사 FA" hidden><div><p class="lab">합류 전</p><p class="bf"><span class="nw">“회계사는</span> <span class="nw">회계감사만 하는 줄 아는</span> <span class="nw">대표님이 많았어요”</span></p></div><div><p class="lab a">합류 후</p><p class="af"><span class="nw">“요즘은</span> <span class="nw">‘회계사님이 이런 것도 하세요?’</span> <span class="nw">소리를 들어요”</span></p></div><p class="tx"><span class="nw">트리니티원에서 배운</span> <span class="nw">컨설팅 기법으로</span> <span class="nw">가업승계나 법인전환 얘기를</span> <span class="nw">먼저 꺼내니</span> <span class="nw">대표님 반응이 확실히 다르고,</span> <span class="nw">소개도 많이 시켜주세요</span></p><div class="bar"><i></i></div></div>
+    <div class="voice" id="rv5" data-who="변호사 FA" hidden><div><p class="lab">합류 전</p><p class="bf"><span class="nw">“변호사는</span> <span class="nw">일이 터진 다음에 찾는 사람이었죠”</span></p></div><div><p class="lab a">합류 후</p><p class="af"><span class="nw">“이제는 일이 생기기 전에</span> <span class="nw">대표님을 만나요”</span></p></div><p class="tx"><span class="nw">가업승계나 상속 얘기로</span> <span class="nw">미리 뵈니까</span> <span class="nw">대화가 완전히 달라져서,</span> <span class="nw">자녀분 얘기나</span> <span class="nw">회사를 어떻게 넘겨줄지 같은 고민을</span> <span class="nw">대표님이 먼저 꺼내세요</span></p><div class="bar"><i></i></div></div></div>
   </div>
 </section>
 
@@ -697,7 +704,7 @@ footer .sns svg{width:16px;height:16px}
     </div>
     <div class="bento s">
       <figure class="ph-tile a1 rv" data-pool="wide"><img src="assets/photos/seminar-r08-800.jpg" width="800" height="597" alt="트리니티원 세미나 현장" loading="lazy"></figure>
-      <div class="tile a2 intro rv"><p class="big-q"><span class="nw">쟁점을 아는 것과</span> <span class="nw">고객 앞에서</span> <span class="nw">풀어내는 것은 다릅니다</span></p><p><span class="nw">가업승계, 가족법인, 사내근로복지기금부터</span> <span class="nw">법인전환과 퇴직금 컨설팅까지</span></p><p>트리니티원 세미나에서는 주요 쟁점은 물론, <span class="nw">실제 상담에서</span> <span class="nw">어떻게 설명하고 풀어가는지</span> <span class="nw">실무 노하우를 나눕니다</span></p><p><span class="nw">기업 대표와 금융 전문가,</span> <span class="nw">세무사와 회계사를 대상으로</span> <span class="nw">강의하는 전문가들이 함께합니다</span><br><span class="nw">트리니티원에서 이들은</span> <span class="nw">함께 고민하고</span> <span class="nw">경험을 나누는 동료가 됩니다</span></p></div>
+      <div class="tile a2 intro rv"><p class="big-q"><span class="nw">쟁점을 아는 것과</span> <span class="bq2"><span class="nw">고객 앞에서</span> <span class="nw">풀어내는 것은 다릅니다</span></span></p><p><span class="nw">가업승계, 가족법인, 사내근로복지기금부터</span> <span class="nw">법인전환과 퇴직금 컨설팅까지</span></p><p>트리니티원 세미나에서는 주요 쟁점은 물론, <span class="nw">실제 상담에서</span> <span class="nw">어떻게 설명하고 풀어가는지</span> <span class="nw">실무 노하우를 나눕니다</span></p><p><span class="nw">기업 대표와 금융 전문가,</span> <span class="nw">세무사와 회계사를 대상으로</span> <span class="nw">강의하는 전문가들이 함께합니다</span><br><span class="nw">트리니티원에서 이들은</span> <span class="nw">함께 고민하고</span> <span class="nw">경험을 나누는 동료가 됩니다</span></p></div>
       <figure class="ph-tile a3 rv" data-pool="wide"><img src="assets/photos/seminar-4w-800.jpg" width="800" height="600" alt="트리니티원 세미나 현장" loading="lazy"></figure>
       <figure class="ph-tile a4 rv" data-pool="tall"><img src="assets/photos/poster-1125-800.jpg" width="800" height="1131" alt="트리니티원 세미나 포스터" loading="lazy"></figure>
       <div class="tile a5 next-t rv" id="w-next"><p class="k">다가오는 강의</p><div class="meta"><span>날짜 미정</span><span>장소 미정</span></div><p class="t">다음 강의를 준비하고 있어요</p><p class="w">일정이 정해지면 이곳에 안내합니다</p><a class="btn" href="#" aria-disabled="true" tabindex="-1">강의 페이지 준비 중</a></div>
@@ -707,21 +714,21 @@ footer .sns svg{width:16px;height:16px}
       <span class="pill rv"><i></i>세미나 수강 설문에서</span>
       <p class="q rv"><b>Q</b>강의 중 가장 유익했던 내용</p>
       <ul class="svl">
-        <li>개인투자조합 소득공제 절세방법에 대해서 구체적으로 알 수 있었고, AI를 활용한 실무 적용 사례들도 실질적으로 정말 크게 도움이 될 것 같습니다</li>
-        <li>절차와 필요서류를 자세히 열거해주셔서 좋았고, 단순 이론이 아니라 실무에 바로 쓸 수 있게 얘기해주셔서 감사했습니다</li>
-        <li>AI는 너무 신기했다, 나도 열심히 쓴다고 쓰는데 사실 솔직히 드는 생각은 회계사님이 넘사라 똑똑하신 분이 AI 쓰는 방법이나 활용하는 걸 발끝이라도 따라가야겠다 라는 거다</li>
-        <li>실무적인 디테일한 접근법과 사례 위주의 내용이 넘 좋았고, 시간이 더 길었으면 좋겠어요!</li>
-        <li>법인 컨설팅 내용도 유익하고, 이를 보험과 연결하는 방식도 잘 알려줘서 유익했습니다</li>
-        <li>실무적인 문제점이나 이슈사항을 콕 찝어주셔서 너무 좋았어요</li>
+        <li><span class="nw">개인투자조합 소득공제</span> <span class="nw">절세방법에 대해서</span> <span class="nw">구체적으로 알 수 있었고,</span> <span class="nw">AI를 활용한</span> <span class="nw">실무 적용 사례들도</span> <span class="nw">실질적으로</span> <span class="nw">정말 크게 도움이 될 것 같습니다</span></li>
+        <li><span class="nw">절차와 필요서류를</span> <span class="nw">자세히 열거해주셔서 좋았고,</span> <span class="nw">단순 이론이 아니라</span> <span class="nw">실무에 바로 쓸 수 있게</span> <span class="nw">얘기해주셔서 감사했습니다</span></li>
+        <li><span class="nw">AI는 너무 신기했다,</span> <span class="nw">나도 열심히 쓴다고 쓰는데</span> <span class="nw">사실 솔직히 드는 생각은</span> <span class="nw">회계사님이 넘사라</span> <span class="nw">똑똑하신 분이</span> <span class="nw">AI 쓰는 방법이나</span> <span class="nw">활용하는 걸</span> <span class="nw">발끝이라도</span> <span class="nw">따라가야겠다 라는 거다</span></li>
+        <li><span class="nw">실무적인 디테일한 접근법과</span> <span class="nw">사례 위주의 내용이</span> <span class="nw">넘 좋았고,</span> <span class="nw">시간이 더 길었으면 좋겠어요!</span></li>
+        <li><span class="nw">법인 컨설팅 내용도 유익하고,</span> <span class="nw">이를 보험과 연결하는 방식도</span> <span class="nw">잘 알려줘서 유익했습니다</span></li>
+        <li><span class="nw">실무적인 문제점이나</span> <span class="nw">이슈사항을 콕 찝어주셔서</span> <span class="nw">너무 좋았어요</span></li>
       </ul>
       <p class="q rv"><b>Q</b><span>이 강의를 주변에 추천한다면 <span class="nw">어떻게 소개하시겠어요?</span></span></p>
       <ul class="svl">
-        <li>최근 트렌드에 맞는 강의라고 추천하겠다, 컨설팅을 고민하는 전문직이라면 꼭 들어야 할 강의</li>
-        <li>본업 성장에 큰 도움이 되고, 기존의 세무사들이 모르는 새로운 컨설팅을 익힐 수 있으니 꼭 들으라고 할거에요</li>
-        <li>혼자서 맨땅에 헤딩해야하는 내용들을 하루안에 틀을 잡을 수 있게 도와주는 강의라고 소개하고 싶어요!</li>
-        <li>돈 왕창 벌 수 있는 강의, 주변 세무사, 회계사님에게 소개해드리고 싶어요</li>
-        <li>새로운 인사이트를 얻을 수 있는 최고의 강의라고 소개하겠습니다</li>
-        <li>한 단계 더 성장할 수 있는 강의라고 소개할 것 같습니다</li>
+        <li><span class="nw">최근 트렌드에 맞는 강의라고</span> <span class="nw">추천하겠다,</span> <span class="nw">컨설팅을 고민하는 전문직이라면</span> <span class="nw">꼭 들어야 할 강의</span></li>
+        <li><span class="nw">본업 성장에 큰 도움이 되고,</span> <span class="nw">기존의 세무사들이 모르는</span> <span class="nw">새로운 컨설팅을</span> <span class="nw">익힐 수 있으니</span> <span class="nw">꼭 들으라고 할거에요</span></li>
+        <li><span class="nw">혼자서 맨땅에</span> <span class="nw">헤딩해야하는 내용들을</span> <span class="nw">하루안에 틀을 잡을 수 있게</span> <span class="nw">도와주는 강의라고</span> <span class="nw">소개하고 싶어요!</span></li>
+        <li><span class="nw">돈 왕창 벌 수 있는 강의,</span> <span class="nw">주변 세무사, 회계사님에게</span> <span class="nw">소개해드리고 싶어요</span></li>
+        <li><span class="nw">새로운 인사이트를 얻을 수 있는</span> <span class="nw">최고의 강의라고</span> <span class="nw">소개하겠습니다</span></li>
+        <li><span class="nw">한 단계 더 성장할 수 있는</span> <span class="nw">강의라고 소개할 것 같습니다</span></li>
         <li>자기발전을 할 수 있는 엄청난 기회</li>
         <li>더 높은 세상을 경험해보고 싶니?</li>
       </ul>
@@ -735,7 +742,7 @@ footer .sns svg{width:16px;height:16px}
     <div class="sec-head">
       <span class="pill rv"><i></i>컨설팅 사례</span>
       <h2 id="cs-h" class="h2 rv">한 팀으로 풀어낸 컨설팅 사례</h2>
-      <p class="lead rv">전문직과 금융 전문가가 함께 대표님을 만난 실제 사례</p>
+      <p class="lead rv"><span class="nw">전문직과 금융 전문가가 함께</span> <span class="nw">대표님을 만난 실제 사례</span></p>
     </div>
     <ul class="cases">
       <li class="rv"><p class="tg">직역 1</p><dl><div><dt>상황</dt><dd><span class="slot">원고를 받으면 채워요</span></dd></div><div><dt>해법</dt><dd><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></dd></div><div><dt>결과</dt><dd><span class="sk" style="width:80%"></span></dd></div></dl></li>
@@ -781,7 +788,7 @@ footer .sns svg{width:16px;height:16px}
       <h2 id="bc-h" class="h2 rv">BASE CAMP의 여정</h2>
     </div>
     <div class="tt rv" tabindex="0" aria-label="5일 일정, 옆으로 넘겨 보기">
-        <div class="day"><p class="d">DAY 1</p><p class="t">대담한 여정의 시작</p><ol><li><b>1</b><span>전문직과 보험의 현재와 미래</span></li><li><b>2</b><span>인카금융서비스 200% 활용</span></li><li><b>3</b><span>영업의 기술</span></li><li><b>4</b><span>전문직 선배와의 이야기</span></li></ol></div>
+        <div class="day"><p class="d">DAY 1</p><p class="t">대담한 여정의 시작</p><ol><li><b>1</b><span>전문직과 보험의 <span class="nw">현재와 미래</span></span></li><li><b>2</b><span>인카금융서비스 <span class="nw">200% 활용</span></span></li><li><b>3</b><span>영업의 기술</span></li><li><b>4</b><span>전문직 <span class="nw">선배와의 이야기</span></span></li></ol></div>
         <div class="day"><p class="d">DAY 2</p><p class="t">법인컨설팅<br>스테디셀러</p><ol><li><b>1</b><span>정관과 퇴직금</span></li><li><b>2</b><span>개인사업자 법인전환</span></li><li><b>3</b><span>경영인정기보험</span></li></ol></div>
         <div class="day"><p class="d">DAY 3</p><p class="t">법인컨설팅<br>리미티드 에디션</p><ol><li><b>1</b><span>자기주식 절세전략</span></li><li><b>2</b><span>특정법인 절세전략</span></li><li><b>3</b><span>종신보험</span></li></ol></div>
         <div class="day"><p class="d">DAY 4</p><p class="t">법인컨설팅<br>컴플리트 에디션</p><ol><li><b>1</b><span>가업승계 3대 특례</span></li><li><b>2</b><span>승계의 열쇠</span></li><li><b>3</b><span>법인컨설팅 총정리</span></li></ol></div>
@@ -808,8 +815,8 @@ footer .sns svg{width:16px;height:16px}
     </ol>
     <div class="letters">
       <p class="h rv">아무도 혼자<br>실패하게 두지 않습니다</p>
-      <div class="letter rv"><p class="from"><i></i>트리니티원 멤버의 후기</p><p>오늘 트리니티원 대표님, 단장님과 함께 거래처 미팅을 다녀왔어요, 처음 해 보는 조인웍이라 긴장을 많이 했는데 <span class="nw">두 분께서</span> 미팅을 잘 이끌어 주셔서 조만간 좋은 결과가 있으리라 기대하고 있습니다</p><p>특히 거래처 앞에서 제 역할과 역량을 돋보이게 소개해 주셔서 거래처와의 관계도 한층 좋아진 것 같아요, 이번을 시작으로 <span class="nw">두 분께</span> 많이 배워서 저도 더 보탬이 되고 싶습니다</p></div>
-      <div class="letter rv"><p class="from"><i></i>트리니티원 멤버의 후기</p><p>오늘 대표님, 단장님과 함께 조인웍을 진행했어요, 중간에 우여곡절이 있어 시간이 좀 걸렸지만 <span class="nw">두 분이</span> 이끌어 주신 덕분에 9부 능선은 넘은 느낌입니다</p><p>두 분의 상담 스킬과 고객사 대표님을 대하는 방식에서 또 많이 배운 하루였습니다</p></div>
+      <div class="letter rv"><p class="from"><i></i>트리니티원 멤버의 후기</p><p><span class="nw">오늘 트리니티원 대표님,</span> <span class="nw">단장님과 함께</span> <span class="nw">거래처 미팅을 다녀왔어요,</span> <span class="nw">처음 해 보는 조인웍이라</span> <span class="nw">긴장을 많이 했는데</span> <span class="nw">두 분께서</span> <span class="nw">미팅을 잘 이끌어 주셔서</span> <span class="nw">조만간 좋은 결과가</span> <span class="nw">있으리라 기대하고 있습니다</span></p><p><span class="nw">특히 거래처 앞에서</span> <span class="nw">제 역할과 역량을</span> <span class="nw">돋보이게 소개해 주셔서</span> <span class="nw">거래처와의 관계도</span> <span class="nw">한층 좋아진 것 같아요,</span> <span class="nw">이번을 시작으로</span> <span class="nw">두 분께 많이 배워서</span> <span class="nw">저도 더 보탬이 되고 싶습니다</span></p></div>
+      <div class="letter rv"><p class="from"><i></i>트리니티원 멤버의 후기</p><p><span class="nw">오늘 대표님, 단장님과 함께</span> <span class="nw">조인웍을 진행했어요,</span> <span class="nw">중간에 우여곡절이 있어</span> <span class="nw">시간이 좀 걸렸지만</span> <span class="nw">두 분이 이끌어 주신 덕분에</span> <span class="nw">9부 능선은 넘은 느낌입니다</span></p><p><span class="nw">두 분의 상담 스킬과</span> <span class="nw">고객사 대표님을 대하는 방식에서</span> <span class="nw">또 많이 배운 하루였습니다</span></p></div>
     </div>
   </div>
 </section>
@@ -826,8 +833,8 @@ footer .sns svg{width:16px;height:16px}
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb2" id="qbq2"><span class="t">전문 지식은 있지만, <span class="nw">영업 경험은 많지 않습니다</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb2" role="region" aria-labelledby="qbq2" hidden><p>전문적인 판단을 고객이 이해할 수 있는 제안으로 전달하는 과정도 중요합니다<br>트리니티원은 상담 화법부터 제안서 구성, 프레젠테이션까지 실전에 필요한 역량을 키울 수 있도록 지원합니다<br>실제 고객을 만나는 자리에도 필요시 전문직 선배가 동행해 제안 설명과 질문 대응을 함께합니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb3" id="qbq3"><span class="t">기존 고객에게 보험을 제안하기는 조심스러운데요</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb3" role="region" aria-labelledby="qbq3" hidden><p>오래 쌓아온 신뢰가 있으니 더 신중할 수밖에 없죠<br>그래서 고객에게 보험이 왜 필요한지부터 살펴봅니다<br>경영자의 갑작스러운 부재에 대비하거나 상속세 납부 재원을 준비하는 등, 고객이 미처 챙기지 못한 문제에 보험을 활용할 수 있습니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb4" id="qbq4"><span class="t">제 거래처에만 제안하나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb4" role="region" aria-labelledby="qbq4" hidden><p>기존 거래처뿐 아니라 금융 전문가가 관리하는 고객 중 내 전문성이 필요한 공동 컨설팅에도 참여합니다<br>동료가 쌓아온 고객 관계에 나의 전문 지식을 더해 법인 대표와 자산가의 과제를 함께 해결합니다</p></div></div>
-      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb5" id="qbq5"><span class="t">본업이 있는데, 교육과 활동에 <span class="nw">얼마나 시간을</span> <span class="nw">써야 하나요?</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb5" role="region" aria-labelledby="qbq5" hidden><p>처음에는 5일간의 트레이닝 과정을 통해 법인 컨설팅과 보험상품, 고객 제안의 기초를 익힙니다<br>이후에는 정기 교육과 케이스 공유, 현장 동행으로 실무 경험을 쌓아 나갑니다<br>실제 일정과 참여 범위, 본업 병행 시 고려할 사항은 커피챗에서 자세히 안내합니다</p></div></div>
-      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb6" id="qbq6"><span class="t">세무사, 회계사가 아닌 전문직도 멤버십에 들어갈 수 있나요?</span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb6" role="region" aria-labelledby="qbq6" hidden><p>네, 함께할 수 있습니다<br>직역마다 법인 대표와 자산가에게 건넬 수 있는 이야기가 다르기 때문이죠<br>노무사는 사내근로복지기금 같은 컨설팅을, 변리사는 벤처투자와 투자조합을 활용한 컨설팅을, 변호사는 유언대용신탁 같은 차세대 승계 모델을 맡습니다<br>여기에 세무사, 회계사와 협업해 기존 거래처에 새로운 자문을 제안할 수도 있습니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb5" id="qbq5"><span class="t"><span class="nw">본업이 있는데,</span> <span class="nw">교육과 활동에</span> <span class="nw">얼마나 시간을 써야 하나요?</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb5" role="region" aria-labelledby="qbq5" hidden><p>처음에는 5일간의 트레이닝 과정을 통해 법인 컨설팅과 보험상품, 고객 제안의 기초를 익힙니다<br>이후에는 정기 교육과 케이스 공유, 현장 동행으로 실무 경험을 쌓아 나갑니다<br>실제 일정과 참여 범위, 본업 병행 시 고려할 사항은 커피챗에서 자세히 안내합니다</p></div></div>
+      <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb6" id="qbq6"><span class="t"><span class="nw">세무사, 회계사가 아닌 전문직도</span> <span class="nw">멤버십에 들어갈 수 있나요?</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb6" role="region" aria-labelledby="qbq6" hidden><p>네, 함께할 수 있습니다<br>직역마다 법인 대표와 자산가에게 건넬 수 있는 이야기가 다르기 때문이죠<br>노무사는 사내근로복지기금 같은 컨설팅을, 변리사는 벤처투자와 투자조합을 활용한 컨설팅을, 변호사는 유언대용신탁 같은 차세대 승계 모델을 맡습니다<br>여기에 세무사, 회계사와 협업해 기존 거래처에 새로운 자문을 제안할 수도 있습니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb7" id="qbq7"><span class="t">직원으로 채용되는 건가요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb7" role="region" aria-labelledby="qbq7" hidden><p>아니요, 트리니티원 지사에 위촉 형태로 합류합니다<br>근로계약을 맺는 직원 채용과는 다르며, 자세한 조건은 커피챗에서 안내합니다</p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb8" id="qbq8"><span class="t">수익은 어떤 구조인가요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb8" role="region" aria-labelledby="qbq8" hidden><p>수수료는 인카금융서비스 기준을 따르고, 자세한 내용은 커피챗과 사업설명회에서 직접 설명드립니다<br><span class="slot">확인 필요: 페이지에 어디까지 적을지</span></p></div></div>
       <div class="qitem rv"><h3><button class="qq" type="button" aria-expanded="false" aria-controls="qb9" id="qbq9"><span class="t">어떤 분과는 잘 맞지 않나요?<span class="draft">초안</span></span><span class="ic" aria-hidden="true"></span></button></h3><div class="qa-a" id="qb9" role="region" aria-labelledby="qbq9" hidden><p><span class="slot">확인 필요: 맞지 않는 분의 기준</span></p></div></div>
@@ -975,7 +982,7 @@ footer .sns svg{width:16px;height:16px}
       </ul>
       <h3>9. 개인정보 보호책임자</h3>
       <ul>
-        <li>성명 · 직위: <span class="slot" data-slot="LEGAL_PRIVACY_OFFICER">(추후 기재)</span></li>
+        <li>성명과 직위: <span class="slot" data-slot="LEGAL_PRIVACY_OFFICER">(추후 기재)</span></li>
         <li>연락처: <span class="slot" data-slot="LEGAL_PRIVACY_CONTACT">(추후 기재)</span></li>
       </ul>
       <h3>10. 권익침해 구제</h3>
