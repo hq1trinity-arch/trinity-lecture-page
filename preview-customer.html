@@ -582,6 +582,22 @@ body{line-height:1.72}
   .fin blockquote{font-size:22px}
 }
 @media (max-width:359px){ .law .tile p{font-size:14px} }
+
+/* ============ 휴대폰 스크롤 걸림 줄이기(2026-12-30) ============ */
+.top .prog{width:100%;transform:scaleX(0);transform-origin:0 50%}
+@media (max-width:899px){
+  /* 옆으로 넘기는 줄: 비스듬히 밀 때 카드가 칸에 딱 붙으며 세로 스크롤을 끊던 것을 완화 */
+  .swipe,.people,.mems{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+  /* 흐림 효과 제거(아이폰에서 스크롤 중 비용이 큼) */
+  .top.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,23,.96)}
+  .sbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(31,31,39,.97)}
+  .chat{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(31,31,39,.96)}
+  /* 쌓이는 번호 카드: 휴대폰은 고정 쌓임을 풀어 주소창이 나타날 때 다시 계산하지 않게 */
+  .card{position:relative;top:auto}
+  /* 등장 효과는 짧고 가볍게, 첫 화면 사진 확대 움직임 제거 */
+  .js .rv{transform:translateY(14px);transition-duration:.5s}
+  .hero .bg img{animation:none;transform:none}
+}
 </style>
 </head>
 <body>
@@ -1091,12 +1107,19 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   /* 위 띠: 첫 화면을 지나면 배경 */
   var bar = d.getElementById('top-bar');
   var prog = d.getElementById('prog'), navs = d.querySelectorAll('.top nav a'), secs = Array.prototype.map.call(navs, function (a) { return d.querySelector(a.getAttribute('href')); });
-  function onScroll() {
-    bar.classList.toggle('solid', scrollY > 40); alti();
-    var h = root.scrollHeight - innerHeight; prog.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+  /* 스크롤 처리(2026-12-30): 스크롤 이벤트마다 계산하던 것을 한 화면 그리기에 한 번으로 묶는다.
+     진행 막대는 폭 대신 transform으로, 메뉴 강조는 메뉴가 보이는 넓은 화면에서만 계산 */
+  var wide = matchMedia('(min-width:1000px)'), ticking = false;
+  function update() {
+    ticking = false;
+    var y = scrollY;
+    bar.classList.toggle('solid', y > 40); alti();
+    var h = root.scrollHeight - innerHeight; prog.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, y / h) : 0) + ')';
+    if (!wide.matches) return;
     var cur = -1; secs.forEach(function (el, i) { if (el && el.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
     Array.prototype.forEach.call(navs, function (a, i) { a.classList.toggle('on', i === cur); });
   }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   addEventListener('scroll', onScroll, { passive: true });
 
   /* 메모: 화면에 들어오면 한 줄씩 적힌다 */
