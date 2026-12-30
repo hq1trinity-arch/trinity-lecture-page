@@ -161,16 +161,9 @@ button{font:inherit;color:inherit}
 .card .cp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .card .cp li{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg-2);font-size:15px;font-weight:700;white-space:nowrap}
 .card .cp.on li{background:var(--acc);border-color:transparent;color:var(--bg);font-weight:800}
-/* 03 카드 그림: 인카금융서비스 공개 수치 */
-.card .ms{display:grid;gap:8px}
-.card .ms li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:18px;border:1px solid var(--line-2);background:var(--acc-bg)}
-.card .ms li:first-child{background:var(--acc);border-color:transparent;color:var(--bg)}
-.card .ms b{font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-0.05em;line-height:1;font-variant-numeric:tabular-nums}
-.card .ms span{font-size:14px;font-weight:800;color:var(--fg-2);text-align:right}
-.card .ms li:first-child span{color:inherit}
-.js .card .cp.on li,.js .card .ms li{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
-.js .card .art.on .cp.on li,.js .card .art.on .ms li{opacity:1;transform:none}
-.card .cp.on li:nth-child(1),.card .ms li:nth-child(1){transition-delay:.15s}.card .ms li:nth-child(2){transition-delay:.3s}.card .ms li:nth-child(3){transition-delay:.45s}
+.js .card .cp.on li{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.js .card .art.on .cp.on li{opacity:1;transform:none}
+.card .cp.on li:nth-child(1){transition-delay:.15s}
 @media (max-width:380px){ .card .cp{gap:6px} .card .cp li{height:36px;padding:0 12px;font-size:14px} }
 @media (prefers-reduced-motion:reduce){ .js .card .art *{opacity:1!important;transform:none!important;transition:none!important} }
 @media (min-width:900px){
@@ -180,7 +173,6 @@ button{font:inherit;color:inherit}
   .card .key{font-size:21px;letter-spacing:-0.03em}
   .card .al{font-size:15px} .card .al.a{margin-top:24px}
   .card .cp li{height:48px;padding:0 17px;font-size:17px}
-  .card .ms{gap:10px} .card .ms li{padding:22px 26px;border-radius:22px} .card .ms span{font-size:16px}
   .card .txt2{grid-column:2}
   .card .txt1{grid-row:1 / span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
 }
@@ -487,7 +479,7 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <span class="pill rv"><i></i>The Only Strategy for the 0.1%</span>
     <h1 class="rv"><span class="a" lang="en">TRINITY ONE</span><span class="b"><span class="nw">숫자 너머의 <em>구조</em>를 읽고</span><br><span class="nw">다음 세대까지</span> <span class="nw">함께 설계합니다</span></span></h1>
-    <p class="id rv"><span class="nw">세무, 회계, 법률, 노무 전문가가</span> <span class="nw">함께하는</span> <span class="nw">프라이빗 컨설팅 그룹</span><br><span class="nw">법인 대표님과 자산가분들이</span> <span class="nw">경영과 승계에서 마주하는 과제를</span> <span class="nw">입체적으로 다룹니다</span></p>
+    <p class="id rv"><span class="nw">세무, 회계, 법률, 노무 전문가가</span> <span class="nw">함께하는</span> <span class="nw">프라이빗 컨설팅 그룹</span><br><span class="nw">법인 대표님과 자산가분들의</span> <span class="nw">경영과 승계 고민을</span> <span class="nw">함께 풀어 드립니다</span></p>
     <div class="act rv">
       <a class="cta" href="#" data-cta="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카톡으로 상담 신청하기</a>
       <a class="ghost" href="#c-process">진단 과정 보기</a>
@@ -500,18 +492,18 @@ footer .sns svg{width:16px;height:16px}
 <section class="sec note-sec" aria-labelledby="note-h">
   <div class="in grid">
     <div>
-      <p class="strap rv">대표님의 책상 위 메모</p>
-      <h2 id="note-h" class="h2 rv"><span class="nw">서류는 쌓이는데</span><br><span class="nw">결정은</span> <span class="nw">계속 미뤄지고</span> <span class="nw">있지 않나요?</span></h2>
-      <p class="lead rv"><span class="nw">계약은 여러 곳에 흩어져 있고</span> <span class="nw">전문가마다 하는 말이 다르면</span><br><span class="nw">무엇부터 손봐야 할지</span> <span class="nw">판단하기 어렵습니다</span></p>
+      <p class="strap rv">상담에서 자주 듣는 이야기</p>
+      <h2 id="note-h" class="h2 rv"><span class="nw">대표님들이</span><br><span class="nw">가장 먼저</span> <span class="nw">꺼내는 고민</span></h2>
+      <p class="lead rv"><span class="nw">계약은 여러 곳에 흩어져 있고</span> <span class="nw">전문가마다 말이 다르니</span><br><span class="nw">어디서부터 손대야 할지</span> <span class="nw">정하기 어렵습니다</span></p>
     </div>
     <div class="memo rv" id="memo">
-      <div class="bar"><span><i></i><i></i><i></i></span><span>검토할 것</span></div>
+      <div class="bar"><span><i></i><i></i><i></i></span><span>상담 메모</span></div>
       <ol>
-        <li><span class="nw">보험은 여러 건인데</span><br><span class="nw">무엇이 겹치는지 모른다</span></li>
-        <li><span class="nw">세무사와 변호사의 말이 달라</span><br><span class="nw">결정을 미뤄 두었다</span></li>
-        <li class="call"><small><span class="nw">세법이 바뀌었다는</span> <span class="nw">기사를 봤다</span></small><b><span class="nw">“그래서 우리 회사는</span> <span class="nw">뭘 손봐야 하지?”</span></b></li>
-        <li><span class="nw">상속세를 낼 현금이</span><br><span class="nw">얼마나 필요한지 모른다</span></li>
-        <li class="last"><span class="nw">한 번은 제대로</span> <span class="nw">봐야겠다</span><span class="caret" aria-hidden="true"></span></li>
+        <li>“<span class="nw">보험은 여러 개 들었는데</span><br><span class="nw">뭐가 겹치는지 모르겠어요”</span></li>
+        <li>“<span class="nw">세무사랑 변호사 말이 달라서</span><br><span class="nw">아직 정하지 못했어요”</span></li>
+        <li class="call"><small><span class="nw">세법 개정 기사를 보시고</span></small><b>“<span class="nw">우리 회사는</span> <span class="nw">뭘 바꿔야 하나요?”</span></b></li>
+        <li>“<span class="nw">상속세가 나오면</span><br><span class="nw">현금이 얼마나 있어야 하나요?”</span></li>
+        <li class="last"><span class="nw">한번 제대로</span> <span class="nw">봐 주세요</span><span class="caret" aria-hidden="true"></span></li>
       </ol>
     </div>
   </div>
@@ -522,15 +514,15 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <div class="sec-head">
       <span class="pill rv"><i></i>TRINITY ONE의 차별점</span>
-      <h2 id="why-h" class="h2 rv">상품보다 먼저<br><em>회사</em>를 읽습니다</h2>
+      <h2 id="why-h" class="h2 rv">상품보다 먼저<br><em>회사</em>를 봅니다</h2>
       <p class="shift rv"><span class="nw">재무제표와 정관,</span> <span class="nw">그리고 회사의 세무 현황을</span> <span class="nw">제대로 검토하지 않고</span> <span class="nw">맺는 계약이</span> <span class="nw">의외로 많습니다</span></p>
     </div>
     <div class="bento m">
       <article class="tile t1 hl glow rv">
         <div><span class="ix">01</span><h3><span class="nw">진단 없이</span> <span class="nw">상품부터 고르지</span> <span class="nw">않으셨나요?</span></h3><p><span class="nw">필요한 보장을 따지기 전에</span> <span class="nw">상품부터 정하면</span> <span class="nw">회사 전체 구조와</span> <span class="nw">계약이 어긋나게 됩니다</span></p></div>
-        <p class="ans"><span class="nw">TRINITY ONE은</span> <span class="nw"><em>서류부터</em> 읽고,</span><br><span class="nw">회사가 나아갈 방향에 맞춰</span> <span class="nw">계약을 설계합니다</span></p>
+        <p class="ans"><span class="nw">TRINITY ONE은</span> <span class="nw"><em>서류부터</em> 살펴보고</span><br><span class="nw">회사가 가려는 방향에 맞춰</span> <span class="nw">계약을 설계합니다</span></p>
       </article>
-      <article class="tile t2 rv"><span class="ix">02</span><h3><span class="nw">세무, 법률, 노무</span> <span class="nw">검토가</span> <span class="nw">빠져 있지 않나요?</span></h3><p><span class="nw">법령이나 유권해석을 간과하면</span> <span class="nw">뜻밖의 상속세와 증여세가</span> <span class="nw">생길 수 있습니다</span></p></article>
+      <article class="tile t2 rv"><span class="ix">02</span><h3><span class="nw">세무, 법률, 노무</span> <span class="nw">검토가</span> <span class="nw">빠져 있지 않나요?</span></h3><p><span class="nw">법령이나 유권해석을 놓치면</span> <span class="nw">뜻밖의 상속세와 증여세가</span> <span class="nw">생길 수 있습니다</span></p></article>
       <article class="tile t3 rv"><span class="ix">03</span><h3><span class="nw">한 회사 상품끼리만</span> <span class="nw">비교하지 않으셨나요?</span></h3><p><span class="nw">다른 회사에</span> <span class="nw">더 유리한 조건이 있어도</span> <span class="nw">이를 놓치게 됩니다</span></p></article>
       <article class="tile t4 glow rv"><span class="ix">04</span><h3><span class="nw">가입하고</span> <span class="nw">거기서 끝나지 않나요?</span></h3><p><span class="nw">매출, 지분, 가족 구성은 변하는데</span> <span class="nw">보장은 가입 당시 그대로라</span> <span class="nw">현실과 어긋납니다</span></p></article>
     </div>
@@ -542,31 +534,26 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <div class="sec-head">
       <span class="pill rv"><i></i>ABOUT TRINITY ONE</span>
-      <h2 id="ab-h" class="h2 rv">집단지성으로 찾은<br><em>최적의 결론</em></h2>
-      <p class="lead rv"><span class="nw">세무사, 회계사, 변호사, 노무사 등</span> <span class="nw">다양한 전문직으로 TF가 구성되어</span><br><span class="nw">하나로 모은 결론과</span> <span class="nw">적합한 금융 솔루션까지</span> <span class="nw">함께 제안드립니다</span></p>
+      <h2 id="ab-h" class="h2 rv">여러 전문가가 함께<br><em>하나의 결론</em>을 냅니다</h2>
+      <p class="lead rv"><span class="nw">세무사, 회계사, 변호사, 노무사가</span> <span class="nw">한 팀이 되어</span><br><span class="nw">의견을 하나로 모으고</span> <span class="nw">맞는 금융 방안까지</span> <span class="nw">함께 제안해 드립니다</span></p>
     </div>
     <div class="stack">
       <article class="card">
         <div class="txt1"><span class="no">01</span><div><span class="en">EXPERT TEAM</span><h3>다양한 <em>관점</em>을<br>반영합니다</h3></div></div>
         <div class="art"><p class="al">함께 검토하는 전문가</p><ul class="cp"><li>세무사</li><li>회계사</li><li>변호사</li><li>노무사</li></ul><p class="al a">정리되는 결과</p><ul class="cp on"><li>하나의 실행안</li></ul></div>
-        <div class="txt2"><p class="key"><span class="nw">세무사와 변호사의</span> <span class="nw">다채로운 시선을</span><br><span class="nw">하나의 실행안으로</span> <span class="nw">정리해 드립니다</span></p></div>
+        <div class="txt2"><p class="key"><span class="nw">세무사, 변호사의</span> <span class="nw">서로 다른 의견을</span><br><span class="nw">하나의 실행안으로</span> <span class="nw">정리해 드립니다</span></p></div>
       </article>
       <article class="card">
         <div class="txt1"><span class="no">02</span><div><span class="en">INDEPENDENT</span><h3>여러 금융사를<br><em>중립적</em>으로 비교합니다</h3></div></div>
         <div class="art"><p class="al">나란히 따져 보는 조건</p><ul class="cp"><li>보장 구성</li><li>계약 조건</li><li>세무 처리</li><li>사후 관리</li></ul><p class="al a">판단 기준</p><ul class="cp on"><li>고객님께 유리한 구조</li></ul></div>
         <div class="txt2"><p class="key"><span class="nw">특정 회사에 매이지 않고</span><br><span class="nw">고객님께 유리한 구조를</span> <span class="nw">깐깐하게 검토해 드립니다</span></p></div>
       </article>
-      <article class="card">
-        <div class="txt1"><span class="no">03</span><div><span class="en">BACKED BY</span><h3><em>인카금융서비스(주)</em><br>소속입니다</h3></div></div>
-        <div class="art"><ul class="ms"><li><b>2022</b><span>코스닥 상장 GA</span></li><li><b>22,637명+</b><span>소속 설계사</span></li><li><b>0.00%</b><span>불완전판매율</span></li></ul></div>
-        <div class="txt2"><p class="key"><span class="nw">코스닥 상장 GA의</span> <span class="nw">엄격한 관리 체계 안에서</span><br><span class="nw">안전하게 운영됩니다</span></p></div>
-      </article>
     </div>
 
     <div class="trio-h">
       <span class="pill rv"><i></i>BRAND PHILOSOPHY</span>
       <span class="eq rv" style="margin-top:20px">3 × 3 × 3 = ONE</span>
-      <p class="rv"><span class="nw">27가지의 입체적인 시선으로</span> <span class="nw">한 분만을 위한 전략을 선사합니다</span></p>
+      <p class="rv"><span class="nw">27가지 시선으로 살펴</span> <span class="nw">한 분께 맞는 전략을 세웁니다</span></p>
     </div>
     <div class="trio">
       <div class="tile rv"><p class="lb">세 가지 핵심</p><ul><li><b>PEOPLE</b><span>사람</span></li><li><b>WEALTH</b><span>돈</span></li><li><b>KNOWLEDGE</b><span>지식</span></li></ul></div>
@@ -581,7 +568,7 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <div class="sec-head">
       <span class="pill rv"><i></i>ONE TEAM</span>
-      <h2 id="team-h" class="h2 rv">같은 자료를<br><em>다섯 개의 눈</em>으로 봅니다</h2>
+      <h2 id="team-h" class="h2 rv">같은 자료를<br><em>다섯 분야 전문가</em>가 봅니다</h2>
       <p class="lead rv"><span class="nw">한 사람이 모든 분야를</span> <span class="nw">깊이 볼 수는 없습니다</span><br><span class="nw">분야별 전문가가</span> <span class="nw">각자의 영역을 검토하고,</span> <span class="nw">그 결과를</span> <span class="nw">하나의 실행안으로 정리합니다</span></p>
     </div>
     <article class="case rv">
@@ -595,9 +582,9 @@ footer .sns svg{width:16px;height:16px}
       </div>
       <div class="body">
         <p class="tag">분야별 검토, 하나의 결론</p>
-        <h3><span class="nw">말이 다른</span> <span class="nw">전문가 의견을</span><br><span class="nw">한 테이블에서</span> <span class="nw">정리합니다</span></h3>
+        <h3><span class="nw">전문가마다 다른 의견을</span><br><span class="nw">한자리에서 정리합니다</span></h3>
         <p><span class="nw">대표님이 세무사, 변호사를</span> <span class="nw">따로 만나 의견을</span> <span class="nw">맞춰 보실 필요가 없습니다</span></p>
-        <p class="hl"><span class="nw">같은 자료를 함께 보고,</span> <span class="nw">서로 부딪히는 부분까지</span> <span class="nw">정리한 실행안을</span> <span class="nw">한 번에 받아 보십니다</span></p>
+        <p class="hl"><span class="nw">같은 자료를 함께 보고</span> <span class="nw">의견이 엇갈리는 부분까지</span> <span class="nw">정리한 실행안을</span> <span class="nw">한 번에 받아 보십니다</span></p>
       </div>
     </article>
     <div class="roles">
@@ -658,12 +645,12 @@ footer .sns svg{width:16px;height:16px}
     </div>
     <article class="scn" id="sc1" role="tabpanel" aria-labelledby="tb1">
       <div class="side">
-        <div><p class="tg">예시 01 | 법인 대표</p><h3><span class="nw">이익은 쌓였지만</span><br><span class="nw">상속세 재원은</span> <span class="nw">무방비인 회사</span></h3><span class="who">업력이 긴 비상장 법인</span></div>
+        <div><p class="tg">예시 01 | 법인 대표</p><h3><span class="nw">이익은 쌓였는데</span><br><span class="nw">상속세 낼 돈은</span> <span class="nw">없는 회사</span></h3><span class="who">업력이 긴 비상장 법인</span></div>
         <div><p class="lab a" style="margin-top:26px">달라지는 점</p><ul class="gain"><li>회사를 통해 준비하는 상속세 재원</li><li>주식 평가액을 관리하는 이익 구조</li><li>유고 시 경영 안정 자금 계획</li></ul></div>
       </div>
       <div>
         <div class="blk"><p class="lab">현재 상황</p><p class="tx"><span class="nw">배당하지 않고 쌓아 둔 이익만큼</span> <span class="nw">비상장주식 평가액도 올라갑니다</span><br><span class="nw">대표님 유고 시</span> <span class="nw">상속세가 회사 현금보다</span> <span class="nw">클 수 있는데</span> <span class="nw">정관에 퇴직금 규정조차</span> <span class="nw">없는 경우가 많습니다</span></p></div>
-        <div class="blk"><p class="lab">검토 포인트</p><p class="tx"><span class="nw">주식가치를 다시 평가하고</span> <span class="nw">잉여금을 언제, 얼마씩 꺼낼지</span> <span class="nw">순서를 짭니다</span><br><span class="nw">또한 임원 퇴직금 규정을 정비하고</span> <span class="nw">상속감자 등 구조를 설계하여</span> <span class="nw">상속세 재원을 준비합니다</span></p></div>
+        <div class="blk"><p class="lab">검토 포인트</p><p class="tx"><span class="nw">주식가치를 다시 평가하고</span> <span class="nw">잉여금을 언제, 얼마씩 꺼낼지</span> <span class="nw">순서를 짭니다</span><br><span class="nw">임원 퇴직금 규정을 정비하고</span> <span class="nw">상속감자 등 구조를 설계해</span> <span class="nw">상속세 재원을 준비합니다</span></p></div>
       </div>
     </article>
     <article class="scn" id="sc2" role="tabpanel" aria-labelledby="tb2" hidden>
@@ -673,7 +660,7 @@ footer .sns svg{width:16px;height:16px}
       </div>
       <div>
         <div class="blk"><p class="lab">현재 상황</p><p class="tx"><span class="nw">소득이 높아</span> <span class="nw">최고 세율이 적용되고</span> <span class="nw">4대보험료 부담도 큽니다</span><br><span class="nw">더 큰 문제는</span> <span class="nw">몇 달만 자리를 비워도</span> <span class="nw">인건비와 임차료는 그대로 나가는데</span> <span class="nw">진료는 멈춘다는 점입니다</span></p></div>
-        <div class="blk"><p class="lab">검토 포인트</p><p class="tx"><span class="nw">소득세와 4대보험료 부담을</span> <span class="nw">덜 수 있는 절세 플랜을</span> <span class="nw">제안드리고</span><br><span class="nw">자리를 비워도 버틸 수 있도록</span> <span class="nw">보장금액을 함께</span> <span class="nw">설계해 드립니다</span></p></div>
+        <div class="blk"><p class="lab">검토 포인트</p><p class="tx"><span class="nw">소득세와 4대보험료 부담을</span> <span class="nw">덜 수 있는 절세 방안을</span> <span class="nw">제안하고</span><br><span class="nw">자리를 비워도 버틸 수 있도록</span> <span class="nw">보장금액을 함께</span> <span class="nw">설계해 드립니다</span></p></div>
       </div>
     </article>
     <article class="scn" id="sc3" role="tabpanel" aria-labelledby="tb3" hidden>
@@ -682,7 +669,7 @@ footer .sns svg{width:16px;height:16px}
         <div><p class="lab a" style="margin-top:26px">달라지는 점</p><ul class="gain"><li>건물을 급매하지 않고 마련하는 납부 재원</li><li>분쟁 소지를 미리 정리한 승계 계획</li><li>증여 시점별 세 부담 예측</li></ul></div>
       </div>
       <div>
-        <div class="blk"><p class="lab">현재 상황</p><p class="tx"><span class="nw">자산 대부분이 건물이라면</span> <span class="nw">상속이 개시되었을 때</span> <span class="nw">나누기도, 팔기도 어렵습니다</span><br><span class="nw">상속세를 낼 현금이</span> <span class="nw">준비되지 않으면</span> <span class="nw">자녀 간 지분 다툼으로</span> <span class="nw">번지기 쉽습니다</span></p></div>
+        <div class="blk"><p class="lab">현재 상황</p><p class="tx"><span class="nw">자산 대부분이 건물이라면</span> <span class="nw">상속이 시작되면</span> <span class="nw">나누기도, 팔기도 어렵습니다</span><br><span class="nw">상속세를 낼 현금이</span> <span class="nw">준비되지 않으면</span> <span class="nw">자녀 간 지분 다툼으로</span> <span class="nw">번지기 쉽습니다</span></p></div>
         <div class="blk"><p class="lab">검토 포인트</p><p class="tx"><span class="nw">건물 평가액을 기준으로</span> <span class="nw">예상 상속세부터 산출합니다</span><br><span class="nw">자녀별 몫과 유류분을</span> <span class="nw">미리 계산하고,</span> <span class="nw">증여로 나누면서</span> <span class="nw">상속세 재원도 확보하는 방안을</span> <span class="nw">검토합니다</span></p></div>
       </div>
     </article>
@@ -703,21 +690,21 @@ footer .sns svg{width:16px;height:16px}
         <span class="fill" id="fill" aria-hidden="true"></span>
         <div class="lv"><p class="st">STEP 1</p><b class="nm">상담 신청</b><p><span class="nw">카카오톡이나 전화로</span> <span class="nw">편하게 말씀해 주십시오</span></p></div>
         <div class="lv"><p class="st">STEP 2</p><b class="nm">자료 확인</b><p><span class="nw">재무제표, 정관,</span> <span class="nw">보유 계약 내역을</span> <span class="nw">빠짐없이 확인합니다</span></p></div>
-        <div class="lv"><p class="st">STEP 3</p><b class="nm">전문가 TF 검토</b><p><span class="nw">분야별 전문가의</span> <span class="nw">입체적인 검토가</span> <span class="nw">진행됩니다</span></p></div>
+        <div class="lv"><p class="st">STEP 3</p><b class="nm">전문가 TF 검토</b><p><span class="nw">분야별 전문가가</span> <span class="nw">함께 검토합니다</span></p></div>
         <div class="lv"><p class="st">STEP 4</p><b class="nm">프라이빗 미팅</b><p><span class="nw">보완할 부분과</span> <span class="nw">유지할 부분을</span> <span class="nw">짚어 드립니다</span></p></div>
-        <div class="lv"><p class="st">STEP 5</p><b class="nm">실행 및 사후관리</b><p><span class="nw">결정하신 전략의 실행과</span> <span class="nw">이후 변화까지</span> <span class="nw">꾸준히 살펴 드립니다</span></p></div>
+        <div class="lv"><p class="st">STEP 5</p><b class="nm">실행 및 사후관리</b><p><span class="nw">정하신 대로 실행하고</span> <span class="nw">이후 변화까지</span> <span class="nw">꾸준히 살펴 드립니다</span></p></div>
       </div>
     </div>
 
     <div class="sub-h"><p class="k rv">WHAT WE CHECK</p><h3 class="rv">진단의 네 가지 기준</h3></div>
     <div class="crit">
-      <article class="tile rv"><span class="ix">01</span><h3>보유 계약 현황</h3><p><span class="nw">보유하신 계약의 구성이</span> <span class="nw">적정한지,</span> <span class="nw">중복은 없는지</span> <span class="nw">살펴봅니다</span></p></article>
+      <article class="tile rv"><span class="ix">01</span><h3>보유 계약 현황</h3><p><span class="nw">지금 계약이</span> <span class="nw">적정한지,</span> <span class="nw">겹치는 건 없는지</span> <span class="nw">살펴봅니다</span></p></article>
       <article class="tile rv"><span class="ix">02</span><h3>보장의 공백</h3><p><span class="nw">회사와 가족 상황에 비춰</span> <span class="nw">부족한 보장을 찾습니다</span></p></article>
-      <article class="tile rv"><span class="ix">03</span><h3>세무, 법률, 노무 리스크</h3><p><span class="nw">정관, 지분, 규정과</span> <span class="nw">법인 구조 전반에서</span> <span class="nw">먼저 손볼 항목을</span> <span class="nw">가려냅니다</span></p></article>
-      <article class="tile rv"><span class="ix">04</span><h3>우선순위</h3><p><span class="nw">당장 실행할 사항과</span> <span class="nw">단계별로 진행할 일의</span> <span class="nw">순서를 정합니다</span></p></article>
+      <article class="tile rv"><span class="ix">03</span><h3>세무, 법률, 노무 리스크</h3><p><span class="nw">정관, 지분, 규정 등</span> <span class="nw">법인 구조에서</span> <span class="nw">먼저 손볼 부분을</span> <span class="nw">찾습니다</span></p></article>
+      <article class="tile rv"><span class="ix">04</span><h3>우선순위</h3><p><span class="nw">지금 할 일과</span> <span class="nw">나중에 할 일의</span> <span class="nw">순서를 정합니다</span></p></article>
     </div>
     <div class="prin rv">
-      <div><h3><span class="nw">지금 필요한 것만,</span><br><em><span class="nw">근거와 함께</span></em> <span class="nw">말씀드립니다</span></h3><p><span class="nw">필요 없는 상품은</span> <span class="nw">권하지 않습니다</span><br><span class="nw">모든 결정은</span> <span class="nw">검토 결과를 꼼꼼히 보신 뒤</span> <span class="nw">전문가와 함께</span> <span class="nw">진행하시면 됩니다</span></p></div>
+      <div><h3><span class="nw">지금 필요한 것만,</span><br><em><span class="nw">근거와 함께</span></em> <span class="nw">말씀드립니다</span></h3><p><span class="nw">필요 없는 상품은</span> <span class="nw">권하지 않습니다</span><br><span class="nw">결정은</span> <span class="nw">검토 결과를 충분히 보신 뒤에</span> <span class="nw">하시면 됩니다</span></p></div>
       <ul><li><b>진단 우선</b><span><span class="nw">검토 전에는</span> <span class="nw">제안하지 않음</span></span></li><li><b>TF 검토</b><span><span class="nw">다양한 전문직</span> <span class="nw">참여</span></span></li><li><b>중립 비교</b><span><span class="nw">회사별 조건</span> <span class="nw">나란히 비교</span></span></li><li><b>근거 중심</b><span><span class="nw">결과를</span> <span class="nw">직접 설명</span></span></li></ul>
     </div>
   </div>
@@ -732,8 +719,8 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <div class="sec-head">
       <span class="pill rv"><i></i>AFTER CONTRACT</span>
-      <h2 id="care-h" class="h2 rv">가입은<br><em>관계의 시작</em>일 뿐입니다</h2>
-      <p class="lead rv"><span class="nw">회사와 가족의 상황은</span> <span class="nw">계속 변합니다</span><br><span class="nw">변화가 생길 때마다</span> <span class="nw">같은 팀이 다시 살피고,</span> <span class="nw">필요한 것만</span> <span class="nw">근거와 함께 말씀드립니다</span></p>
+      <h2 id="care-h" class="h2 rv">계약한 뒤에도<br><em>계속 살펴</em> 드립니다</h2>
+      <p class="lead rv"><span class="nw">회사와 가족 상황은</span> <span class="nw">계속 바뀝니다</span><br><span class="nw">그때마다 같은 팀이 다시 보고</span> <span class="nw">필요한 것만</span> <span class="nw">근거와 함께 말씀드립니다</span></p>
     </div>
     <div class="ba rv">
       <div class="bf"><p class="lab">BEFORE</p><ul><li><span class="nw">가입한 뒤로</span> <span class="nw">계약을 다시</span> <span class="nw">살펴본 적이 없습니다</span></li><li><span class="nw">회사와 가족은 변했는데</span> <span class="nw">보장은 그대로입니다</span></li><li><span class="nw">세법이 바뀌어도</span> <span class="nw">무엇을 손봐야 할지</span> <span class="nw">모릅니다</span></li></ul></div>
@@ -814,7 +801,7 @@ footer .sns svg{width:16px;height:16px}
         </ul>
       </div>
       <div class="chat-r" aria-label="상담에서 많이 묻는 질문">
-        <p class="cl">이런 질문부터 시작합니다</p>
+        <p class="cl">상담에서 많이 받는 질문</p>
         <ul class="bub"><li>겹치는 보험이 있는지 궁금해요</li><li>상속세가 얼마나 나올까요?</li><li>정관에 퇴직금 규정이 없어요</li><li>개인 자산가도 상담되나요?</li></ul>
         <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
       </div>
@@ -831,7 +818,7 @@ footer .sns svg{width:16px;height:16px}
   <div class="in">
     <div>
       <img src="assets/logo-horizontal-light.png" alt="TRINITY ONE" width="640" height="150" loading="lazy">
-      <div class="rows" style="margin-top:18px"><p class="brand">인카금융서비스(주) 트리니티원 사업단</p><p><a href="tel:0221380797">02-2138-0797</a></p><p><a href="mailto:hq1.trinity@gmail.com">hq1.trinity@gmail.com</a></p><p>서울특별시 강남구 테헤란로77길 11-15 12F</p></div>
+      <div class="rows" style="margin-top:18px"><p class="brand">TRINITY ONE 트리니티원 사업단</p><p><a href="tel:0221380797">02-2138-0797</a></p><p><a href="mailto:hq1.trinity@gmail.com">hq1.trinity@gmail.com</a></p><p>서울특별시 강남구 테헤란로77길 11-15 12F</p></div>
       <p class="legal" style="margin-top:18px"><button type="button" data-dlg-open="dlg-terms">이용약관</button><button type="button" data-dlg-open="dlg-privacy">개인정보처리방침</button><button type="button" data-dlg-open="dlg-legal">법적고지</button></p>
     </div>
     <div class="sns">
@@ -839,7 +826,6 @@ footer .sns svg{width:16px;height:16px}
       <a href="https://www.instagram.com/trinity_one_official/" target="_blank" rel="noopener" aria-label="트리니티원 인스타그램"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
     </div>
     <div class="comp">
-      <p><span class="nw">TRINITY ONE은</span> <span class="nw">인카금융서비스(주) 소속 조직입니다</span></p>
       <p><span class="nw">본 페이지는</span> <span class="nw">보험대리점의 업무 안내 자료입니다</span></p>
       <p><span class="nw">보험계약 체결 전에</span> <span class="nw">상품설명서와 약관을</span> <span class="nw">반드시 읽어보시기 바랍니다</span></p>
       <p><span class="nw">기존 보험계약을 해지하고</span> <span class="nw">새로운 보험계약을 체결하면</span> <span class="nw">보험인수가 거절되거나</span> <span class="nw">보험료가 인상되거나</span> <span class="nw">보장내용이 달라질 수 있습니다</span></p>
