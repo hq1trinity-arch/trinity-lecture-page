@@ -385,7 +385,7 @@ $("#form-m").addEventListener("submit",async e=>{
   if(!data.name){$("#m-msg").textContent="이름을 입력해 주세요";return}
   for(let p=data.parentId,g=0;p&&g<50;g++){if(p===S.editM){$("#m-msg").textContent="자기 하위자는 상위자로 지정할 수 없습니다";return}const pm=byId(p);p=pm?pm.parentId:""}
   busy=true;
-  try{const ref=S.editM?col("members").doc(S.editM):col("members").doc();await ref.set(data);S.sel=ref.id;$("#dlg-m").close();toast("저장했습니다");render()}
+  try{const tmp=S.editM?[]:S.members.filter(x=>x.name===data.name&&!x.incaNo);const hit=tmp.length===1?tmp[0]:null;if(hit){data.order=hit.order||data.order;if(!data.codes.length)data.codes=hit.codes||[]}const ref=S.editM?col("members").doc(S.editM):hit?col("members").doc(hit.id):col("members").doc();await ref.set(data);S.sel=ref.id;$("#dlg-m").close();toast(hit?"이름만 넣어 둔 "+data.name+" 님에게 정보를 채웠습니다":"저장했습니다");render()}
   catch(err){$("#m-msg").textContent=failText(err)}
   busy=false;
 });
