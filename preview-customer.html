@@ -529,6 +529,59 @@ body{line-height:1.72}
    장례식장 느낌이라 뺐다. 처음부터 컬러로 보이고, 마우스를 대도 바뀌지 않는다 */
 .person .ph img{filter:none;transition:none}
 .person:hover .ph img{filter:none;transform:none}
+
+/* ============ 휴대폰 옆으로 넘기기(2026-12-30): 내용은 그대로, 세로 길이만 줄인다 ============ */
+.sw-hint{display:none}
+@media (max-width:899px){
+  .swipe,.people,.mems{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:80%;gap:10px;
+    overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));padding:0 var(--gut) 4px;scroll-padding:0 var(--gut)}
+  .swipe::-webkit-scrollbar,.people::-webkit-scrollbar,.mems::-webkit-scrollbar{display:none}
+  .swipe>*,.people>*,.mems>*{scroll-snap-align:start}
+  .people,.mems{grid-auto-columns:62%;max-width:none}
+  .people{margin-left:0;margin-right:0}
+  .mems{margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut))}
+  .person.wide{grid-column:auto!important;display:block!important}
+  .person.wide .nm{margin-top:16px}
+  .law .tile{padding:22px 20px}
+  .law .tile h3{font-size:15px}
+  .law .tile .num{font-size:40px;margin-top:12px}
+  .law .tile p{font-size:15px}
+  .sw-hint{display:block;margin-top:12px;text-align:center;font-size:13px;font-weight:700;color:var(--fg-3)}
+  .sw-hint::after{content:" →"}
+  .sw-hint.in{padding:0 var(--gut)}
+}
+/* 데스크톱 멤버 사진 비율 10:9 → 4:3 */
+@media (min-width:900px){ .person .ph{aspect-ratio:4/3} }
+
+@media (max-width:899px){
+  /* 차별점 첫 카드: 넘기는 줄 안에서 다른 카드와 같은 높이로 */
+  .bento.m.swipe{grid-auto-columns:84%}
+  .bento.m .tile .ans{margin-top:18px;padding-top:16px;font-size:18px}
+  /* 쌓이는 번호 카드: 큰 숫자와 여백 축소 */
+  .card{padding:24px 20px 26px;gap:16px}
+  .card .no{font-size:76px}
+  .card .en{margin-top:12px}
+  .card h3{font-size:26px}
+  /* 변화 시점 8칸 */
+  .chg{gap:8px;margin-top:28px}
+  .chg li{padding:14px 14px 16px;font-size:15px}
+  /* 전후 비교 */
+  .ba{padding:24px 20px;gap:18px}
+}
+
+@media (min-width:900px){
+  .card{min-height:0;padding:36px 44px}
+  .card .no{font-size:clamp(96px,11vw,170px)}
+  .law .tile{padding:24px 26px 22px}
+  .law .tile .num{font-size:48px;margin-top:10px}
+  .law .tile p{margin-top:8px}
+  .crit .tile{padding:24px 22px 26px}
+  .case .net{padding:24px 40px} .case .body{padding:40px 48px}
+  .rcard{padding:22px 20px 24px}
+  .fin blockquote{font-size:22px}
+}
+@media (max-width:359px){ .law .tile p{font-size:14px} }
 </style>
 </head>
 <body>
@@ -586,15 +639,16 @@ body{line-height:1.72}
       <h2 id="why-h" class="h2 rv">상품보다 먼저<br><em>회사</em>를 봅니다</h2>
       <p class="shift rv"><span class="nw">재무제표와 정관,</span> <span class="nw">그리고 회사의 세무 현황을</span> <span class="nw">제대로 검토하지 않고</span> <span class="nw">맺는 계약이</span> <span class="nw">의외로 많습니다</span></p>
     </div>
-    <div class="bento m">
+    <div class="bento m swipe">
       <article class="tile t1 hl glow rv">
         <div><span class="ix">01</span><h3><span class="nw">진단 없이</span> <span class="nw">상품부터 고르지</span> <span class="nw">않으셨나요?</span></h3><p><span class="nw">필요한 보장을 따지기 전에</span> <span class="nw">상품부터 정하면</span> <span class="nw">회사 전체 구조와</span> <span class="nw">계약이 어긋나게 됩니다</span></p></div>
         <p class="ans"><span class="nw">TRINITY ONE은</span> <span class="nw"><em>서류부터</em> 살펴보고</span><br><span class="nw">회사가 가려는 방향에 맞춰</span> <span class="nw">계약을 설계합니다</span></p>
       </article>
       <article class="tile t2 rv"><span class="ix">02</span><h3><span class="nw">세무, 법률, 노무</span> <span class="nw">검토가</span> <span class="nw">빠져 있지 않나요?</span></h3><p><span class="nw">법령이나 유권해석을 놓치면</span> <span class="nw">뜻밖의 상속세와 증여세가</span> <span class="nw">생길 수 있습니다</span></p></article>
       <article class="tile t3 rv"><span class="ix">03</span><h3><span class="nw">한 회사 상품끼리만</span> <span class="nw">비교하지 않으셨나요?</span></h3><p><span class="nw">다른 회사에</span> <span class="nw">더 유리한 조건이 있어도</span> <span class="nw">이를 놓치게 됩니다</span></p></article>
-      <article class="tile t4 glow rv"><span class="ix">04</span><h3><span class="nw">가입하고</span> <span class="nw">거기서 끝나지 않나요?</span></h3><p><span class="nw">매출, 지분, 가족 구성은 변하는데</span> <span class="nw">보장은 가입 당시 그대로라</span> <span class="nw">현실과 어긋납니다</span></p></article>
+      <article class="tile t4 glow rv"><span class="ix">04</span><h3><span class="nw">가입하고</span> <span class="nw">거기서 끝나지 않나요?</span></h3><p><span class="nw">매출, 지분, 가족 구성은</span> <span class="nw">변하는데</span> <span class="nw">보장은 가입 당시 그대로라</span> <span class="nw">현실과 어긋납니다</span></p></article>
     </div>
+    <p class="sw-hint" aria-hidden="true">옆으로 넘겨 보세요</p>
   </div>
 </section>
 
@@ -675,7 +729,8 @@ body{line-height:1.72}
     <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/kim-jaemin.jpg" width="600" height="720" alt="김재민" loading="lazy"></div><div class="t"><p class="nm">김재민</p><p class="role">세무사 | 지점장</p><p class="bio"><span>세무회계 두현 대표</span><span>병의원 및 상속컨설팅 전문</span></p></div></li>
     <li data-tier="mem" class="person rv"><div class="ph"><img src="assets/people/hwang-sanha.jpg" width="600" height="720" alt="황산하" loading="lazy"></div><div class="t"><p class="nm">황산하</p><p class="role">노무사 | 지점장</p><p class="bio"><span>노무법인 에스엔 대표노무사</span><span>경상남도 도민노무사</span><span>서울구로구 의사회 자문노무사</span></p></div></li>
   </ul>
-  <div class="mem-wrap" id="mem-wrap" hidden><p class="mem-lb">지점장</p><ul class="mems" id="mems"></ul></div>
+  <p class="sw-hint in" aria-hidden="true">옆으로 넘겨 보세요</p>
+  <div class="mem-wrap" id="mem-wrap" hidden><p class="mem-lb">지점장</p><ul class="mems" id="mems"></ul><p class="sw-hint" aria-hidden="true">옆으로 넘겨 보세요</p></div>
   <div class="in">
   </div>
 </section>
@@ -688,7 +743,7 @@ body{line-height:1.72}
       <h2 id="rvw-h" class="h2 rv">여섯 가지<br><em>핵심 과제</em></h2>
       <ul class="for rv" aria-label="주요 고객"><li class="k" style="background:none;color:var(--fg-3);padding:0;height:auto">FOR</li><li>법인 대표</li><li>병의원 원장</li><li>개인 자산가</li></ul>
     </div>
-    <div class="review">
+    <div class="review swipe">
       <article class="tile rv"><span class="ix">01</span><h3>가업승계</h3><p><span class="nw">지분 이전의</span> <span class="nw">시기와 방법,</span> <span class="nw">필요한 세금 재원까지</span> <span class="nw">설계합니다</span></p></article>
       <article class="tile rv"><span class="ix">02</span><h3>상속과 증여</h3><p><span class="nw">예상 세액 산출,</span> <span class="nw">사전 증여 전략,</span> <span class="nw">유언과 유류분 문제까지</span> <span class="nw">정리합니다</span></p></article>
       <article class="tile rv"><span class="ix">03</span><h3>미처분이익잉여금</h3><p><span class="nw">사내에 쌓인 이익을</span> <span class="nw">배당과 보수 구조로</span> <span class="nw">나눠 받도록 설계합니다</span></p></article>
@@ -696,6 +751,7 @@ body{line-height:1.72}
       <article class="tile rv"><span class="ix">05</span><h3>비상장주식 가치평가</h3><p><span class="nw">현재의 주식 가치와</span> <span class="nw">향후 변동 요인까지</span> <span class="nw">분석합니다</span></p></article>
       <article class="tile hl glow rv"><span class="ix">06</span><h3>보유 계약 정밀 진단</h3><p><span class="nw">여러 회사에 흩어진 계약을</span> <span class="nw">한눈에 보이게 정리하고,</span> <span class="nw">상황이 바뀔 때마다</span> <span class="nw">다시 확인합니다</span></p></article>
     </div>
+    <p class="sw-hint" aria-hidden="true">옆으로 넘겨 보세요</p>
   </div>
 </section>
 
@@ -766,12 +822,13 @@ body{line-height:1.72}
     </div>
 
     <div class="sub-h"><p class="k rv">WHAT WE CHECK</p><h3 class="rv">진단의 네 가지 기준</h3></div>
-    <div class="crit">
+    <div class="crit swipe">
       <article class="tile rv"><span class="ix">01</span><h3>보유 계약 현황</h3><p><span class="nw">지금 계약이</span> <span class="nw">적정한지,</span> <span class="nw">겹치는 건 없는지</span> <span class="nw">살펴봅니다</span></p></article>
       <article class="tile rv"><span class="ix">02</span><h3>보장의 공백</h3><p><span class="nw">회사와 가족 상황에 비춰</span> <span class="nw">부족한 보장을 찾습니다</span></p></article>
       <article class="tile rv"><span class="ix">03</span><h3>세무, 법률, 노무 리스크</h3><p><span class="nw">정관, 지분, 규정 등</span> <span class="nw">법인 구조에서</span> <span class="nw">먼저 손볼 부분을</span> <span class="nw">찾습니다</span></p></article>
       <article class="tile rv"><span class="ix">04</span><h3>우선순위</h3><p><span class="nw">지금 할 일과</span> <span class="nw">나중에 할 일의</span> <span class="nw">순서를 정합니다</span></p></article>
     </div>
+    <p class="sw-hint" aria-hidden="true">옆으로 넘겨 보세요</p>
     <div class="prin rv">
       <div><h3><span class="nw">지금 필요한 것만,</span><br><em><span class="nw">근거와 함께</span></em> <span class="nw">말씀드립니다</span></h3><p><span class="nw">필요 없는 상품은</span> <span class="nw">권하지 않습니다</span><br><span class="nw">결정은</span> <span class="nw">검토 결과를 충분히 보신 뒤에</span> <span class="nw">하시면 됩니다</span></p></div>
       <ul><li><b>진단 우선</b><span><span class="nw">검토 전에는</span> <span class="nw">제안하지 않음</span></span></li><li><b>TF 검토</b><span><span class="nw">다양한 전문직</span> <span class="nw">참여</span></span></li><li><b>중립 비교</b><span><span class="nw">회사별 조건</span> <span class="nw">나란히 비교</span></span></li><li><b>근거 중심</b><span><span class="nw">결과를</span> <span class="nw">직접 설명</span></span></li></ul>
@@ -819,14 +876,15 @@ body{line-height:1.72}
       <h2 id="law-h" class="h2 rv">대표님께서 알아두셔야 할<br><em>핵심 기준</em></h2>
       <p class="lead rv"><span class="nw">검토 과정에서</span> <span class="nw">자주 확인하는 법령 기준입니다</span></p>
     </div>
-    <div class="law">
+    <div class="law swipe">
       <article class="tile rv"><h3>상속세와 증여세 세율</h3><span class="num">10~50<small>%</small></span><p><span class="nw">과세표준에 따라</span> <span class="nw">5단계 누진세율이</span> <span class="nw">적용됩니다</span></p><p class="src">상속세 및 증여세법 제26조</p></article>
       <article class="tile rv"><h3>증여재산공제</h3><span class="num">10<small>년 합산</small></span><p><span class="nw">배우자 6억원,</span> <span class="nw">성년 자녀 5천만원까지</span> <span class="nw">공제됩니다</span></p><p class="src">상속세 및 증여세법 제53조</p></article>
       <article class="tile rv"><h3>사전 증여 합산</h3><span class="num"><small style="margin:0 4px 0 0">상속 전</small>10<small>년</small></span><p><span class="nw">이 기간에 상속인에게</span> <span class="nw">증여한 재산은</span> <span class="nw">상속재산에 더해</span> <span class="nw">계산합니다</span></p><p class="src">상속세 및 증여세법 제13조</p></article>
       <article class="tile rv"><h3>비상장주식 평가</h3><span class="num">3:2</span><p><span class="nw">순손익가치와</span> <span class="nw">순자산가치를</span> <span class="nw">가중평균하고</span> <span class="nw">순자산가치의 80%가</span> <span class="nw">하한입니다</span></p><p class="src">상속세 및 증여세법 시행령 제54조</p></article>
-      <article class="tile rv"><h3>임원 퇴직금 한도</h3><span class="num">정관<small>이 기준</small></span><p><span class="nw">규정이 없으면</span> <span class="nw">1년 총급여의 10%에</span> <span class="nw">근속연수를</span> <span class="nw">곱한 금액까지만</span> <span class="nw">비용으로 인정됩니다</span></p><p class="src">법인세법 시행령 제44조</p></article>
+      <article class="tile rv"><h3>임원 퇴직금 한도</h3><span class="num">정관<small>이 기준</small></span><p><span class="nw">규정이 없으면</span> <span class="nw">1년 총급여의 10%에</span> <span class="nw">근속연수를 곱한 금액까지만</span> <span class="nw">비용으로 인정됩니다</span></p><p class="src">법인세법 시행령 제44조</p></article>
       <article class="tile hl glow rv"><h3>가업상속공제</h3><span class="num"><small style="margin:0 4px 0 0">최대</small>600<small>억원</small></span><p><span class="nw">경영 기간에 따라</span> <span class="nw">한도가 달라지며</span> <span class="nw">5년간 사후관리 요건이</span> <span class="nw">따릅니다</span></p><p class="src">상속세 및 증여세법 제18조의2</p></article>
     </div>
+    <p class="sw-hint" aria-hidden="true">옆으로 넘겨 보세요</p>
     <p class="fine"><span class="nw">2026년 12월 현행 법령 기준이며</span> <span class="nw">법 개정과 개별 상황에 따라</span> <span class="nw">달라질 수 있습니다</span><br><span class="nw">구체적인 판단은</span> <span class="nw">전문가 확인이 필요합니다</span></p>
     <div class="docs rv">
       <div><p class="k" style="font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--acc)">DOCUMENTS</p><h3 style="margin-top:8px"><span class="nw">상담과 정기 점검 때</span><br><span class="nw">준비하시면 좋은 서류</span></h3></div>
@@ -1099,7 +1157,8 @@ var KAKAO_CHANNEL_URL = 'https://pf.kakao.com/_RilxnX/chat';
   var ppl = d.getElementById('people'), mems = d.getElementById('mems'), memWrap = d.getElementById('mem-wrap');
   function vis(ul) { return Array.prototype.filter.call(ul.querySelectorAll('.person'), function (li) { return !li.hidden; }); }
   function pplLayout() {
-    var two = d.querySelectorAll('.person[data-tier="mem"]:not([hidden])').length >= 2;
+    /* 휴대폰은 옆으로 넘기는 한 줄로 합친다(2026-12-30) */
+    var two = matchMedia('(min-width:900px)').matches && d.querySelectorAll('.person[data-tier="mem"]:not([hidden])').length >= 2;
     each('.person[data-tier="mem"]', function (li) { (two ? mems : ppl).appendChild(li); });
     memWrap.hidden = !two;
     var n = vis(ppl).length, c = n <= 4 ? n : n <= 6 ? 3 : n <= 8 ? 4 : n === 9 ? 3 : 4;
