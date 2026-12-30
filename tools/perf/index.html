@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>TRINITY ONE 업적 관리</title>
 <link rel="icon" type="image/png" href="/assets/trinity-one-logo.png">
-<link rel="stylesheet" href="./app.css?v=12">
+<link rel="stylesheet" href="./app.css?v=13">
 </head>
 <body>
 <div class="wrap">
@@ -29,7 +29,7 @@
     <h3 id="c-title">계약 추가</h3>
     <div class="grid">
       <div class="f"><label for="c-date" id="c-date-lb">계약날짜</label><input id="c-date" type="date" required></div>
-      <div class="f"><label for="c-member">설계사명</label><select id="c-member" required></select></div>
+      <div class="f"><label for="c-member">설계사명</label><select id="c-member" required></select><input id="c-member-new" type="text" autocomplete="off" placeholder="이름 입력" aria-label="명단에 없는 설계사 이름" style="margin-top:6px" hidden></div>
       <div class="f"><label for="c-contractor">계약자명</label><input id="c-contractor" type="text" autocomplete="off" required></div>
       <div class="f"><label for="c-insured">피보험자</label><input id="c-insured" type="text" autocomplete="off"></div>
       <div class="f"><label for="c-policy">증번</label><input id="c-policy" type="text" autocomplete="off"></div>
@@ -79,7 +79,7 @@
     <h3 id="f-title">예상 계약 추가</h3>
     <div class="grid">
       <div class="f"><label for="f-date">계약예정일</label><input id="f-date" type="date" required></div>
-      <div class="f"><label for="f-member">담당 FA</label><select id="f-member" required></select></div>
+      <div class="f"><label for="f-member">담당 FA</label><select id="f-member" required></select><input id="f-member-new" type="text" autocomplete="off" placeholder="이름 입력" aria-label="명단에 없는 담당 FA 이름" style="margin-top:6px" hidden></div>
       <div class="f"><label for="f-instype">보험사 구분</label><select id="f-instype"><option value="">선택</option><option>생명보험</option><option>손해보험</option></select></div>
       <div class="f"><label for="f-insurer">보험사</label><select id="f-insurer"></select></div>
       <div class="f"><label for="f-amount">월납 (원)</label><input id="f-amount" type="text" inputmode="numeric" autocomplete="off" required></div>
@@ -122,6 +122,6 @@
 // 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 연결 안내 화면이 나온다
 window.PERF_API_URL="https://script.google.com/macros/s/AKfycbzIW4-W31CQDJLHFaVzfSci3Rpruo4x824tLlHkG62tvMwfhCkKX3Pv442vJSCdohr3/exec";
 </script>
-<script src="./app.js?v=12"></script>
+<script src="./app.js?v=13"></script>
 </body>
 </html>
