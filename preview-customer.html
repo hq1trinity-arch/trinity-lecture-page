@@ -598,6 +598,14 @@ body{line-height:1.72}
   .js .rv{transform:translateY(14px);transition-duration:.5s}
   .hero .bg img{animation:none;transform:none}
 }
+
+/* 전후 비교(2026-12-30 사용자 지적): 왼쪽 글이 짧아 화살표 왼쪽만 비어 보였다.
+   양쪽 글 묶음을 내용 폭에 맞추고 화살표를 두 묶음 사이 정가운데에, 세 줄은 가로로 나란히 */
+.ba .bf li,.ba .af li{font-size:clamp(17px,1.8vw,21px);line-height:1.45;letter-spacing:-0.03em}
+@media (min-width:900px){
+  .ba{grid-template-columns:auto auto auto;justify-content:center;column-gap:56px;align-items:center}
+  .ba ul{gap:12px}
+}
 </style>
 </head>
 <body>
