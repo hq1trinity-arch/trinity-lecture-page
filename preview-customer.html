@@ -633,7 +633,7 @@ body{line-height:1.72}
 .alti .rail::before{bottom:auto;height:var(--rail-h,calc(100% - 26px))}
 .lv{padding-top:0}
 .lv .st{line-height:26px;height:26px}
-.lv::before{left:-36px;top:6px;width:14px;height:14px;margin-left:2px}
+.lv::before{left:-36px;top:6px;width:14px;height:14px;margin-left:2px;box-sizing:border-box} /* 가상요소는 전체 border-box 규칙이 안 먹어 테두리만큼 커졌다(2026-12-31) */
 @media (min-width:900px){ .alti .rail{padding-left:48px} .lv::before{left:-48px} }
 /* 11: 원칙 카드, 한 줄에 맞추고 박스를 작게 해서 여섯 가지 */
 .prin ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
