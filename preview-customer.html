@@ -648,6 +648,13 @@ body{line-height:1.72}
 .chat .bub li{background:#fff;color:#111;border-radius:18px 18px 18px 4px}
 .chat .cl{font-size:19px;font-weight:800;color:var(--fg);text-align:left;letter-spacing:-0.03em}
 @media (min-width:900px){ .chat-r{justify-content:flex-start;padding-top:44px} .chat .cl{font-size:22px} .chat .bub{margin-top:20px} }
+/* 원칙 카드(2026-12-31 사용자 요청): 넓은 화면은 박스를 옆으로 늘려 3칸 2줄 */
+@media (min-width:900px){
+  .prin{grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:44px}
+  .prin ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .prin li{padding:16px 16px}
+  .prin li span{font-size:14px}
+}
 </style>
 </head>
 <body>
