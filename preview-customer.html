@@ -669,6 +669,29 @@ body{line-height:1.72}
    위 글자와의 간격 = 대표님 원 바깥 테두리까지의 간격으로 맞춤 */
 .case .x{margin-bottom:22px}
 @media (min-width:900px){ .case .x{margin-bottom:19px} }
+/* 원팀 카드 오른쪽 비교표(2026-12-31): 그림 때문에 카드가 커서 오른쪽이 비어 보였다 */
+.case .vs{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.case .vr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.case .vr:first-child{border-top:0}
+.case .vr span{padding:13px 14px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--fg-2)}
+.case .vr span:first-child{font-weight:800;color:var(--fg)}
+.case .vr .t{color:var(--acc);font-weight:800;background:var(--acc-bg)}
+.case .vh span{padding:10px 14px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--fg-3);background:var(--tile-2)}
+.case .vh .t{color:var(--acc);background:var(--acc-bg)}
+@media (min-width:900px){ .case .vs{margin-top:32px} .case .vr span{padding:15px 20px;font-size:16px} .case .vh span{padding:12px 20px;font-size:13px} }
+@media (max-width:360px){ .case .vr span{padding:12px 10px;font-size:13.5px} }
+@media (max-width:899px){
+  .case .vr{grid-template-columns:max-content minmax(0,1fr) max-content}
+  .case .vr span{padding:12px 10px;font-size:14px;white-space:nowrap}
+  .case .vh span{padding:9px 10px;font-size:11.5px;letter-spacing:.02em}
+}
+@media (max-width:370px){ .case .vr span{padding:11px 8px;font-size:13px} .case .vh span{font-size:11px;letter-spacing:0} .case .vr span:nth-child(2){white-space:normal} }
+/* 비교표: 줄마다 칸 폭이 달라지지 않게 표 전체를 한 격자로 */
+.case .vs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}
+.case .vr{display:contents}
+.case .vr span{border-top:1px solid var(--line)}
+.case .vh span{border-top:0}
+@media (max-width:899px){ .case .vs{grid-template-columns:max-content minmax(0,1fr) max-content} }
 </style>
 </head>
 <body>
@@ -796,6 +819,12 @@ body{line-height:1.72}
         <h3><span class="nw">각 분야 전문가가</span><br><span class="nw">한 팀으로 움직입니다</span></h3>
         <p><span class="nw">대표님이</span> <span class="nw">전문가를 한 분씩</span> <span class="nw">따로 만나실</span> <span class="nw">필요가 없습니다</span></p>
         <p class="hl"><span class="nw">같은 자료를 함께 보니</span> <span class="nw">의견이 엇갈려도</span> <span class="nw">그 자리에서 정리됩니다</span></p>
+        <div class="vs" role="table" aria-label="따로 만날 때와 TRINITY ONE 비교">
+          <div class="vr vh" role="row"><span role="columnheader"></span><span role="columnheader">따로 만날 때</span><span role="columnheader" class="t">TRINITY ONE</span></div>
+          <div class="vr" role="row"><span role="rowheader">상담</span><span role="cell">전문가마다 따로</span><span role="cell" class="t">한 번에</span></div>
+          <div class="vr" role="row"><span role="rowheader">자료</span><span role="cell">만날 때마다 다시</span><span role="cell" class="t">한 번만 전달</span></div>
+          <div class="vr" role="row"><span role="rowheader">의견 차이</span><span role="cell">대표님이 판단</span><span role="cell" class="t">팀이 정리</span></div>
+        </div>
       </div>
     </article>
     <div class="roles">
