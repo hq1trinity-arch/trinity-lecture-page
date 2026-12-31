@@ -692,6 +692,14 @@ body{line-height:1.72}
 .case .vr span{border-top:1px solid var(--line)}
 .case .vh span{border-top:0}
 @media (max-width:899px){ .case .vs{grid-template-columns:max-content minmax(0,1fr) max-content} }
+/* 3x3x3 카드(2026-12-31): 보라색 라벨 키움, 긴 영문(KNOWLEDGE, PROTECTION)이
+   구분선에 닿거나 넘치지 않게 칸 폭에 맞춰 글자 크기 조절 */
+.trio .tile{container-type:inline-size}
+.trio .tile .lb{font-size:17px;letter-spacing:-0.01em}
+.trio ul{margin-top:18px}
+.trio li b{font-size:clamp(10.5px,calc(5.2cqi - 2.5px),16px)}
+@media (min-width:900px) and (max-width:1099px){ .trio{grid-template-columns:1fr;max-width:640px;margin-left:auto;margin-right:auto} }
+@media (min-width:900px){ .trio .tile{padding:28px 20px 26px} .trio .tile .lb{font-size:19px} .trio li b{font-size:clamp(11px,calc(5.2cqi - 2.5px),16px)} }
 </style>
 </head>
 <body>
