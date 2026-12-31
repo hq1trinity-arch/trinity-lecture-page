@@ -655,6 +655,11 @@ body{line-height:1.72}
   .prin li{padding:16px 16px}
   .prin li span{font-size:14px}
 }
+/* 상담 메모(2026-12-31): 강제 줄바꿈을 빼고 한 줄에 들어가면 한 줄로.
+   390, 375px는 10% 이내로 줄여 한 줄, 그보다 좁으면 원래 크기로 구절 경계에서 두 줄 */
+@media (max-width:420px){ .memo li:not(.last){font-size:16.2px} }
+@media (max-width:385px){ .memo li:not(.last){font-size:15.3px} }
+@media (max-width:370px){ .memo li:not(.last){font-size:17px} }
 </style>
 </head>
 <body>
@@ -694,10 +699,10 @@ body{line-height:1.72}
     <div class="memo rv" id="memo">
       <div class="bar"><span><i></i><i></i><i></i></span><span>상담 메모</span></div>
       <ol>
-        <li>“<span class="nw">보험은 여러 개 들었는데</span><br><span class="nw">보장이 뭔지 모르겠어요”</span></li>
-        <li>“<span class="nw">저희 회사가 받을 수 있는</span><br><span class="nw">혜택이 있을까요?”</span></li>
+        <li>“<span class="nw">보험은 여러 개 들었는데</span> <span class="nw">보장이 뭔지 모르겠어요”</span></li>
+        <li>“<span class="nw">저희 회사가 받을 수 있는</span> <span class="nw">혜택이 있을까요?”</span></li>
         <li class="call"><small><span class="nw">세법 개정 기사를 보시고</span></small><b>“<span class="nw">우리 회사는</span> <span class="nw">뭘 바꿔야 하나요?”</span></b></li>
-        <li>“<span class="nw">상속세가 나오면</span><br><span class="nw">현금이 얼마나 있어야 하나요?”</span></li>
+        <li>“<span class="nw">상속세가 나오면</span> <span class="nw">현금이 얼마나 있어야 하나요?”</span></li>
         <li class="last"><span class="nw">한번 제대로</span> <span class="nw">봐 주세요</span><span class="caret" aria-hidden="true"></span></li>
       </ol>
     </div>
